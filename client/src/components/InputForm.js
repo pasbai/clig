@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './InputForm.css'; // Import your CSS file
 
 const InputForm = ({ onSubmit }) => {
   const [cvText, setCvText] = useState('');
@@ -10,24 +11,26 @@ const InputForm = ({ onSubmit }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="cvText">CV Text:</label>
+    <form onSubmit={handleSubmit} className="input-form">
+      <div className="input-group">
         <textarea
           id="cvText"
+          className="wide-input"
           value={cvText}
           onChange={(e) => setCvText(e.target.value)}
+          placeholder="CV Text"
         />
       </div>
-      <div>
-        <label htmlFor="jobDesc">Job Description:</label>
+      <div className="input-group">
         <textarea
           id="jobDesc"
+          className="wide-input"
           value={jobDesc}
           onChange={(e) => setJobDesc(e.target.value)}
+          placeholder="Job Description"
         />
       </div>
-      <button type="submit">Generate Cover Letter</button>
+      <button type="submit" className="generate-button">Generate Cover Letter</button>
     </form>
   );
 };

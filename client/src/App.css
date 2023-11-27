@@ -39,8 +39,12 @@
 }
 
 .App-title{
-  font-size: 24px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 48px;
   color: black;
   margin-bottom: 20px;
 }
 
+.body {
+  font-family: 'Exo 2', sans-serif;
+}
