@@ -10,7 +10,7 @@ const App = () => {
 
   return (
     <div className="App">
-      <h1>Cover Letter Generator</h1>
+      <h1 className='App-title'>Cover Letter Generator</h1>
       <InputForm onSubmit={handleFormSubmit} />
     </div>
   );

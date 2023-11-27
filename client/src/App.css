@@ -37,3 +37,10 @@
     transform: rotate(360deg);
   }
 }
+
+.App-title{
+  font-size: 24px;
+  color: black;
+  margin-bottom: 20px;
+}
+
