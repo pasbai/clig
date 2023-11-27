@@ -1,11 +1,9 @@
 require('dotenv').config();
 
-const express = require('express');
-const cors = require('cors');
-const bodyParser = require('body-parser');
-const { Configuration, OpenAIApi } = require('openai');
-
-
+import express from 'express';
+import cors from 'cors';
+import { json } from 'body-parser';
+import { Configuration, OpenAIApi } from 'openai';
 const app = express();
 
 // OpenAI Configuration
@@ -16,7 +14,7 @@ const openai = new OpenAIApi(configuration);
 
 // Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(json());
 
 // Test route
 app.get('/', (req, res) => {
