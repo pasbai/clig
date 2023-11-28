@@ -1,14 +1,16 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const bodyParser = require('body-parser');
-const { OpenAIApi } = require('openai');
+import dotenv from 'dotenv';
+import express from 'express';
+import cors from 'cors';
+import bodyParser from 'body-parser';
+import OpenAI from 'openai'; // Correct import as per OpenAI docs
+
+dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-const openai = new OpenAIApi({
+const openaiClient = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
@@ -17,26 +19,43 @@ app.get('/', (req, res) => {
 });
 
 app.post('/generate-cover-letter', async (req, res) => {
-  const { cvText, jobDesc } = req.body;
-
   try {
-    const response = await openai.createCompletion({
-      model: 'text-davinci-003',
-      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-      The cover letter should be written in perfect English, business professional tone, maximum around 350 words. 
-      It should be written according to the AIDA principle Attention, Interest, Desire, and Action, 4 paragraphs long 
-      (1. Attention, 2. Interest, 3. Desire, 4. Action.)`,
-      max_tokens: 150,
-    });
-
-    res.json({ coverLetter: response.data.choices[0].text });
+    validateRequest(req);  
+    const coverLetter = await generateLetter(req.body.cvText, req.body.jobDesc);
+    res.json({ coverLetter });
   } catch (error) {
-    console.error('Error with OpenAI API:', error);
-    res.status(500).send('Error generating cover letter');
+    handleError(res, error);
   }
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Running on port ${port}`);
 });
+
+function validateRequest(req) {
+  if (!req.body.cvText || !req.body.jobDesc) {
+    throw new Error('CV text and Job description are required.');
+  }
+}
+
+async function generateLetter(cvText, jobDesc) {
+  const response = await openaiClient.createCompletion({
+    model: 'text-davinci-003',
+    prompt: createPrompt(cvText, jobDesc),
+    max_tokens: 150
+  });
+  return response.data.choices[0].text;
+}
+
+function createPrompt(cvText, jobDesc) {
+  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
+  The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
+  structured according to the AIDA principle with 4 paragraphs: 
+  1. Attention, 2. Interest, 3. Desire, and 4. Action.`;
+}
+
+function handleError(res, error) {
+  console.error('Error:', error);
+  res.status(500).send('An error occurred while generating the cover letter.');
+}
