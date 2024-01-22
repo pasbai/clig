@@ -11,10 +11,6 @@ This project is a web-based cover letter generator, designed to automate the pro
 - Customizable templates
 - Integration with secure payment gateways
 
-## Installation
-
-(Provide instructions for installation here)
-
 ## Usage
 
 (Include basic usage instructions or examples here)
@@ -31,4 +27,4 @@ This code is proprietary and confidential. Unauthorized copying of this file, vi
 
 ## Contact
 
-For any inquiries, please contact [Your Contact Information].
+For any inquiries, please contact through GitHub @pasb94.
