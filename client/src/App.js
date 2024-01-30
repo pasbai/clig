@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import InputForm from './components/InputForm';
 import './App.css';
 
-
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -38,7 +37,7 @@ const App = () => {
 
   return (
     <div className="App">
-      <h1 className='App-title'>Cover Letter Generator</h1>
+      <img src="/CLIG.png" alt="CLIG Logo" className="App-logo" /> {/* Logo added here */}
       <InputForm onSubmit={handleFormSubmit} />
 
       {isLoading && <p>Loading...</p>}
