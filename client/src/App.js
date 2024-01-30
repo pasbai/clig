@@ -37,7 +37,7 @@ const App = () => {
 
   return (
     <div className="App">
-      <img src="/CLIG.png" alt="CLIG Logo" className="App-logo" /> {/* Logo added here */}
+      <img src="/CLIG.png" alt="CLIG Logo" className="App-logo" />
       <InputForm onSubmit={handleFormSubmit} />
 
       {isLoading && <p>Loading...</p>}
