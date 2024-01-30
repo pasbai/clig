@@ -2,15 +2,24 @@ import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
-import OpenAI from 'openai'; // Correct import as per OpenAI docs
+import rateLimit from 'express-rate-limit';
+import { OpenAIApi } from 'openai';
 
 dotenv.config();
 
 const app = express();
+
+// Apply rate limiting to prevent abuse
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100 // limit each IP to 100 requests per windowMs
+});
+
 app.use(cors());
 app.use(bodyParser.json());
+app.use(limiter);
 
-const openaiClient = new OpenAI({
+const openaiClient = new OpenAIApi({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
@@ -40,19 +49,24 @@ function validateRequest(req) {
 }
 
 async function generateLetter(cvText, jobDesc) {
-  const response = await openaiClient.createCompletion({
-    model: 'text-davinci-003',
-    prompt: createPrompt(cvText, jobDesc),
-    max_tokens: 150
-  });
-  return response.data.choices[0].text;
+  try {
+    const response = await openaiClient.createCompletion({
+      model: 'text-davinci-003',
+      prompt: createPrompt(cvText, jobDesc),
+      max_tokens: 150
+    });
+    return response.data.choices[0].text;
+  } catch (error) {
+    console.error('Error generating letter with OpenAI:', error);
+    throw new Error('Failed to generate letter.');
+  }
 }
 
 function createPrompt(cvText, jobDesc) {
   return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
   The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
   structured according to the AIDA principle with 4 paragraphs: 
-  1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue.;
+  1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue.`;
 }
 
 function handleError(res, error) {
