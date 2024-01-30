@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
-import OpenAIApi from 'openai';
+import OpenAI from 'openai';
 
 dotenv.config();
 
