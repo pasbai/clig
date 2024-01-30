@@ -3,23 +3,13 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
+import OpenAIApi from 'openai';
 
 dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
-
-let openaiClient;
-
-async function initializeOpenAI() {
-  const openai = await import('openai');
-  openaiClient = new openai.default({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
-}
-
-initializeOpenAI();
 
 // Apply rate limiting to prevent abuse
 const limiter = rateLimit({
