@@ -52,7 +52,7 @@ function createPrompt(cvText, jobDesc) {
   return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
   The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
   structured according to the AIDA principle with 4 paragraphs: 
-  1. Attention, 2. Interest, 3. Desire, and 4. Action.`;
+  1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue.;
 }
 
 function handleError(res, error) {
