@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import InputForm from './components/InputForm';
 import './App.css';
-import logo from 'client/public/CLIG.png';
+import logo from 'client/src/CLIG.png';
 
 
 const App = () => {
