@@ -21,7 +21,7 @@ This project is private and currently not open for contributions.
 
 ## License
 
-© The Coding Company, 2023. All Rights Reserved.
+© clig.ai, 2023. All Rights Reserved.
 
 This code is proprietary and confidential. Unauthorized copying of this file, via any medium, is strictly prohibited. This project and its contents are the exclusive property of The Coding COmpany and are intended for The Coding Company personnel only.
 

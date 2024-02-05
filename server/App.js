@@ -21,7 +21,7 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(limiter);
 
-const openaiClient = new OpenAIApi({
+const openaiClient = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
