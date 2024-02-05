@@ -1,4 +1,4 @@
-# Cover Letter Generator
+# clig.ai Cover Letter Intelligent Generator
 
 ## Description
 
