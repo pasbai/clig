@@ -53,7 +53,7 @@ function validateRequest(req) {
 async function generateLetter(cvText, jobDesc) {
   try {
     const response = await oopenai.chat.completions.create({
-      model: 'gpt-3.5-turbo-1106',
+      model: 'gpt-3.5-turbo-0125',
       prompt: createPrompt(cvText, jobDesc),
       max_tokens: 150
     });
