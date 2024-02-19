@@ -8,7 +8,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "parcel src/index.js"
+    "dev": "parcel src/index.html",
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",
@@ -19,8 +20,5 @@
     "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
     "openai": "^4.20.1"
-  },
-  "devDependencies": {
-    "parcel-bundler": "^1.12.5"
   }
 }
