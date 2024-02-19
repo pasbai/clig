@@ -2,6 +2,8 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
+  "license": "UNLICENSED",
+  "private": true,
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -10,7 +12,6 @@
   },
   "keywords": [],
   "author": "",
-  "license": "MIT",
   "dependencies": {
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
