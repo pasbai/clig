@@ -73,6 +73,10 @@ async function generateLetter(cvText, jobDesc) {
     throw new Error('Failed to generate letter.');
   }
 }
+app.use((err, req, res, next) => {
+  console.error('Unexpected error:', err);
+  res.status(500).send('Internal Server Error');
+});
 
 
 function createPrompt(cvText, jobDesc) {
