@@ -50,9 +50,9 @@ function validateRequest(req) {
   }
 }
 
-async function generateLetter(cvText, jobDesc) {
+aasync function generateLetter(cvText, jobDesc) {
   try {
-    const response = await oopenai.chat.completions.create({
+    const response = await openaiClient.chat.completions.create({
       model: 'gpt-3.5-turbo-0125',
       prompt: createPrompt(cvText, jobDesc),
       max_tokens: 150
@@ -63,6 +63,7 @@ async function generateLetter(cvText, jobDesc) {
     throw new Error('Failed to generate letter.');
   }
 }
+
 
 function createPrompt(cvText, jobDesc) {
   return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
