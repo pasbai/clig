@@ -13,7 +13,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const response = await fetch('http://localhost:3000/generate-cover-letter', {
+      const response = await fetch('http://localhost:3001/generate-cover-letter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
