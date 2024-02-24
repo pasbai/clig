@@ -31,22 +31,16 @@ app.get('/', (req, res) => {
   res.send('Hello from the server!');
 });
 
-//app.post('/generate-cover-letter', async (req, res) => {
-  //try {
-    //validateRequest(req);  
-    //const coverLetter = await generateLetter(req.body.cvText, req.body.jobDesc);
-    //res.json({ coverLetter });
-  //} catch (error) {
-    //handleError(res, error);
-  //}
-//});
-
-app.post('/generate-cover-letter', (req, res, next) => {
-  console.log(req.headers);
-  next();
-}, async (req, res) => {
-  // Your existing handler code...
+app.post('/generate-cover-letter', async (req, res) => {
+  try {
+    validateRequest(req);  
+    const coverLetter = await generateLetter(req.body.cvText, req.body.jobDesc);
+    res.json({ coverLetter });
+  } catch (error) {
+    handleError(res, error);
+  }
 });
+
 
 
 const port = process.env.PORT || 3000;
