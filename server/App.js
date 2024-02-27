@@ -4,7 +4,11 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
 import OpenAI from 'openai';
-import { body, validationResult } from 'express-validator'; // Import express-validator
+import { body, validationResult } from 'express-validator';
+import mongoose from 'mongoose'; // Import mongoose
+import bcrypt from 'bcryptjs'; // Use ES6 import for bcryptjs
+import jwt from 'jsonwebtoken'; // Import jsonwebtoken
+import User from './models/User.js'; // Adjust path as necessary
 
 dotenv.config();
 
@@ -15,12 +19,16 @@ app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 
 const limiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minute
-  max: 1 // limit each IP to 1 requests per windowMs
+  windowMs: 1 * 60 * 1000,
+  max: 1
 });
 
-app.use(cors());
 app.use(limiter);
+
+// Database connection
+mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('MongoDB connected'))
+  .catch(err => console.log(err));
 
 const openaiClient = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -28,6 +36,46 @@ const openaiClient = new OpenAI({
 
 app.get('/', (req, res) => {
   res.send('Hello from the server!');
+});
+
+// User Registration
+app.post('/register', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    let user = await User.findOne({ email });
+    if (user) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+    user = new User({ email, password });
+    await user.save();
+    const payload = { userId: user.id };
+    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
+    res.status(201).json({ token });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Error in saving');
+  }
+});
+
+// User Login
+app.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    let user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ message: 'User does not exist' });
+    }
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Incorrect password!' });
+    }
+    const payload = { userId: user.id };
+    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
+    res.json({ token });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ message: 'Server error' });
+  }
 });
 
 // Define validation and sanitization directly in the route
@@ -52,8 +100,6 @@ const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Running on port ${port}`);
 });
-
-// Removed validateRequest function as express-validator is now used
 
 async function generateLetter(cvText, jobDesc) {
   try {
