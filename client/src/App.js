@@ -12,6 +12,13 @@ const App = () => {
     setError('');
     setCoverLetter('');
 
+    // Client-side validation for empty fields
+    if (!formData.cvText.trim() || !formData.jobDesc.trim()) {
+      setError('Both CV text and job description fields are required.');
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const response = await fetch('http://localhost:3001/generate-cover-letter', {
         method: 'POST',
@@ -22,13 +29,14 @@ const App = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
+        const errorResponse = await response.json(); // Assuming the server sends back a JSON with error details
+        throw new Error(`Error: ${errorResponse.message || response.statusText}`);
       }
 
       const result = await response.json();
       setCoverLetter(result.coverLetter);
     } catch (error) {
-      setError('There was an error generating the cover letter.');
+      setError(error.message || 'There was an error generating the cover letter.');
       console.error('Error:', error);
     }
 
