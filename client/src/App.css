@@ -1,12 +1,21 @@
-/* Existing styles */
+/* Existing styles with refinements */
 .App {
   text-align: center;
-  background-color: white;
+  background-color: #ffffff; /* Use hex code for consistency */
 }
 
 .App-logo {
   height: 250px;
-  pointer-events: none;
+  animation: App-logo-spin infinite 20s linear; /* If you want to keep the logo spinning */
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .App-header {
@@ -31,19 +40,17 @@
   margin-bottom: 20px;
 }
 
-.body {
-  font-family: 'Exo 2', sans-serif;
+/* New styles for cover letter generator with slight adjustments */
+.loading, .error {
+  margin: 20px 0;
 }
 
-/* New styles for cover letter generator */
 .loading {
   color: #0275d8; /* A shade of blue for loading indication */
-  margin: 20px 0;
 }
 
 .error {
   color: #d9534f; /* Red color for error messages */
-  margin: 20px 0;
 }
 
 .cover-letter {
@@ -56,7 +63,7 @@
   text-align: left;
 }
 
-/* Responsive design for smaller screens */
+/* Responsive design adjustments */
 @media (max-width: 768px) {
   .cover-letter {
     max-width: 95%;
