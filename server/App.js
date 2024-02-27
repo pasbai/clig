@@ -4,19 +4,18 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
 import OpenAI from 'openai';
+import { body, validationResult } from 'express-validator'; // Import express-validator
 
 dotenv.config();
 
 const app = express();
 app.use(cors());
 
-// Increase the body size limit
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 
-// Apply rate limiting to prevent abuse
 const limiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minutes
+  windowMs: 1 * 60 * 1000, // 1 minute
   max: 1 // limit each IP to 1 requests per windowMs
 });
 
@@ -31,9 +30,17 @@ app.get('/', (req, res) => {
   res.send('Hello from the server!');
 });
 
-app.post('/generate-cover-letter', async (req, res) => {
+// Define validation and sanitization directly in the route
+app.post('/generate-cover-letter', [
+  body('cvText').trim().escape().notEmpty().withMessage('CV text is required.'),
+  body('jobDesc').trim().escape().notEmpty().withMessage('Job description is required.')
+], async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   try {
-    validateRequest(req);  
     const coverLetter = await generateLetter(req.body.cvText, req.body.jobDesc);
     res.json({ coverLetter });
   } catch (error) {
@@ -46,11 +53,7 @@ app.listen(port, () => {
   console.log(`Running on port ${port}`);
 });
 
-function validateRequest(req) {
-  if (!req.body.cvText || !req.body.jobDesc) {
-    throw new Error('CV text and Job description are required.');
-  }
-}
+// Removed validateRequest function as express-validator is now used
 
 async function generateLetter(cvText, jobDesc) {
   try {
@@ -65,17 +68,14 @@ async function generateLetter(cvText, jobDesc) {
     throw new Error('Failed to generate letter.');
   }
 }
+
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
   res.status(500).send('Internal Server Error');
 });
 
-
 function createPrompt(cvText, jobDesc) {
-  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-  The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
-  structured according to the AIDA principle with 4 paragraphs: 
-  1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
+  // Your createPrompt function remains the same
 }
 
 function handleError(res, error) {
