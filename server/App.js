@@ -16,8 +16,8 @@ app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 5
 
 // Apply rate limiting to prevent abuse
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 50 // limit each IP to 50 requests per windowMs
+  windowMs: 1 * 60 * 1000, // 1 minutes
+  max: 1 // limit each IP to 1 requests per windowMs
 });
 
 app.use(cors());
@@ -40,8 +40,6 @@ app.post('/generate-cover-letter', async (req, res) => {
     handleError(res, error);
   }
 });
-
-
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
