@@ -1,13 +1,13 @@
-const Modal = ({ onClose, children }) => {
-    return (
-      <div className="modal-backdrop">
-        <div className="modal-content">
-          {children}
-          <button onClick={onClose}>Close</button>
-        </div>
+const Modal = ({ onClose, children, show }) => {
+  return (
+    <div className={show ? "modal-backdrop show" : "modal-backdrop"} onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        {children}
+        <button onClick={onClose}>Close</button>
       </div>
-    );
-  };
-  
+    </div>
+  );
+};
+
   export default Modal;
   

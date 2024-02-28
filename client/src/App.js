@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import './App.css';
-import { BrowserRouter as Router } from 'react-router-dom';
 import Header from './components/Header';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
-import Modal from './componenents/Modal'
+import Modal from './components/Modal';
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
@@ -47,23 +46,21 @@ const App = () => {
     setIsLoading(false);
   };
 
-  const toggleModal = () => setShowModal(!showModal); // Function to toggle modal display
-
-  
-return (
-  <div className="App">
-    <Header onRegisterClick={() => setShowModal(true)} /> {/* Assuming you pass a prop to show modal */}
-    {showModal && (
-      <Modal onClose={() => setShowModal(false)}>
-        <RegistrationForm />
-      </Modal>
-    )}
-    <InputForm onSubmit={handleFormSubmit} />
-        {isLoading && <p>Loading...</p>}
-        {error && <p className='error'>{error}</p>}
-        {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-      </div>
-      );
-    };
+  return (
+    <div className="App">
+      <Header onRegisterClick={() => setShowModal(true)} />
+      {showModal && (
+        <Modal onClose={() => setShowModal(false)}>
+          <RegistrationForm />
+        </Modal>
+      )}
+      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" className="App-logo" />
+      <InputForm onSubmit={handleFormSubmit} />
+      {isLoading && <p>Loading...</p>}
+      {error && <p className='error'>{error}</p>}
+      {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
+    </div>
+  );
+};
 
 export default App;

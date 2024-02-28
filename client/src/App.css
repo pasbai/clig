@@ -5,6 +5,7 @@
   --background-color: #ffffff; /* White background for contrast and clarity */
   --accent-color: #0056b3; /* Blue for interactive elements for a pop of color */
   --error-color: #d9534f; /* Red for error messages */
+  --modal-background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for modals */
 }
 
 /* General App styling */
@@ -68,30 +69,44 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
-  display: flex;
+  width: 100%; /* Cover the full width */
+  height: 100%; /* Cover the full height */
+  background-color: var(--modal-background-color); /* Use variable for semi-transparent background */
+  display: none; /* Hide it initially */
   justify-content: center;
-  align-items: flex-start; /* Align items at the start (top) but centered horizontally */
-  padding-top: 10vh; /* Push down a bit from the top */
-  z-index: 1000; /* Ensure it's above other content */
+  align-items: center; /* Center vertically and horizontally */
+  z-index: 1000; /* High enough to be above other content */
+}
+
+/* Show the modal when it's supposed to be visible */
+.modal-backdrop.show {
+  display: flex; /* Use flex only when showing the modal */
 }
 
 .modal-content {
-  background-color: #fff;
+  background-color: var(--background-color);
   padding: 20px;
   border-radius: 5px;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Adds a subtle shadow around the modal */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  width: 90%; /* Responsive width */
+  max-width: 500px; /* Maximum width */
 }
 
+/* Close button specifically for the modal */
+.modal-close-button {
+  margin-top: 10px; /* Spacing above the close button */
+}
 
 /* Responsive Design Adjustments */
 @media (max-width: 768px) {
   .cover-letter {
     max-width: 95%;
     padding: 15px;
+  }
+  
+  /* Modal responsive adjustments */
+  .modal-content {
+    width: 95%; /* More responsive width */
+    padding: 15px; /* Slightly less padding */
   }
 }
