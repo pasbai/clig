@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom';
-import Header from './components/Header'; // Ensure this is correctly set up
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Header from './components/Header';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
 
@@ -49,15 +49,17 @@ const App = () => {
     <Router>
       <div className="App">
         <Header />
-        <Switch>
-          <Route path="/register" component={RegistrationForm} />
-          <Route path="/">
-            <InputForm onSubmit={handleFormSubmit} />
-            {isLoading && <p>Loading...</p>}
-            {error && <p className='error'>{error}</p>}
-            {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-          </Route>
-        </Switch>
+        <Routes>
+          <Route path="/register" element={<RegistrationForm />} />
+          <Route path="/" element={
+            <>
+              <InputForm onSubmit={handleFormSubmit} />
+              {isLoading && <p>Loading...</p>}
+              {error && <p className='error'>{error}</p>}
+              {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
+            </>
+          } />
+        </Routes>
       </div>
     </Router>
   );
