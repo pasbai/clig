@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import './App.css';
-import Header from './components/Header';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
 import Modal from './components/Modal';
@@ -9,7 +8,7 @@ const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [showModal, setShowModal] = useState(false); // State to control modal visibility
+  const [showModal, setShowModal] = useState(false);
 
   const handleFormSubmit = async (formData) => {
     setIsLoading(true);
@@ -46,11 +45,18 @@ const App = () => {
     setIsLoading(false);
   };
 
+  // Function to toggle the modal's visibility
+  const toggleModal = () => {
+    setShowModal(!showModal);
+  };
+
   return (
     <div className="App">
-      <Header onRegisterClick={() => setShowModal(true)} />
+      <div className="header">
+        <button className="registerButton" onClick={toggleModal}>Register</button>
+      </div>
       {showModal && (
-        <Modal onClose={() => setShowModal(false)}>
+        <Modal onClose={toggleModal}>
           <RegistrationForm />
         </Modal>
       )}
