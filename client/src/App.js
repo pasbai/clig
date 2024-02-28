@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import InputForm from './components/InputForm';
 import './App.css';
+import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom';
+import Header from './components/Header'; // Ensure this is correctly set up
+import InputForm from './components/InputForm';
+import RegistrationForm from './components/RegistrationForm';
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
@@ -12,7 +15,6 @@ const App = () => {
     setError('');
     setCoverLetter('');
 
-    // Client-side validation for empty fields
     if (!formData.cvText.trim() || !formData.jobDesc.trim()) {
       setError('Both CV text and job description fields are required.');
       setIsLoading(false);
@@ -29,7 +31,7 @@ const App = () => {
       });
 
       if (!response.ok) {
-        const errorResponse = await response.json(); // Assuming the server sends back a JSON with error details
+        const errorResponse = await response.json();
         throw new Error(`Error: ${errorResponse.message || response.statusText}`);
       }
 
@@ -44,15 +46,21 @@ const App = () => {
   };
 
   return (
-    <div className="App">
-      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" className="App-logo" />
-      <InputForm onSubmit={handleFormSubmit} />
-  
-      {isLoading && <p>Loading...</p>}
-      {error && <p className='error'>{error}</p>}
-      {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-    </div>
-  );  
+    <Router>
+      <div className="App">
+        <Header />
+        <Switch>
+          <Route path="/register" component={RegistrationForm} />
+          <Route path="/">
+            <InputForm onSubmit={handleFormSubmit} />
+            {isLoading && <p>Loading...</p>}
+            {error && <p className='error'>{error}</p>}
+            {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
+          </Route>
+        </Switch>
+      </div>
+    </Router>
+  );
 };
 
 export default App;
