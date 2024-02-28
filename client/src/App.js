@@ -45,14 +45,14 @@ const App = () => {
 
   return (
     <div className="App">
-    <img src="%PUBLIC_URL%/icons/icon-512x512.png" alt="CLIG Logo" className="App-logo" />
+      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" className="App-logo" />
       <InputForm onSubmit={handleFormSubmit} />
-
+  
       {isLoading && <p>Loading...</p>}
       {error && <p className='error'>{error}</p>}
       {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
     </div>
-  );
+  );  
 };
 
 export default App;
