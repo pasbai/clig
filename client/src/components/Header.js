@@ -1,10 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
-const Header = () => {
+const Header = ({ onRegisterClick }) => {
   return (
     <header className="App-header">
-      <Link to="/register" className="register-button">Register</Link> {/* Style .register-button as needed */}
+      <button onClick={onRegisterClick}>Register</button>
     </header>
   );
 };

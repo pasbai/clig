@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import './App.css';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router } from 'react-router-dom';
 import Header from './components/Header';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
+import Modal from './componenents/Modal'
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showModal, setShowModal] = useState(false); // State to control modal visibility
 
   const handleFormSubmit = async (formData) => {
     setIsLoading(true);
@@ -45,21 +47,19 @@ const App = () => {
     setIsLoading(false);
   };
 
+  const toggleModal = () => setShowModal(!showModal); // Function to toggle modal display
+
   return (
     <Router>
       <div className="App">
-        <Header />
-        <Routes>
-          <Route path="/register" element={<RegistrationForm />} />
-          <Route path="/" element={
-            <>
-              <InputForm onSubmit={handleFormSubmit} />
-              {isLoading && <p>Loading...</p>}
-              {error && <p className='error'>{error}</p>}
-              {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-            </>
-          } />
-        </Routes>
+        <Header onRegisterClick={toggleModal} /> {/* Pass the toggle function to Header */}
+        {showModal && <Modal onClose={toggleModal}>
+          <RegistrationForm />
+        </Modal>}
+        <InputForm onSubmit={handleFormSubmit} />
+        {isLoading && <p>Loading...</p>}
+        {error && <p className='error'>{error}</p>}
+        {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
       </div>
     </Router>
   );
