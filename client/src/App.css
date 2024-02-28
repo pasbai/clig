@@ -1,69 +1,70 @@
-/* Existing styles with refinements */
+/* Root variable definitions for easy theme management */
+:root {
+  --primary-color: #000000; /* Black for primary text and elements */
+  --secondary-color: #333333; /* Dark gray for body text to ease readability */
+  --background-color: #ffffff; /* White background for contrast and clarity */
+  --accent-color: #0056b3; /* Blue for interactive elements for a pop of color */
+  --error-color: #d9534f; /* Red for error messages */
+}
+
+/* General App styling */
 .App {
   text-align: center;
-  background-color: #ffffff; /* Use hex code for consistency */
+  background-color: var(--background-color);
+  color: var(--primary-color); /* Primary text color */
 }
 
 .App-logo {
   height: 250px;
-  animation: App-logo-spin infinite 20s linear; /* If you want to keep the logo spinning */
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  pointer-events: none;
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: #282c34; /* A dark background for the header for contrast */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: calc(10px + 2vmin);
-  color: white;
+  color: var(--background-color); /* White text on dark background */
 }
 
 .App-link {
-  color: #61dafb;
+  color: var(--accent-color); /* Accent color for links */
 }
 
 .App-title {
   font-family: 'Exo 2', sans-serif;
   font-size: 48px;
-  color: black;
   margin-bottom: 20px;
 }
 
-/* New styles for cover letter generator with slight adjustments */
+/* Additional App Components */
 .loading, .error {
   margin: 20px 0;
 }
 
 .loading {
-  color: #0275d8; /* A shade of blue for loading indication */
+  color: var(--accent-color); /* Use accent color for loading indication */
 }
 
 .error {
-  color: #d9534f; /* Red color for error messages */
+  color: var(--error-color); /* Specific color for error messages */
 }
 
 .cover-letter {
-  background-color: #f8f8f8;
+  background-color: #f8f8f8; /* Light gray background for the cover letter section */
   border: 1px solid #ddd;
   padding: 20px;
   margin: 20px auto;
   border-radius: 4px;
   max-width: 80%;
   text-align: left;
+  color: var(--secondary-color); /* Dark gray for readability */
 }
 
-/* Responsive design adjustments */
+/* Responsive Design Adjustments */
 @media (max-width: 768px) {
   .cover-letter {
     max-width: 95%;
