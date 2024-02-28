@@ -49,20 +49,21 @@ const App = () => {
 
   const toggleModal = () => setShowModal(!showModal); // Function to toggle modal display
 
-  return (
-    <Router>
-      <div className="App">
-        <Header onRegisterClick={toggleModal} /> {/* Pass the toggle function to Header */}
-        {showModal && <Modal onClose={toggleModal}>
-          <RegistrationForm />
-        </Modal>}
-        <InputForm onSubmit={handleFormSubmit} />
+  
+return (
+  <div className="App">
+    <Header onRegisterClick={() => setShowModal(true)} /> {/* Assuming you pass a prop to show modal */}
+    {showModal && (
+      <Modal onClose={() => setShowModal(false)}>
+        <RegistrationForm />
+      </Modal>
+    )}
+    <InputForm onSubmit={handleFormSubmit} />
         {isLoading && <p>Loading...</p>}
         {error && <p className='error'>{error}</p>}
         {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
       </div>
-    </Router>
-  );
-};
+      );
+    };
 
 export default App;
