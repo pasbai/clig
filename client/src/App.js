@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
-import RegistrationForm from './components/RegistrationForm';
-import LoginForm from './components/LoginForm'; // Ensure you have this component
 import Modal from './components/Modal';
+import LoginForm from './components/LoginForm';
+import RegistrationForm from './components/RegistrationForm';
+import PasswordResetRequestForm from './components/PasswordResetRequestForm';
+import PasswordResetForm from './components/PasswordResetForm';
+
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
@@ -14,16 +18,17 @@ const App = () => {
   const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
-    const checkUserSession = async () => {
+    // Check if the user is logged in when the app loads
+    const verifySession = async () => {
       try {
         const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/auth/verify`, {
-          credentials: 'include',
+          credentials: 'include', // Necessary to include cookies
         });
         if (response.ok) {
-          const { isLoggedIn, email } = await response.json();
-          setIsLoggedIn(isLoggedIn);
-          if (isLoggedIn) {
-            setUserEmail(email);
+          const data = await response.json();
+          setIsLoggedIn(data.isLoggedIn);
+          if (data.isLoggedIn) {
+            setUserEmail(data.email); // Assuming the backend sends back the email
           }
         }
       } catch (error) {
@@ -31,7 +36,7 @@ const App = () => {
       }
     };
 
-    checkUserSession();
+    verifySession();
   }, []);
 
   const handleLogout = async () => {
@@ -50,32 +55,37 @@ const App = () => {
   };
 
   return (
-    <div className="App">
-      <div className="header">
-        {!isLoggedIn ? (
-          <button className="registerButton" onClick={() => setShowModal(true)}>Register/Login</button>
-        ) : (
-          <>
-            <span>{userEmail}</span>
-            <button className="logoutButton" onClick={handleLogout}>Logout</button>
-          </>
-        )}
+    <Router>
+      <div className="App">
+        <div className="header">
+          {!isLoggedIn ? (
+            <button onClick={() => {/* toggle modal for login or registration */}}>Register/Login</button>
+          ) : (
+            <>
+              <span>{userEmail}</span>
+              <button onClick={handleLogout}>Logout</button>
+            </>
+          )}
+        </div>
+        {/* Modal logic for registration/login could go here */}
+        <Switch>
+          <Route path="/request-password-reset">
+            {isLoggedIn ? <Redirect to="/" /> : <PasswordResetRequestForm />}
+          </Route>
+          <Route path="/reset-password">
+            {isLoggedIn ? <Redirect to="/" /> : <PasswordResetForm />}
+          </Route>
+          <Route exact path="/">
+            {/* Your main page content */}
+            <InputForm onSubmit={handleFormSubmit} />
+            {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
+          </Route>
+          {/* Add other routes as needed */}
+        </Switch>
+        {isLoading && <p>Loading...</p>}
+        {error && <p className='error'>{error}</p>}
       </div>
-      {showModal && (
-        <Modal onClose={() => setShowModal(false)}>
-          {!isLoggedIn ? <LoginForm onLoginSuccess={(email) => {
-            setIsLoggedIn(true);
-            setUserEmail(email);
-            setShowModal(false);
-          }} /> : <RegistrationForm />}
-        </Modal>
-      )}
-      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" className="App-logo" />
-      <InputForm onSubmit={handleFormSubmit} />
-      {isLoading && <p>Loading...</p>}
-      {error && <p className='error'>{error}</p>}
-      {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-    </div>
+    </Router>
   );
 };
 
