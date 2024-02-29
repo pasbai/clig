@@ -15,7 +15,7 @@ const App = () => {
     setError('');
     setCoverLetter('');
 
-    if (!formData.cvText.trim() || !formData.jobDesc.trim()) {
+    if(!formData.cvText.trim().length || !formData.jobDesc.trim().length){
       setError('Both CV text and job description fields are required.');
       setIsLoading(false);
       return;
