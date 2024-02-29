@@ -1,10 +1,14 @@
-// models/User.js
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 const UserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
-  password: { type: String, required: true }
+  password: { type: String, required: true },
+  emailVerified: { type: Boolean, default: false },
+  emailVerificationToken: { type: String },
+  emailVerificationTokenExpires: { type: Date },
+  passwordResetToken: { type: String },
+  passwordResetTokenExpires: { type: Date }
 });
 
 // Pre-save hook to hash password before saving a user

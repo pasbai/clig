@@ -12,6 +12,9 @@ import jwt from 'jsonwebtoken';
 import User from './models/User.js'; 
 import AWS from 'aws-sdk';
 import { generateToken } from './utils/tokenGenerator';
+import cookieParser from 'cookie-parser';
+import crypto from 'crypto'; // Import the crypto module
+
 
 dotenv.config();
 
@@ -28,11 +31,14 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
+app.use(cookieParser());
 app.use(limiter);
 
 const { generateToken } = require('./utils/tokenGenerator');
 
-// Database connection
+app.use(cookieParser());
+
+// MongoDB connection
 mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
@@ -101,7 +107,16 @@ app.post('/login', async (req, res) => {
     }
     const payload = { userId: user.id };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
-    // Consider sending the token in a HttpOnly cookie for added security
+    
+    // Set token in HttpOnly cookie
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production', // Enable secure flag on production
+      sameSite: 'strict',
+      maxAge: 24 * 60 * 60 * 1000, // 1 day
+    });
+
+    res.status(200).json({ message: 'Authentication successful' });
     res.json({ token });
   } catch (e) {
     console.error(e);
@@ -161,7 +176,6 @@ app.use((err, req, res, next) => {
 });
 
 // AI logic
-
 // Define validation and sanitization directly in the route for generating a cover letter
 app.post('/generate-cover-letter', [
   body('cvText').trim().escape().notEmpty().withMessage('CV text is required.'),
