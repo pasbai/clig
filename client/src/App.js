@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
+import LoginForm from './components/LoginForm'; // Ensure you have this component
 import Modal from './components/Modal';
 
 const App = () => {
@@ -10,74 +11,63 @@ const App = () => {
   const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
-    // Check if the user is logged in when the app loads
-    const verifySession = async () => {
+    const checkUserSession = async () => {
       try {
-        const response = await fetch('http://localhost:3001/auth/verify', {
-          credentials: 'include', // Necessary to include cookies
+        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/auth/verify`, {
+          credentials: 'include',
         });
         if (response.ok) {
-          const data = await response.json();
-          setIsLoggedIn(data.isLoggedIn);
+          const { isLoggedIn, email } = await response.json();
+          setIsLoggedIn(isLoggedIn);
+          if (isLoggedIn) {
+            setUserEmail(email);
+          }
         }
       } catch (error) {
         console.error('Session verification error:', error);
       }
     };
 
-    verifySession();
+    checkUserSession();
   }, []);
 
-  const handleFormSubmit = async (formData) => {
-    setIsLoading(true);
-    setError('');
-    setCoverLetter('');
-
-    if(!formData.cvText.trim().length || !formData.jobDesc.trim().length){
-      setError('Both CV text and job description fields are required.');
-      setIsLoading(false);
-      return;
-    }
-
+  const handleLogout = async () => {
     try {
-      const response = await fetch('http://localhost:3001/generate-cover-letter', {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/logout`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        credentials: 'include',
       });
-
-      if (!response.ok) {
-        const errorResponse = await response.json();
-        throw new Error(`Error: ${errorResponse.message || response.statusText}`);
+      if (response.ok) {
+        setIsLoggedIn(false);
+        setUserEmail('');
       }
-
-      const result = await response.json();
-      setCoverLetter(result.coverLetter);
     } catch (error) {
-      setError(error.message || 'There was an error generating the cover letter.');
-      console.error('Error:', error);
+      console.error('Logout error:', error);
     }
-
-    setIsLoading(false);
-  };
-
-  // Function to toggle the modal's visibility
-  const toggleModal = () => {
-    setShowModal(!showModal);
   };
 
   return (
     <div className="App">
       <div className="header">
-        <button className="registerButton" onClick={toggleModal}>Register</button>
+        {!isLoggedIn ? (
+          <button className="registerButton" onClick={() => setShowModal(true)}>Register/Login</button>
+        ) : (
+          <>
+            <span>{userEmail}</span>
+            <button className="logoutButton" onClick={handleLogout}>Logout</button>
+          </>
+        )}
       </div>
       {showModal && (
-        <Modal onClose={toggleModal}>
-          <RegistrationForm />
+        <Modal onClose={() => setShowModal(false)}>
+          {!isLoggedIn ? <LoginForm onLoginSuccess={(email) => {
+            setIsLoggedIn(true);
+            setUserEmail(email);
+            setShowModal(false);
+          }} /> : <RegistrationForm />}
         </Modal>
       )}
       <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" className="App-logo" />
