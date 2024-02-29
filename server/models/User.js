@@ -8,7 +8,8 @@ const UserSchema = new mongoose.Schema({
   emailVerificationToken: { type: String },
   emailVerificationTokenExpires: { type: Date },
   passwordResetToken: { type: String },
-  passwordResetTokenExpires: { type: Date }
+  passwordResetTokenExpires: { type: Date },
+  isVerified: { type: Boolean, default: false },
 });
 
 // Pre-save hook to hash password before saving a user

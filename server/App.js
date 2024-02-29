@@ -13,7 +13,7 @@ import User from './models/User.js';
 import AWS from 'aws-sdk';
 import { generateToken } from './utils/tokenGenerator';
 import cookieParser from 'cookie-parser';
-import crypto from 'crypto'; // Import the crypto module
+import crypto from 'crypto';
 
 
 dotenv.config();
@@ -58,7 +58,7 @@ const sendEmail = async (to, subject, body) => {
     Destination: { ToAddresses: [to] },
     Message: {
       Subject: { Data: subject },
-      Body: { Text: { Data: body } }
+      Body: { Text: { Data: htmlbody } }
     }
   };
 
@@ -79,14 +79,36 @@ app.post('/register', async (req, res) => {
     if (user) {
       return res.status(400).json({ message: 'User already exists' });
     }
+    
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const emailVerificationToken = crypto.randomBytes(20).toString('hex');
+    const emailVerificationTokenExpires = new Date(Date.now() + 3600000); // 1 hour from now
 
-    user = new User({ email, password });
+    user = new User({
+      email,
+      password: hashedPassword,
+      emailVerificationToken,
+      emailVerificationTokenExpires,
+    });
+    
     await user.save();
+
+    // Assuming user, emailVerificationToken are defined after your user registration logic
+    const verificationLink = `https://clig.ai/verify-email?token=${emailVerificationToken}`;
+    await sendEmail(
+      user.email,
+      'Verify your email',
+      `<p>Please click this link to verify your email: <a href="${verificationLink}">Verify Email</a></p>`
+    );
+
     const payload = { userId: user.id };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
     res.status(201).json({ token });
-  } catch (error) {
+  } 
+  
+  catch (error) {
     console.error(error);
+    res.status(201).json({ message: 'Please check your email to verify your account.' });
     res.status(500).send('Error in saving');
   }
 });
@@ -127,12 +149,26 @@ app.post('/login', async (req, res) => {
 // Verify Email
 app.get('/verify-email', async (req, res) => {
   const { token } = req.query;
-  const userId = await verifyEmailToken(token); // Implement this to verify the token and get the user ID
-  if (userId) {
-    await User.findByIdAndUpdate(userId, { isVerified: true });
+
+  try {
+    const user = await User.findOne({
+      emailVerificationToken: token,
+      emailVerificationTokenExpires: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid or expired token.' });
+    }
+
+    user.isVerified = true;
+    user.emailVerificationToken = undefined;
+    user.emailVerificationTokenExpires = undefined;
+    await user.save();
+
     res.json({ message: 'Your email has been verified.' });
-  } else {
-    res.status(400).json({ message: 'Invalid or expired token.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('An error occurred.');
   }
 });
 
