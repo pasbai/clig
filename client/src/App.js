@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import InputForm from './components/InputForm';
 import RegistrationForm from './components/RegistrationForm';
@@ -9,6 +9,26 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    // Check if the user is logged in when the app loads
+    const verifySession = async () => {
+      try {
+        const response = await fetch('http://localhost:3001/auth/verify', {
+          credentials: 'include', // Necessary to include cookies
+        });
+        if (response.ok) {
+          const data = await response.json();
+          setIsLoggedIn(data.isLoggedIn);
+        }
+      } catch (error) {
+        console.error('Session verification error:', error);
+      }
+    };
+
+    verifySession();
+  }, []);
 
   const handleFormSubmit = async (formData) => {
     setIsLoading(true);

@@ -197,7 +197,7 @@ app.post('/request-password-reset', async (req, res) => {
     const resetToken = generateResetToken(); // Implement this function to generate a secure token
     // Save the token in your database, associated with the user, with an expiration
     await saveResetToken(user.id, resetToken);
-    const resetUrl = `https://yourapp.com/reset-password?token=${resetToken}`;
+    const resetUrl = `https://clig.ai/reset-password?token=${resetToken}`;
     await sendEmail(email, 'Password Reset', `Please click on the following link to reset your password: ${resetUrl}`);
   }
   // Always return the same message to avoid user enumeration
