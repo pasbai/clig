@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
+// Import useHistory from react-router-dom if you are using React Router for navigation
+import { useHistory } from 'react-router-dom';
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
+  const [message, setMessage] = useState(''); // To display feedback to the user
+  const history = useHistory(); // For redirecting the user
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -12,24 +16,30 @@ const RegistrationForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // Add the code to call your backend to register the user here
-    console.log('Form data submitted:', formData);
+    setMessage(''); // Reset message
 
     try {
-      const response = await fetch('http://localhost:3001/register', {
+      const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
       });
-      if (!response.ok) throw new Error('Registration failed');
+      if (!response.ok) {
+        // If server responds with an error status, throw an error
+        const errorResponse = await response.json();
+        throw new Error(errorResponse.message || 'Registration failed');
+      }
       const result = await response.json();
       console.log('Registration successful:', result);
-      // Handle successful registration (e.g., redirect to login page or display success message)
+      // Optionally, redirect to login page or display a success message
+      setMessage('Registration successful. Please check your email to verify your account.');
+      // Redirect user after successful registration, e.g., to the login page
+      // history.push('/login');
     } catch (error) {
       console.error('Registration error:', error);
-      // Handle registration errors (e.g., display error message)
+      setMessage(error.message); // Display error message to the user
     }
   };
 
@@ -52,6 +62,7 @@ const RegistrationForm = () => {
         required
       />
       <button type="submit">Register</button>
+      {message && <p>{message}</p>} {/* Display feedback message here */}
     </form>
   );
 };
