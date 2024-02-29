@@ -1,3 +1,5 @@
+import './Modal.css';
+
 const Modal = ({ onClose, children }) => {
   return (
     <div className="modal-backdrop">

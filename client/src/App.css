@@ -83,38 +83,6 @@
   font-size: 1rem;
 }
 
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%; /* Cover the full width */
-  height: 100%; /* Cover the full height */
-  background-color: var(--modal-background-color); /* Use variable for semi-transparent background */
-  display: none; /* Hide it initially */
-  justify-content: center;
-  align-items: center; /* Center vertically and horizontally */
-  z-index: 1000; /* High enough to be above other content */
-}
-
-/* Show the modal when it's supposed to be visible */
-.modal-backdrop.show {
-  display: flex; /* Use flex only when showing the modal */
-}
-
-.modal-content {
-  background-color: var(--background-color);
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-  width: 90%; /* Responsive width */
-  max-width: 500px; /* Maximum width */
-}
-
-/* Close button specifically for the modal */
-.modal-close-button {
-  margin-top: 10px; /* Spacing above the close button */
-}
-
 /* Responsive Design Adjustments */
 @media (max-width: 768px) {
   .cover-letter {
