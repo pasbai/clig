@@ -5,16 +5,17 @@ import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
 import OpenAI from 'openai';
 import { body, validationResult } from 'express-validator';
-import mongoose from 'mongoose'; // Import mongoose
-import bcrypt from 'bcryptjs'; // Use ES6 import for bcryptjs
-import jwt from 'jsonwebtoken'; // Import jsonwebtoken
-import User from './models/User.js'; // Adjust path as necessary
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs'; 
+import jwt from 'jsonwebtoken';
+import User from './models/User.js'; 
+import AWS from 'aws-sdk';
+
 
 dotenv.config();
 
 const app = express();
 app.use(cors());
-
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 
@@ -38,6 +39,33 @@ app.get('/', (req, res) => {
   res.send('Hello from the server!');
 });
 
+// Configure AWS SES
+AWS.config.update({
+  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  region: process.env.AWS_REGION
+});
+const ses = new AWS.SES({ apiVersion: '2021-12-15' });
+
+const sendEmail = async (to, subject, body) => {
+  const params = {
+    Source: 'contact@clig.ai',
+    Destination: { ToAddresses: [to] },
+    Message: {
+      Subject: { Data: subject },
+      Body: { Text: { Data: body } }
+    }
+  };
+
+  try {
+    const data = await ses.sendEmail(params).promise();
+    console.log("Email sent:", data);
+  } catch (error) {
+    console.error("Error sending email:", error);
+    throw error;
+  }
+};
+
 // User Registration
 app.post('/register', async (req, res) => {
   try {
@@ -46,6 +74,7 @@ app.post('/register', async (req, res) => {
     if (user) {
       return res.status(400).json({ message: 'User already exists' });
     }
+
     user = new User({ email, password });
     await user.save();
     const payload = { userId: user.id };
@@ -61,20 +90,23 @@ app.post('/register', async (req, res) => {
 app.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-    let user = await User.findOne({ email });
+    const user = await User.findOne({ email });
     if (!user) {
-      return res.status(400).json({ message: 'User does not exist' });
+      // To prevent user enumeration, use a generic error message
+      return res.status(401).json({ message: 'Invalid login credentials' });
     }
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(400).json({ message: 'Incorrect password!' });
+      // Same as above, use a generic message
+      return res.status(401).json({ message: 'Invalid login credentials' });
     }
     const payload = { userId: user.id };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
+    // Consider sending the token in a HttpOnly cookie for added security
     res.json({ token });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ message: 'Server error' });
+    res.status(500).json({ message: 'An error occurred during the login process' });
   }
 });
 
