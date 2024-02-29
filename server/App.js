@@ -3,41 +3,39 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
-import OpenAI from 'openai';
+import OpenAI from "openai";
+import { Configuration, OpenAIApi } from "openai";
 import { body, validationResult } from 'express-validator';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs'; 
 import jwt from 'jsonwebtoken';
 import User from './models/User.js'; 
 import AWS from 'aws-sdk';
-
+import { generateToken } from './utils/tokenGenerator';
 
 dotenv.config();
 
-const app = express();
-app.use(cors());
-app.use(bodyParser.json({ limit: '50mb' }));
-app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
+const openaiClient = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 const limiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   max: 1
 });
 
+const app = express();
+app.use(cors());
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 app.use(limiter);
+
+const { generateToken } = require('./utils/tokenGenerator');
 
 // Database connection
 mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
-
-const openaiClient = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
-app.get('/', (req, res) => {
-  res.send('Hello from the server!');
-});
 
 // Configure AWS SES
 AWS.config.update({
@@ -45,6 +43,7 @@ AWS.config.update({
   secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
   region: process.env.AWS_REGION
 });
+
 const ses = new AWS.SES({ apiVersion: '2021-12-15' });
 
 const sendEmail = async (to, subject, body) => {
@@ -110,7 +109,60 @@ app.post('/login', async (req, res) => {
   }
 });
 
-// Define validation and sanitization directly in the route
+// Verify Email
+app.get('/verify-email', async (req, res) => {
+  const { token } = req.query;
+  const userId = await verifyEmailToken(token); // Implement this to verify the token and get the user ID
+  if (userId) {
+    await User.findByIdAndUpdate(userId, { isVerified: true });
+    res.json({ message: 'Your email has been verified.' });
+  } else {
+    res.status(400).json({ message: 'Invalid or expired token.' });
+  }
+});
+
+// Request Password Reset
+app.post('/request-password-reset', async (req, res) => {
+  const { email } = req.body;
+  const user = await User.findOne({ email });
+  if (user) {
+    const resetToken = generateResetToken(); // Implement this function to generate a secure token
+    // Save the token in your database, associated with the user, with an expiration
+    await saveResetToken(user.id, resetToken);
+    const resetUrl = `https://yourapp.com/reset-password?token=${resetToken}`;
+    await sendEmail(email, 'Password Reset', `Please click on the following link to reset your password: ${resetUrl}`);
+  }
+  // Always return the same message to avoid user enumeration
+  res.json({ message: 'If an account with that email exists, a password reset link will be sent.' });
+});
+
+// Reset Password
+app.post('/reset-password', async (req, res) => {
+  const { token, newPassword } = req.body;
+  const userId = await verifyResetToken(token); // Implement to check if the token is valid and return the user ID
+  if (userId) {
+    const hashedPassword = await bcrypt.hash(newPassword, 12);
+    await User.findByIdAndUpdate(userId, { password: hashedPassword });
+    // Optionally, invalidate the token after use
+    res.json({ message: 'Your password has been updated.' });
+  } else {
+    res.status(400).json({ message: 'Invalid or expired token.' });
+  }
+});
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Running on port ${port}`);
+});
+
+app.use((err, req, res, next) => {
+  console.error('Unexpected error:', err);
+  res.status(500).send('Internal Server Error');
+});
+
+// AI logic
+
+// Define validation and sanitization directly in the route for generating a cover letter
 app.post('/generate-cover-letter', [
   body('cvText').trim().escape().notEmpty().withMessage('CV text is required.'),
   body('jobDesc').trim().escape().notEmpty().withMessage('Job description is required.')
@@ -128,38 +180,38 @@ app.post('/generate-cover-letter', [
   }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Running on port ${port}`);
-});
+// Helper function to create a prompt for OpenAI
+function createPrompt(cvText, jobDesc) {
+  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
+    The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
+    structured according to the AIDA principle with 4 paragraphs: 
+    1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
+}
 
+// Function to generate a cover letter using OpenAI
 async function generateLetter(cvText, jobDesc) {
   try {
-    const response = await openaiClient.chat.completions.create({
+    const completion = await openaiClient.chat.completions.create({
       model: 'gpt-3.5-turbo-0125',
-      prompt: createPrompt(cvText, jobDesc),
-      max_tokens: 150
+      messages: [
+        {
+          role: "system",
+          content: "You are a helpful assistant."
+        },
+        {
+          role: "user",
+          content: createPrompt(cvText, jobDesc)
+        }
+      ],
     });
-    return response.data.choices[0].text;
+    return completion.data.choices[0].message.content;
   } catch (error) {
     console.error('Error generating letter with OpenAI:', error);
     throw new Error('Failed to generate letter.');
   }
 }
 
-app.use((err, req, res, next) => {
-  console.error('Unexpected error:', err);
-  res.status(500).send('Internal Server Error');
-});
-
-function createPrompt(cvText, jobDesc) {
-  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-  The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
-  structured according to the AIDA principle with 4 paragraphs: 
-  1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
-}
-
-
+// Error handling function
 function handleError(res, error) {
   console.error('Error:', error);
   res.status(500).send('An error occurred while generating the cover letter.');
