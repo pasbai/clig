@@ -38,6 +38,23 @@ const { generateToken } = require('./utils/tokenGenerator');
 
 app.use(cookieParser());
 
+// Session Verification Endpoint
+app.get('/auth/verify', (req, res) => {
+  const token = req.cookies.token;
+  if (!token) {
+    return res.status(401).json({ isLoggedIn: false });
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    if (err) {
+      return res.status(401).json({ isLoggedIn: false });
+    }
+    // Optionally, return user information you might need in the UI
+    return res.json({ isLoggedIn: true, userId: decoded.userId });
+  });
+});
+
+
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('MongoDB connected'))
