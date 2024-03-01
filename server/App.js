@@ -231,14 +231,22 @@ app.post('/reset-password', async (req, res) => {
 });
 
 // AI logic setup
+
 // Endpoint to generate a cover letter
-app.post('/generate-cover-letter', async (req, res) => {
-  const { cvText, jobDesc } = req.body;
-  
-  // Validate input
-  if (!cvText || !jobDesc) {
-    return res.status(400).json({ message: "CV text and job description are required." });
+app.post('/generate-cover-letter', [
+  // Validate that cvText and jobDesc are not empty
+  body('cvText').not().isEmpty().withMessage('CV text is required.'),
+  body('jobDesc').not().isEmpty().withMessage('Job description is required.')
+], async (req, res) => {
+  // Check for validation errors
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    // If there are errors, return them to the client
+    return res.status(400).json({ errors: errors.array() });
   }
+
+  // Extract validated input
+  const { cvText, jobDesc } = req.body;
 
   // Attempt to generate the cover letter
   try {
