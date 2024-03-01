@@ -12,6 +12,7 @@ import User from './models/User.js';
 import AWS from 'aws-sdk';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
+import { generateToken } from './utils/tokenGenerator.js';
 
 dotenv.config();
 
@@ -30,8 +31,6 @@ app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 app.use(cookieParser());
 app.use(limiter);
-
-const { generateToken } = require('./utils/tokenGenerator');
 
 app.use(cookieParser());
 
@@ -53,9 +52,14 @@ app.get('/auth/verify', (req, res) => {
 
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.log(err));
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+}).then(() => {
+  console.log('MongoDB connected');
+}).catch(err => {
+  console.error('MongoDB connection error:', err);
+});
 
 // Configure AWS SES
 AWS.config.update({

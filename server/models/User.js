@@ -19,4 +19,6 @@ UserSchema.pre('save', async function(next) {
   next();
 });
 
-export default model('User', UserSchema);
+const User = mongoose.model('User', UserSchema);
+
+export default User;
