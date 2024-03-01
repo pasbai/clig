@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-// Import useNavigate from react-router-dom if you are using React Router for navigation
-import { useNavigate } from 'react-router-dom';
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
@@ -8,7 +6,6 @@ const RegistrationForm = () => {
     password: '',
   });
   const [message, setMessage] = useState(''); // To display feedback to the user
-  const navigate = useNavigate(); // For redirecting the user
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
