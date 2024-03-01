@@ -50,14 +50,12 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
 
-// MongoDB connection with added SSL options
+// MongoDB connection with updated options
 const connectToMongoDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
-      ssl: true,
-      sslValidate: false,
     });
     console.log('MongoDB connected');
   } catch (err) {
@@ -66,6 +64,7 @@ const connectToMongoDB = async () => {
 };
 
 connectToMongoDB();
+
 
 // Configure AWS SES Client
 const sesClient = new SESClient({
