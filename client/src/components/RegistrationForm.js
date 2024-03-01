@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-// Import useHistory from react-router-dom if you are using React Router for navigation
-import { useHistory } from 'react-router-dom';
+// Import useNavigate from react-router-dom if you are using React Router for navigation
+import { useNavigate } from 'react-router-dom';
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
@@ -8,7 +8,7 @@ const RegistrationForm = () => {
     password: '',
   });
   const [message, setMessage] = useState(''); // To display feedback to the user
-  const history = useHistory(); // For redirecting the user
+  const navigate = useNavigate(); // For redirecting the user
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -36,7 +36,7 @@ const RegistrationForm = () => {
       // Optionally, redirect to login page or display a success message
       setMessage('Registration successful. Please check your email to verify your account.');
       // Redirect user after successful registration, e.g., to the login page
-      // history.push('/login');
+      // navigate.push('/login');
     } catch (error) {
       console.error('Registration error:', error);
       setMessage(error.message); // Display error message to the user
