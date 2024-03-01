@@ -200,7 +200,7 @@ app.post('/request-password-reset', async (req, res) => {
   if (user) {
     const resetToken = generateResetToken(); // Implement this function to generate a secure token
     // Save the token in your database, associated with the user, with an expiration
-    await saveResetToken(user.id, resetToken);
+    await generateToken(user.id, resetToken);
     const resetUrl = `https://clig.ai/reset-password?token=${resetToken}`;
     await sendEmail(email, 'Password Reset', `Please click on the following link to reset your password: ${resetUrl}`);
   }
@@ -254,9 +254,8 @@ app.post('/generate-cover-letter', [
 // Helper function to create a prompt for OpenAI
 function createPrompt(cvText, jobDesc) {
   return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-    The cover letter should be written in perfect English, in a business professional tone, and should be around 350 words, 
-    structured according to the AIDA principle with 4 paragraphs: 
-    1. Attention, 2. Interest, 3. Desire, and 4. Action. You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
+    The cover letter should be written in a business professional tone, and should be around 350 words, 
+    structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Don't generate things that are not on the ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
 }
 
 // Function to generate a cover letter using OpenAI

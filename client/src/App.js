@@ -89,7 +89,6 @@ return (
   <Router>
     <div className="App">
       <div className="header">
-        <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} className="App-logo" alt="CLIG Logo" />
         {!isLoggedIn ? (
           <button onClick={() => setShowModal(true)}>Register/Login</button>
         ) : (
