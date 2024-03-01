@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+      "target": "es2020", // Compiles to a version of JavaScript that supports async/await, for...of loops, and other modern features
+      "module": "commonjs", // Use commonjs module system, compatible with Node.js
+      "moduleResolution": "node", // Use Node.js module resolution mechanism
+      "outDir": "./build", // Redirect output structure to the build directory
+      "rootDir": "./src", // Root directory of your source files
+      "strict": true, // Enable all strict type-checking options
+      "esModuleInterop": true, // Enables emit interoperability between CommonJS and ES Modules
+      "skipLibCheck": true, // Skip type checking of all declaration files (*.d.ts)
+      "forceConsistentCasingInFileNames": true, // Disallow inconsistently-cased references to the same file
+      "resolveJsonModule": true, // Allow importing of .json files
+      "lib": ["es2020"], // Specify library files to be included in the compilation
+      "allowJs": true // Allow JavaScript files to be compiled
+    },
+    "include": ["src/**/*"], // Include all files in the src directory
+    "exclude": ["node_modules", "build"] // Exclude node_modules and build directory from the compilation
+  }
+  
