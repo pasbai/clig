@@ -13,8 +13,6 @@ import AWS from 'aws-sdk';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
 
-const User = require('./models/User.js');
-
 dotenv.config();
 
 const openaiClient = new OpenAI({
