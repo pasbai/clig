@@ -16,6 +16,11 @@ import { generateToken, verifyResetToken, generateResetToken, saveResetToken } f
 import coverLetterRoutes from './routes/coverLetterRoutes.js';
 import helmet from 'helmet';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+// Define __dirname for ES Module environment
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
