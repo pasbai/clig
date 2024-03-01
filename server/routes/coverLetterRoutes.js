@@ -1,6 +1,5 @@
 import express from 'express';
 import { body, validationResult } from 'express-validator';
-import { generateLetter } from '../controllers/coverLetterController.js'; // Assuming you have a separate controller
 
 const router = express.Router();
 

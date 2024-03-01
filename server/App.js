@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
-import { Configuration, OpenAIApi } from "openai";
+import OpenAI from "openai";
 import { body, validationResult } from 'express-validator';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs'; 
@@ -15,7 +15,7 @@ import crypto from 'crypto';
 import { generateToken } from './utils/tokenGenerator.js';
 import coverLetterRoutes from './routes/coverLetterRoutes.js';
 import helmet from 'helmet';
-
+import path from 'path';
 
 dotenv.config();
 
@@ -233,7 +233,6 @@ app.post('/reset-password', async (req, res) => {
 const configuration = new Configuration({
   apiKey: process.env.OPENAI_API_KEY,
 });
-const openai = new OpenAIApi(configuration);
 
 // Endpoint to generate a cover letter
 app.post('/generate-cover-letter', async (req, res) => {
@@ -286,6 +285,14 @@ app.listen(port, () => {
   console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
 });
 
+// Serving React Build Files
+app.use(express.static(path.join(__dirname, '../client/build')));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+});
+
+// Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
   res.status(500).send('Internal Server Error');
