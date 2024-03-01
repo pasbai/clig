@@ -4,17 +4,14 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
 import OpenAI from "openai";
-import { Configuration, OpenAIApi } from "openai";
 import { body, validationResult } from 'express-validator';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs'; 
 import jwt from 'jsonwebtoken';
 import User from './models/User.js'; 
 import AWS from 'aws-sdk';
-import { generateToken } from './utils/tokenGenerator';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
-
 
 dotenv.config();
 
