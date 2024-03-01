@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
-import OpenAI from "openai";
+import { Configuration, OpenAIApi } from "openai";
 import { body, validationResult } from 'express-validator';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs'; 
@@ -13,10 +13,17 @@ import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
 import { generateToken } from './utils/tokenGenerator.js';
+import coverLetterRoutes from './routes/coverLetterRoutes.js';
+import helmet from 'helmet';
+
 
 dotenv.config();
 
 const app = express();
+
+app.use(helmet());
+app.use(express.json());
+app.use('/api', coverLetterRoutes);
 
 app.set('trust proxy', true);
 
@@ -222,67 +229,64 @@ app.post('/reset-password', async (req, res) => {
   }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Running on port ${port}`);
+// AI logic setup
+const configuration = new Configuration({
+  apiKey: process.env.OPENAI_API_KEY,
 });
+const openai = new OpenAIApi(configuration);
 
-app.use((err, req, res, next) => {
-  console.error('Unexpected error:', err);
-  res.status(500).send('Internal Server Error');
-});
-
-// AI logic
-// Define validation and sanitization directly in the route for generating a cover letter
-app.post('/generate-cover-letter', [
-  body('cvText').trim().escape().notEmpty().withMessage('CV text is required.'),
-  body('jobDesc').trim().escape().notEmpty().withMessage('Job description is required.')
-], async (req, res) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
+// Endpoint to generate a cover letter
+app.post('/generate-cover-letter', async (req, res) => {
+  const { cvText, jobDesc } = req.body;
+  
+  // Validate input
+  if (!cvText || !jobDesc) {
+    return res.status(400).json({ message: "CV text and job description are required." });
   }
 
+  // Attempt to generate the cover letter
   try {
-    const coverLetter = await generateLetter(req.body.cvText, req.body.jobDesc);
+    const coverLetter = await generateLetter(cvText, jobDesc);
     res.json({ coverLetter });
   } catch (error) {
-    handleError(res, error);
+    console.error('Error generating letter with OpenAI:', error);
+    res.status(500).send('An error occurred while generating the cover letter.');
   }
 });
 
-// Helper function to create a prompt for OpenAI
-function generateLetter(cvText, jobDesc) {
-  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-    The cover letter should be written in a business professional tone, and should be around 350 words, 
-    structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Don't generate things that are not on the ${cvText}. The output language should be the same as the input language from the ${jobDesc}.`;
-}
-
-// Function to generate a cover letter using OpenAI
+// Function to generate the cover letter using OpenAI
 async function generateLetter(cvText, jobDesc) {
+  const prompt = createPrompt(cvText, jobDesc);
+
   try {
-    const completion = await openaiClient.chat.completions.create({
-      model: 'gpt-3.5-turbo-0125',
-      messages: [
-        {
-          role: "system",
-          content: "generateLetter"
-        },
-        {
-          role: "user",
-          content: createPrompt(cvText, jobDesc)
-        }
-      ],
+    const response = await openai.createCompletion({
+      model: "gpt-3.5-turbo-0125", // Adjust according to the available and suitable model
+      prompt,
+      max_tokens: 1024, // Adjust as needed
+      temperature: 0.7, // Adjust for creativity level
     });
-    return completion.data.choices[0].message.content;
+
+    return response.data.choices[0].text.trim();
   } catch (error) {
     console.error('Error generating letter with OpenAI:', error);
     throw new Error('Failed to generate letter.');
   }
 }
 
-// Error handling function
-function handleError(res, error) {
-  console.error('Error:', error);
-  res.status(500).send('An error occurred while generating the cover letter.');
+// Function to craft the prompt for generating the cover letter
+function createPrompt(cvText, jobDesc) {
+  return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
+  The cover letter should be written in a business professional tone, and should be around 350 words, 
+  structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Avoid generic phrases and aim for a personalized and compelling narrative that matches the job description's language.`;
 }
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Running on port ${port}`);
+  console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
+});
+
+app.use((err, req, res, next) => {
+  console.error('Unexpected error:', err);
+  res.status(500).send('Internal Server Error');
+});
