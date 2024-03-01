@@ -27,38 +27,23 @@ app.use('/api', coverLetterRoutes);
 
 app.set('trust proxy', true);
 
+app.use(helmet());
+app.use(express.json());
+app.use(cors());
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '50mb', parameterLimit: 50000 }));
+app.use(cookieParser());
+
 const limiter = rateLimit({
-  windowMs: 1 * 60 * 1000,
-  max: 1
+  windowMs: 15 * 60 * 1000,
+  max: 10
 });
+app.use(limiter);
 
 const openai = new OpenAI({
   organization: 'org-bVifScotck21TdeDNAVdsIb1',
   apiKey: process.env.OPENAI_API_KEY
 });
-
-app.use(cors());
-app.use(bodyParser.json({ limit: '50mb' }));
-app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
-app.use(cookieParser());
-app.use(limiter);
-
-// Session Verification Endpoint
-app.get('/auth/verify', (req, res) => {
-  const token = req.cookies.token;
-  if (!token) {
-    return res.status(401).json({ isLoggedIn: false });
-  }
-
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      return res.status(401).json({ isLoggedIn: false });
-    }
-    // Optionally, return user information you might need in the UI
-    return res.json({ isLoggedIn: true, userId: decoded.userId });
-  });
-});
-
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI, {
@@ -77,6 +62,7 @@ const sesClient = new SESClient({
   },
 });
 
+// Email sending logic
 const sendEmail = async (to, subject, htmlBody) => {
   const params = {
     Source: 'contact@clig.ai',
@@ -97,6 +83,22 @@ const sendEmail = async (to, subject, htmlBody) => {
     throw error;
   }
 };
+
+// Session Verification Endpoint
+app.get('/auth/verify', (req, res) => {
+  const token = req.cookies.token;
+  if (!token) {
+    return res.status(401).json({ isLoggedIn: false });
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    if (err) {
+      return res.status(401).json({ isLoggedIn: false });
+    }
+    // Optionally, return user information you might need in the UI
+    return res.json({ isLoggedIn: true, userId: decoded.userId });
+  });
+});
 
 // User Registration
 app.post('/register', async (req, res) => {
@@ -274,15 +276,15 @@ function createPrompt(cvText, jobDesc) {
   structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Avoid generic phrases and aim for a personalized and compelling narrative that matches the job description's language.`;
 }
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Running on port ${port}`);
-  console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
-});
-
 // Serving static files from the React build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
 
+// All other GET requests not handled before will return the React app
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+});
+
+// All other GET requests not handled before will return the React app
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
 });
@@ -291,4 +293,10 @@ app.get('*', (req, res) => {
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
   res.status(500).send('Internal Server Error');
+});
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Running on port ${port}`);
+  console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
 });
