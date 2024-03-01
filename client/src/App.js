@@ -16,9 +16,10 @@ const App = () => {
   const [modalContent, setModalContent] = useState('register');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
+  // Function to check user session
   useEffect(() => {
-    // Fu nction to check user session
     const verifySession = async () => {
       try {
         const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/auth/verify`, {
@@ -39,6 +40,7 @@ const App = () => {
     verifySession();
   }, []);
 
+  // Function to handle logout
   const handleLogout = async () => {
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/logout`, {
@@ -88,6 +90,7 @@ return (
   <Router>
     <div className="App">
       <div className="header">
+      <img src={logo} className="App-logo" alt="CLIG Logo" />
         {!isLoggedIn ? (
           <button onClick={() => setShowModal(true)}>Register/Login</button>
         ) : (
@@ -121,6 +124,9 @@ return (
           </div>
         </Modal>
       )}
+      <div style={{ textAlign: 'center' }}>
+        <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
+      </div>
       <Routes>
         <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
         <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />

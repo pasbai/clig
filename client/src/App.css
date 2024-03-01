@@ -17,6 +17,7 @@
 
 .App-logo {
   height: 250px; /* Adjusted to match the native logo size */
+  margin: 20px auto;
   pointer-events: none;
 }
 
