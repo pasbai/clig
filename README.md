@@ -17,7 +17,7 @@ Introducing clig.ai: the ultimate cover letter intelligent generator.
 
 clig.ai revolutionizes the job application process by harnessing the power of artificial intelligence to craft compelling cover letters tailored to your unique skills and the specific job requirements.
 
-Here's how it works: simply cope and paste your CV and the job description you're targeting. clig.ai then meticulously analyzes both documents, extracting key information such as your qualifications, experience, and the employer's expectations.
+Here's how it works: simply cope and paste your CV and the job description you're targeting, no matter the format, just select all, copy it and paste it into the text fields. clig.ai then meticulously analyzes both documents, extracting key information such as your qualifications, experience, and the employer's expectations.
 
 Using sophisticated algorithms, clig.ai synthesizes this data to generate a draft cover letter that highlights your strengths and aligns with the job's requirements. It seamlessly integrates keywords from the job description and incorporates important statements from the company's mission, vision, and values, ensuring your application stands out from the crowd.
 
