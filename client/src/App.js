@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import './App.css';
+import logo from './icons/CLIG.png';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import LoginForm from './components/LoginForm';
