@@ -18,7 +18,7 @@ const App = () => {
   const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
-    // FUnction to check user session
+    // Function to check user session
     const verifySession = async () => {
       try {
         const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/auth/verify`, {
