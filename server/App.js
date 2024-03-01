@@ -34,7 +34,7 @@ const limiter = rateLimit({
 
 const openai = new OpenAI({
   organization: 'org-bVifScotck21TdeDNAVdsIb1',
-  OPENAI_API_KEY
+  apiKey: process.env.OPENAI_API_KEY
 });
 
 app.use(cors());
@@ -42,8 +42,6 @@ app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
 app.use(cookieParser());
 app.use(limiter);
-
-app.use(cookieParser());
 
 // Session Verification Endpoint
 app.get('/auth/verify', (req, res) => {
@@ -282,7 +280,7 @@ app.listen(port, () => {
   console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
 });
 
-// Serving React Build Files
+// Serving static files from the React build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
 
 app.get('*', (req, res) => {
