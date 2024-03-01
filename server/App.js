@@ -9,23 +9,26 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs'; 
 import jwt from 'jsonwebtoken';
 import User from './models/User.js'; 
-import AWS from 'aws-sdk';
+import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
 import { generateToken } from './utils/tokenGenerator.js';
 
 dotenv.config();
 
-const openaiClient = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const app = express();
+
+app.set('trust proxy', true);
 
 const limiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   max: 1
 });
 
-const app = express();
+const openaiClient = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
 app.use(cors());
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true, parameterLimit: 50000 }));
@@ -53,35 +56,35 @@ app.get('/auth/verify', (req, res) => {
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
 }).then(() => {
   console.log('MongoDB connected');
 }).catch(err => {
   console.error('MongoDB connection error:', err);
 });
 
-// Configure AWS SES
-AWS.config.update({
-  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  region: process.env.AWS_REGION
+// Configure AWS SES Client
+const sesClient = new SESClient({
+  region: process.env.AWS_REGION,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  },
 });
 
-const ses = new AWS.SES({ apiVersion: '2021-12-15' });
-
-const sendEmail = async (to, subject, body) => {
+const sendEmail = async (to, subject, htmlBody) => {
   const params = {
     Source: 'contact@clig.ai',
     Destination: { ToAddresses: [to] },
     Message: {
       Subject: { Data: subject },
-      Body: { Text: { Data: htmlbody } }
+      Body: { Html: { Data: htmlBody } }
     }
   };
 
+  const command = new SendEmailCommand(params);
+
   try {
-    const data = await ses.sendEmail(params).promise();
+    const data = await sesClient.send(command);
     console.log("Email sent:", data);
   } catch (error) {
     console.error("Error sending email:", error);

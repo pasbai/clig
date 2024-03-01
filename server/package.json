@@ -12,6 +12,7 @@
     "format": "prettier --write '**/*.{js,json}'"
   },
   "dependencies": {
+    "@aws-sdk/client-ses": "^3.525.0",
     "aws-sdk": "^2.1569.0",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.19.0",
