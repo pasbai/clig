@@ -21,7 +21,7 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.x",
     "eslint": "^8.0.0",
     "eslint-config-prettier": "^9.1.0",
-    "prettier": "^2.0.0"
+    "prettier": "^3.2.5"
   },
   "scripts": {
     "start": "react-scripts start",
