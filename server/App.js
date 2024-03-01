@@ -32,8 +32,9 @@ const limiter = rateLimit({
   max: 1
 });
 
-const openaiClient = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const openai = new OpenAI({
+  organization: 'org-bVifScotck21TdeDNAVdsIb1',
+  OPENAI_API_KEY
 });
 
 app.use(cors());
@@ -230,10 +231,6 @@ app.post('/reset-password', async (req, res) => {
 });
 
 // AI logic setup
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 // Endpoint to generate a cover letter
 app.post('/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
