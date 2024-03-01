@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 
-const RegistrationForm = () => {
+const RegistrationForm = ({ onLoginSuccess }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
+    confirmPassword: ''
   });
+  const [error, setError] = useState('');
   const [message, setMessage] = useState(''); // To display feedback to the user
 
   const handleChange = (e) => {
@@ -13,15 +15,20 @@ const RegistrationForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage(''); // Reset message
-
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords don't match.");
+      return;
+    }
     try {
       const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password // Assuming your API does not need the confirmPassword for registration
+        }),
       });
       if (!response.ok) {
         // If server responds with an error status, throw an error
@@ -30,13 +37,11 @@ const RegistrationForm = () => {
       }
       const result = await response.json();
       console.log('Registration successful:', result);
-      // Optionally, redirect to login page or display a success message
       setMessage('Registration successful. Please check your email to verify your account.');
-      // Redirect user after successful registration, e.g., to the login page
-      // navigate.push('/login');
+      onLoginSuccess(formData.email); // If you need to perform actions on successful registration
     } catch (error) {
       console.error('Registration error:', error);
-      setMessage(error.message); // Display error message to the user
+      setError(error.message); // Display error message to the user
     }
   };
 
@@ -58,7 +63,17 @@ const RegistrationForm = () => {
         onChange={handleChange}
         required
       />
+      {/* Confirm Password Input */}
+      <label htmlFor="confirmPassword">Confirm Password:</label>
+      <input
+        type="password"
+        name="confirmPassword"
+        value={formData.confirmPassword}
+        onChange={handleChange}
+        required
+      />
       <button type="submit">Register</button>
+      {error && <p className="error">{error}</p>} {/* Display error message here */}
       {message && <p>{message}</p>} {/* Display feedback message here */}
     </form>
   );

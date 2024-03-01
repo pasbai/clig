@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import './App.css';
-import logo from './icons/CLIG.png';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import LoginForm from './components/LoginForm';
@@ -91,7 +90,7 @@ return (
   <Router>
     <div className="App">
       <div className="header">
-      <img src={logo} className="App-logo" alt="CLIG Logo" />
+      <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} className="App-logo" alt="CLIG Logo" />
         {!isLoggedIn ? (
           <button onClick={() => setShowModal(true)}>Register/Login</button>
         ) : (
@@ -126,7 +125,7 @@ return (
         </Modal>
       )}
       <div style={{ textAlign: 'center' }}>
-        <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
+        <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
       </div>
       <Routes>
         <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
