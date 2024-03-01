@@ -16,7 +16,6 @@ const App = () => {
   const [modalContent, setModalContent] = useState('register');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
 
   // Function to check user session
   useEffect(() => {
@@ -90,7 +89,7 @@ return (
   <Router>
     <div className="App">
       <div className="header">
-      <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} className="App-logo" alt="CLIG Logo" />
+        <img src={`${process.env.PUBLIC_URL}/icons/CLIG.png`} className="App-logo" alt="CLIG Logo" />
         {!isLoggedIn ? (
           <button onClick={() => setShowModal(true)}>Register/Login</button>
         ) : (
