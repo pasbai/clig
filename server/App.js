@@ -12,7 +12,7 @@ import User from './models/User.js';
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
-import { generateToken } from './utils/tokenGenerator.js';
+import { generateToken, verifyResetToken, generateResetToken, saveResetToken } from './utils/tokenGenerator.js';
 import coverLetterRoutes from './routes/coverLetterRoutes.js';
 import helmet from 'helmet';
 import path from 'path';
