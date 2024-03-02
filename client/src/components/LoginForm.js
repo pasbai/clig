@@ -39,27 +39,20 @@ const LoginForm = ({ onLoginSuccess }) => { // Assuming you have an onLoginSucce
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="email">Email:</label>
-      <input
-        type="email"
-        name="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        required
-      />
-      <label htmlFor="password">Password:</label>
-      <input
-        type="password"
-        name="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        required
-      />
+    <form onSubmit={handleSubmit} className="form">
+      <div className="form-field">
+        <label htmlFor="email">Email:</label>
+        <input type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="password">Password:</label>
+        <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+      </div>
       {errorMessage && <div className="error-message">{errorMessage}</div>} {/* Display error message */}
-      <button type="submit">Login</button>
+      <div className="form-field">
+        <button type="submit">Login</button>
+      </div>
     </form>
   );
-};
-
+  
 export default LoginForm;

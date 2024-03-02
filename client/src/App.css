@@ -45,7 +45,7 @@
 }
 
 .cover-letter {
-  background-color: #f8f8f8; /* Light gray background for the cover letter section */
+  background-color: #ffffff;
   border: 1px solid #ddd;
   padding: 20px;
   margin: 20px auto;
@@ -73,6 +73,10 @@
   font-size: 1rem;
 }
 
+.form-field {
+  margin-bottom: 20px; /* Adjust as needed */
+}
+
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -86,28 +90,27 @@
   z-index: 1000;
 }
 
-.modal-backdrop.show {
-  display: flex;
-}
-
 .modal-content {
   background-color: var(--background-color);
-  padding: 10px;
+  padding: 20px; /* Increase padding for better spacing inside the modal */
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   width: 95%;
-  max-width: 1000px;
+  max-width: 500px; /* Adjust based on your preference for the modal's max width */
+  margin: auto; /* Center the modal */
+  display: flex; /* Use flex to enable centering if needed */
+  flex-direction: column; /* Stack children vertically */
 }
 
 .modal-close-button {
+  align-self: flex-end; /* Position the close button to the right */
   margin-top: 10px;
 }
 
-/* Responsive Design Adjustments */
+/* Responsive Design Adjustments for smaller screens */
 @media (max-width: 768px) {
-  .cover-letter {
+  .modal-content {
     max-width: 95%;
     padding: 15px;
   }
-
 }

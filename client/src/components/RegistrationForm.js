@@ -47,19 +47,25 @@ const RegistrationForm = ({ onLoginSuccess }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      {/* Form Inputs */}
-      <label htmlFor="email">Email:</label>
-      <input type="email" name="email" value={formData.email} onChange={handleChange} required />
-      <label htmlFor="password">Password:</label>
-      <input type="password" name="password" value={formData.password} onChange={handleChange} required />
-      <label htmlFor="confirmPassword">Confirm Password:</label>
-      <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} required />
-      <button type="submit">Register</button>
+    <form onSubmit={handleSubmit} className="form">
+      <div className="form-field">
+        <label htmlFor="email">Email:</label>
+        <input type="email" name="email" value={formData.email} onChange={handleChange} required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="password">Password:</label>
+        <input type="password" name="password" value={formData.password} onChange={handleChange} required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="confirmPassword">Confirm Password:</label>
+        <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} required />
+      </div>
+      <div className="form-field">
+        <button type="submit">Register</button>
+      </div>
       {error && <p className="error">{error}</p>} {/* Display error message here */}
       {message && <p>{message}</p>} {/* Display feedback message here */}
     </form>
-  );
-};
+  );  
 
 export default RegistrationForm;
