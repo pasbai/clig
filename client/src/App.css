@@ -17,7 +17,7 @@
 
 .App-logo {
   height: 250px;
-  margin: 20px auto;
+  margin: 10 px auto; /* Adjust for logo spacing if needed*/
   pointer-events: none;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .description, .short-description, .full-description {
-  margin: 20px auto;
+  margin: 10px auto; /* Adjust if necessary for smaller screens */
   padding: 0 15px;
 }
 
