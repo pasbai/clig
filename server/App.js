@@ -51,15 +51,19 @@ const openai = new OpenAI({
 });
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, {
-}).then(() => {
-  console.log('MongoDB connected');
-}).catch(err => {
-  console.error('MongoDB connection error:', err);
-});
+const connectToMongoDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log('MongoDB connected');
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+  }
+};
 
 connectToMongoDB();
-
 
 // Configure AWS SES Client
 const sesClient = new SESClient({
