@@ -32,8 +32,6 @@ app.use('/api', coverLetterRoutes);
 
 app.set('trust proxy', true);
 
-app.use(helmet());
-app.use(express.json());
 app.use(cors());
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '50mb', parameterLimit: 50000 }));
@@ -241,7 +239,7 @@ app.post('/reset-password', async (req, res) => {
   }
 });
 
-// AI logic setup
+// openai setup
 
 // Endpoint to generate a cover letter
 app.post('/generate-cover-letter', [
@@ -297,11 +295,6 @@ function createPrompt(cvText, jobDesc) {
 
 // Serving static files from the React build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
-
-// All other GET requests not handled before will return the React app
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
-});
 
 // All other GET requests not handled before will return the React app
 app.get('*', (req, res) => {

@@ -16,7 +16,8 @@ const App = () => {
   const [modalContent, setModalContent] = useState('register');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState('');
-  
+  const [copySuccess, setCopySuccess] = useState('');
+
   // Function to handle successful login
 const onLoginSuccess = (email) => {
   setIsLoggedIn(true);
@@ -62,6 +63,7 @@ const onLoginSuccess = (email) => {
     }
   };
 
+  //Function to generate cover letter
 const handleFormSubmit = async (formData) => {
   setIsLoading(true);
   setError('');
@@ -74,7 +76,7 @@ const handleFormSubmit = async (formData) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(formData),
-      credentials: 'include', // Necessary for cookies if you're using session authentication
+      credentials: 'include',
     });
 
     if (!response.ok) {
@@ -92,63 +94,90 @@ const handleFormSubmit = async (formData) => {
   }
 };
 
+//Function to copy to clipboard
+const copyToClipboard = text => {
+  navigator.clipboard.writeText(text).then(() => {
+    setCopySuccess("Cover letter copied to clipboard!");
+    setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
+  }, err => {
+    console.error('Could not copy text: ', err);
+    setCopySuccess("Failed to copy to clipboard.");
+    setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
+  });
+};
+
 return (
   <Router>
-    <div className="App">
-      <div className="header">
-        {!isLoggedIn ? (
-          <button onClick={() => setShowModal(true)}>Register/Login</button>
-        ) : (
-          <>
-            <span>{userEmail}</span>
-            <button onClick={handleLogout}>Logout</button>
-          </>
+  <div className="App">
+    <header className="header">
+      {!isLoggedIn ? (
+        <button onClick={() => setShowModal(true)} className="registerButton">Register/Login</button>
+      ) : (
+        <div>
+          <span>{userEmail}</span>
+          <button onClick={handleLogout} className="registerButton">Logout</button>
+        </div>
+      )}
+    </header>
+    {showModal && (
+      <div className="modal-backdrop">
+        <div className="modal-content">
+          <Modal onClose={() => setShowModal(false)}>
+            {modalContent === 'register' ? (
+              <RegistrationForm onLoginSuccess={(email) => {
+                setIsLoggedIn(true);
+                setUserEmail(email);
+                setShowModal(false);
+              }} />
+            ) : (
+              <LoginForm onLoginSuccess={(email) => {
+                setIsLoggedIn(true);
+                setUserEmail(email);
+                setShowModal(false);
+              }} />
+            )}
+            <div style={{ marginTop: '10px' }}>
+              {modalContent === 'register' ? (
+                <p>Already have an account? <button onClick={() => setModalContent('login')} className="App-link">Login</button></p>
+              ) : (
+                <p>Need an account? <button onClick={() => setModalContent('register')} className="App-link">Register</button></p>
+              )}
+            </div>
+          </Modal>
+          <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
+        </div>
+      </div>
+    )}
+    <div style={{ textAlign: 'center' }}>
+      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
+    </div>
+    <div className="description">
+      <p>Discover clig.ai: Your AI-Powered Cover Letter Companion</p>
+      <button onClick={toggleDescription} className="App-link read-more-button">
+        {isExpanded ? 'Read Less' : 'Read More'}
+      </button>
+      {isExpanded && (
+        <div className="full-description">
+          <p>Our AI delves deep into your documents, highlighting your qualifications and aligning your strengths with job requirements. It crafts a personalized draft by integrating crucial keywords and reflecting your unique story. With clig.ai, transform your job application process and ensure your cover letter captures the essence of who you are, making you a memorable candidate. Embrace the future of job applications with clig.ai and focus on what's important: landing your dream job.</p>
+        </div>
+      )}
+    </div>
+    <Routes>
+      <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
+      <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />
+      <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} />
+    </Routes>
+    {isLoading && <div className="loading">Loading...</div>}
+    {error && <div className='error'>{error}</div>}
+    {coverLetter && (
+          <div className='cover-letter'>
+            <p>{coverLetter}</p>
+            <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
+          </div>
         )}
       </div>
-      {showModal && (
-        <Modal onClose={() => setShowModal(false)}>
-          {modalContent === 'register' ? (
-            <RegistrationForm onLoginSuccess={(email) => {
-              setIsLoggedIn(true);
-              setUserEmail(email);
-              setShowModal(false);
-            }} />
-          ) : (
-            <LoginForm onLoginSuccess={(email) => {
-              setIsLoggedIn(true);
-              setUserEmail(email);
-              setShowModal(false);
-            }} />
-          )}
-          <div style={{ marginTop: '10px' }}>
-            {modalContent === 'register' ? (
-              <p>Already have an account? <button onClick={() => setModalContent('login')}>Login</button></p>
-            ) : (
-              <p>Need an account? <button onClick={() => setModalContent('register')}>Register</button></p>
-            )}
-          </div>
-        </Modal>
-      )}
-      <div style={{ textAlign: 'center' }}>
-  <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
-</div>
-<div className="description">
-  <h2>Introducing clig.ai: the ultimate cover letter intelligent generator.</h2>
-  <p>clig.ai revolutionizes the job application process by harnessing the power of artificial intelligence to craft compelling cover letters tailored to your unique skills and the specific job requirements.</p>
-  <p>Here's how it works: simply copy and paste your CV and the job description you're targeting into the text fields. clig.ai then meticulously analyzes both documents, extracting key information to generate a draft cover letter that highlights your strengths and aligns with the job's requirements.</p>
-  <p>With clig.ai, you're not just another candidate – you're a standout applicant with a compelling story to tell. Experience the future of job applications with clig.ai.</p>
-</div>
-      <Routes>
-        <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
-        <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />
-        <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} />
-      </Routes>
-      {isLoading && <p>Loading...</p>}
-      {error && <p className='error'>{error}</p>}
-      {coverLetter && <div className='cover-letter'><p>{coverLetter}</p></div>}
-    </div>
-  </Router>
-);
+    </Router>
+  );
 };
 
 export default App;
