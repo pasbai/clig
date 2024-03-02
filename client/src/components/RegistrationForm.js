@@ -67,5 +67,6 @@ const RegistrationForm = ({ onLoginSuccess }) => {
       {message && <p>{message}</p>} {/* Display feedback message here */}
     </form>
   );  
-
-export default RegistrationForm;
+  }
+  
+export default RegistrationForm

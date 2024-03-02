@@ -54,5 +54,6 @@ const LoginForm = ({ onLoginSuccess }) => { // Assuming you have an onLoginSucce
       </div>
     </form>
   );
-  
+  }
+    
 export default LoginForm;
