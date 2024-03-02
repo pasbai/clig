@@ -73,6 +73,24 @@
   font-size: 1rem;
 }
 
+.description {
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.description h2 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.description p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
 .form-field {
   margin-bottom: 20px; /* Adjust as needed */
 }

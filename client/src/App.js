@@ -130,13 +130,18 @@ return (
         </Modal>
       )}
       <div style={{ textAlign: 'center' }}>
-        <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
-      </div>
+  <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} alt="CLIG Logo" style={{ maxWidth: '200px', margin: '20px auto' }} />
+</div>
+<div className="description">
+  <h2>Introducing clig.ai: the ultimate cover letter intelligent generator.</h2>
+  <p>clig.ai revolutionizes the job application process by harnessing the power of artificial intelligence to craft compelling cover letters tailored to your unique skills and the specific job requirements.</p>
+  <p>Here's how it works: simply copy and paste your CV and the job description you're targeting into the text fields. clig.ai then meticulously analyzes both documents, extracting key information to generate a draft cover letter that highlights your strengths and aligns with the job's requirements.</p>
+  <p>With clig.ai, you're not just another candidate – you're a standout applicant with a compelling story to tell. Experience the future of job applications with clig.ai.</p>
+</div>
       <Routes>
         <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
         <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />
         <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} />
-        {/* Add other routes as needed */}
       </Routes>
       {isLoading && <p>Loading...</p>}
       {error && <p className='error'>{error}</p>}
