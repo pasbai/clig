@@ -17,12 +17,19 @@ const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [copySuccess, setCopySuccess] = useState('');
+  const [isExpanded, setIsExpanded] = useState(false);
+
 
   // Function to handle successful login
 const onLoginSuccess = (email) => {
   setIsLoggedIn(true);
   setUserEmail(email);
   setShowModal(false); // Assuming you want to close the modal on successful login
+};
+
+// Function to handle successful registration
+const toggleDescription = () => {
+  setIsExpanded(!isExpanded);
 };
 
   // Function to check user session
