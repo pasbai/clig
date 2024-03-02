@@ -1,13 +1,20 @@
 import React, { useState } from 'react';
 
-const LoginForm = () => {
+const LoginForm = ({ onLoginSuccess }) => { // Assuming you have an onLoginSuccess prop to handle successful login
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState(''); // State to hold error message
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    // Basic validation example
+    if (!email || !password) {
+      setErrorMessage('Email and password are required'); // Set error message state
+      return;
+    }
+
     try {
-      // Update with your deployed back-end URL in production
       const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
         method: 'POST',
         headers: {
@@ -17,12 +24,17 @@ const LoginForm = () => {
         body: JSON.stringify({ email, password }),
       });
 
-      if (!response.ok) throw new Error('Login failed');
-      console.log('Login successful');
-      // Redirect or update UI
+      if (!response.ok) {
+        const errorResponse = await response.json(); // Assuming the backend sends a JSON response with error message
+        throw new Error(errorResponse.message || 'Login failed');
+      }
+
+      const result = await response.json(); // Assuming the backend sends a JSON response with login success data
+      console.log('Login successful', result);
+      onLoginSuccess(email); // Call onLoginSuccess prop function with the email
     } catch (error) {
       console.error('Login error:', error);
-      // Show error message
+      setErrorMessage(error.message || 'An unexpected error occurred'); // Set error message state
     }
   };
 
@@ -44,6 +56,7 @@ const LoginForm = () => {
         onChange={(e) => setPassword(e.target.value)}
         required
       />
+      {errorMessage && <div className="error-message">{errorMessage}</div>} {/* Display error message */}
       <button type="submit">Login</button>
     </form>
   );

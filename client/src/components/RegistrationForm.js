@@ -38,7 +38,8 @@ const RegistrationForm = ({ onLoginSuccess }) => {
       const result = await response.json();
       console.log('Registration successful:', result);
       setMessage('Registration successful. Please check your email to verify your account.');
-      onLoginSuccess(formData.email); // If you need to perform actions on successful registration
+      // Call onLoginSuccess with the user's email to update the App state
+      onLoginSuccess(formData.email);
     } catch (error) {
       console.error('Registration error:', error);
       setError(error.message); // Display error message to the user
@@ -47,31 +48,13 @@ const RegistrationForm = ({ onLoginSuccess }) => {
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* Form Inputs */}
       <label htmlFor="email">Email:</label>
-      <input
-        type="email"
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-        required
-      />
+      <input type="email" name="email" value={formData.email} onChange={handleChange} required />
       <label htmlFor="password">Password:</label>
-      <input
-        type="password"
-        name="password"
-        value={formData.password}
-        onChange={handleChange}
-        required
-      />
-      {/* Confirm Password Input */}
+      <input type="password" name="password" value={formData.password} onChange={handleChange} required />
       <label htmlFor="confirmPassword">Confirm Password:</label>
-      <input
-        type="password"
-        name="confirmPassword"
-        value={formData.confirmPassword}
-        onChange={handleChange}
-        required
-      />
+      <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} required />
       <button type="submit">Register</button>
       {error && <p className="error">{error}</p>} {/* Display error message here */}
       {message && <p>{message}</p>} {/* Display feedback message here */}

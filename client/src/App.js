@@ -16,6 +16,13 @@ const App = () => {
   const [modalContent, setModalContent] = useState('register');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState('');
+  
+  // Function to handle successful login
+const onLoginSuccess = (email) => {
+  setIsLoggedIn(true);
+  setUserEmail(email);
+  setShowModal(false); // Assuming you want to close the modal on successful login
+};
 
   // Function to check user session
   useEffect(() => {
