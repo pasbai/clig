@@ -91,8 +91,11 @@
   margin-bottom: 10px;
 }
 
-.form-field {
-  margin-bottom: 20px;
+.form-field { /* In LoginForm and RegistrationForm */
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  align-items: center; /* Center align items horizontally */
+  margin-bottom: 20px; /* Keep your existing margin */
 }
 
 .modal-backdrop {

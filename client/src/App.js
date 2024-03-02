@@ -159,7 +159,10 @@ return (
       <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
     </div>
     <div className="description">
-      <p>Discover clig.ai: Your AI-Powered Cover Letter Companion</p>
+      <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
+      <p>1. Copy your CV and the job description. </p>
+      <p>2. Paste them into the respective fields on clig.ai.</p>
+      <p>3. Paste them into the respective fields on clig.ai. </p>
       <button onClick={toggleDescription} className="App-link read-more-button">
         {isExpanded ? 'Read Less' : 'Read More'}
       </button>
@@ -177,14 +180,15 @@ return (
     {isLoading && <div className="loading">Loading...</div>}
     {error && <div className='error'>{error}</div>}
     {coverLetter && (
-          <div className='cover-letter'>
-            <p>{coverLetter}</p>
-            <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
-          </div>
-        )}
-      </div>
-    </Router>
-  );
-};
-
+  <div className='cover-letter'>
+    <p>{coverLetter}</p>
+    <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
+    {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
+    </div>
+)}
+</div>
+</Router>
+);
+    }
+    
 export default App;
