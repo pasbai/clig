@@ -5,10 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server/App.js",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "start": "node App.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  
   
   
   "dependencies": {
