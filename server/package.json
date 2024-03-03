@@ -5,8 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js",
+    "start": "yarn --cwd server start",
+    "build": "yarn --cwd client install && yarn --cwd client build",
     "lint": "eslint '**/*.js'",
     "lint:fix": "eslint '**/*.js' --fix",
     "format": "prettier --write '**/*.{js,json}'"

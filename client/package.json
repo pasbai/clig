@@ -24,8 +24,8 @@
     "prettier": "^3.2.5"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "yarn --cwd server start",
+    "build": "yarn --cwd client install && yarn --cwd client build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "lint": "eslint 'src/**/*.{js,jsx,ts,tsx}' --quiet",
