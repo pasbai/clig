@@ -37,6 +37,9 @@ app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '50mb', parameterLimit: 50000 }));
 app.use(cookieParser());
 
+// Serve static files from the React app
+app.use(express.static(path.join(__dirname, '../client/build')));
+
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10
@@ -57,8 +60,6 @@ const connectToMongoDB = async () => {
     console.error('MongoDB connection error:', err);
   }
 };
-
-connectToMongoDB();
 
 connectToMongoDB();
 
@@ -296,7 +297,7 @@ function createPrompt(cvText, jobDesc) {
 // Serving static files from the React build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
 
-// All other GET requests not handled before will return the React app
+// All other GET requests not handled before will return the React app CREATE INDEX.HTML FILE
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
 });

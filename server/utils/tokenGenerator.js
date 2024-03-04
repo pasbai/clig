@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto'; // For generating secure random tokens
+import User from '../models/User.js';
 
 // Existing function to generate authentication tokens
 export const generateToken = (userId) => {
@@ -11,14 +12,31 @@ export const generateResetToken = () => {
     return crypto.randomBytes(20).toString('hex');
 };
 
-// Save reset token to the database (pseudo-code, adjust to your DB logic)
+// Save reset token to the database
 export const saveResetToken = async (userId, token) => {
-    // Your logic to save the token, e.g., in the user's record in the database
-    // This might include setting the token and an expiration time
+    const expirationTime = Date.now() + 3600000; // 1 hour from now
+    try {
+        await User.findByIdAndUpdate(userId, {
+            resetPasswordToken: token,
+            resetPasswordExpires: expirationTime,
+        });
+    } catch (error) {
+        console.error('Error saving reset token:', error);
+        throw new Error('Error saving reset token');
+    }
 };
 
-// Verify the reset token's validity (pseudo-code, adjust to your DB logic)
+
+// Verify the reset token's validity
 export const verifyResetToken = async (token) => {
-    // Your logic to verify the token, e.g., checking it exists for a user and hasn't expired
-    // Return user ID if valid, null or false if not
+    try {
+        const user = await User.findOne({
+            resetPasswordToken: token,
+            resetPasswordExpires: { $gt: Date.now() }, // Checks that the token is not expired
+        });
+        return user ? user._id : null; // Return user ID if valid, null if not
+    } catch (error) {
+        console.error('Error verifying reset token:', error);
+        return null; // Return null in case of error
+    }
 };
