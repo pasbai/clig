@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Load environment variables
 dotenv.config();
 
 const app = express();
@@ -33,8 +34,8 @@ app.use('/api', coverLetterRoutes);
 app.set('trust proxy', true);
 
 app.use(cors());
-app.use(bodyParser.json({ limit: '50mb' }));
-app.use(bodyParser.urlencoded({ extended: true, limit: '50mb', parameterLimit: 50000 }));
+app.use(bodyParser.json({ limit: '5mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
 app.use(cookieParser());
 
 // Serve static files from the React app
@@ -148,7 +149,7 @@ app.post('/register', async (req, res) => {
   catch (error) {
     console.error(error);
     res.status(201).json({ message: 'Please check your email to verify your account.' });
-    res.status(500).send('Error in saving');
+    res.status(50).send('Error in saving');
   }
 });
 
@@ -181,7 +182,7 @@ app.post('/login', async (req, res) => {
     res.json({ token });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ message: 'An error occurred during the login process' });
+    res.status(50).json({ message: 'An error occurred during the login process' });
   }
 });
 
@@ -207,7 +208,7 @@ app.get('/verify-email', async (req, res) => {
     res.json({ message: 'Your email has been verified.' });
   } catch (error) {
     console.error(error);
-    res.status(500).send('An error occurred.');
+    res.status(50).send('An error occurred.');
   }
 });
 
@@ -264,7 +265,7 @@ app.post('/generate-cover-letter', [
     res.json({ coverLetter });
   } catch (error) {
     console.error('Error generating letter with OpenAI:', error);
-    res.status(500).send('An error occurred while generating the cover letter.');
+    res.status(50).send('An error occurred while generating the cover letter.');
   }
 });
 
@@ -290,7 +291,7 @@ async function generateLetter(cvText, jobDesc) {
 // Function to craft the prompt for generating the cover letter
 function createPrompt(cvText, jobDesc) {
   return `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-  The cover letter should be written in a business professional tone, and should be around 350 words, 
+  The cover letter should be written in a business professional tone, and should be around 35 words, 
   structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Avoid generic phrases and aim for a personalized and compelling narrative that matches the job description's language.`;
 }
 
@@ -305,7 +306,7 @@ app.get('*', (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
-  res.status(500).send('Internal Server Error');
+  res.status(50).send('Internal Server Error');
 });
 
 const port = process.env.PORT || 3000;
