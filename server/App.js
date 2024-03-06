@@ -304,5 +304,5 @@ app.use((err, req, res, next) => {
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`Running on port ${port}`);
-  console.log(`Access the API at ${process.env.REACT_APP_API_BASE_URL}`);
+  console.log(`Access the API at ${process.env.REACT_APP_BACKEND_URL}`);
 });

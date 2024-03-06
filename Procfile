@@ -1,1 +1,1 @@
-web: yarn --cwd server start
+web: npm --prefix server start

@@ -1,9 +1,9 @@
 {
   "name": "client",
-  "version": "3.0",
+  "version": "3.1",
   "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
-  "proxy": "http://localhost:3000",
+  "proxy": "http://clig.us-east-1.elasticbeanstalk.com/",
   "dependencies": {
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^6.4.2",
