@@ -149,7 +149,7 @@ app.post('/register', async (req, res) => {
   catch (error) {
     console.error(error);
     res.status(201).json({ message: 'Please check your email to verify your account.' });
-    res.status(50).send('Error in saving');
+    res.status(500).send('Error in saving');
   }
 });
 
@@ -182,7 +182,7 @@ app.post('/login', async (req, res) => {
     res.json({ token });
   } catch (e) {
     console.error(e);
-    res.status(50).json({ message: 'An error occurred during the login process' });
+    res.status(0).json({ message: 'An error occurred during the login process' });
   }
 });
 
@@ -208,7 +208,7 @@ app.get('/verify-email', async (req, res) => {
     res.json({ message: 'Your email has been verified.' });
   } catch (error) {
     console.error(error);
-    res.status(50).send('An error occurred.');
+    res.status(500).send('An error occurred.');
   }
 });
 
@@ -265,7 +265,7 @@ app.post('/generate-cover-letter', [
     res.json({ coverLetter });
   } catch (error) {
     console.error('Error generating letter with OpenAI:', error);
-    res.status(50).send('An error occurred while generating the cover letter.');
+    res.status(500).send('An error occurred while generating the cover letter.');
   }
 });
 
@@ -306,7 +306,7 @@ app.get('*', (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
-  res.status(50).send('Internal Server Error');
+  res.status(500).send('Internal Server Error');
 });
 
 const port = process.env.PORT || 3000;
