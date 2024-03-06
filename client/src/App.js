@@ -24,7 +24,7 @@ const App = () => {
 const onLoginSuccess = (email) => {
   setIsLoggedIn(true);
   setUserEmail(email);
-  setShowModal(false); // Assuming you want to close the modal on successful login
+  setShowModal(false); // Close the modal on successful login
 };
 
 // Function to handle successful registration
@@ -131,17 +131,9 @@ return (
         <div className="modal-content">
           <Modal onClose={() => setShowModal(false)}>
             {modalContent === 'register' ? (
-              <RegistrationForm onLoginSuccess={(email) => {
-                setIsLoggedIn(true);
-                setUserEmail(email);
-                setShowModal(false);
-              }} />
+              <RegistrationForm onLoginSuccess={onLoginSuccess} />
             ) : (
-              <LoginForm onLoginSuccess={(email) => {
-                setIsLoggedIn(true);
-                setUserEmail(email);
-                setShowModal(false);
-              }} />
+              <LoginForm onLoginSuccess={onLoginSuccess} />
             )}
             <div style={{ marginTop: '10px' }}>
               {modalContent === 'register' ? (

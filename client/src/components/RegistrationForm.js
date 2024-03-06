@@ -31,7 +31,6 @@ const RegistrationForm = ({ onLoginSuccess }) => {
         }),
       });
       if (!response.ok) {
-        // If server responds with an error status, throw an error
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'Registration failed');
       }
