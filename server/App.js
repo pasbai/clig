@@ -25,8 +25,7 @@ const __dirname = path.dirname(__filename);
 // Load environment variables
 dotenv.config();
 
-// Log JWT_SECRET to console REMOVE BEFORE LAUNCH
-console.log(`JWT_SECRET is: ${process.env.JWT_SECRET}`);
+// Create Express app
 const app = express();
 
 app.use(helmet());
