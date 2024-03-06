@@ -9,8 +9,6 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   
-  
-  
   "dependencies": {
     "@aws-sdk/client-ses": "^3.525.0",
     "aws-sdk": "^2.1569.0",
