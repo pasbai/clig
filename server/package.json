@@ -1,6 +1,6 @@
 {
   "name": "server",
-  "version": "1.0.0",
+  "version": "3.0",
   "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
   "type": "module",
@@ -37,6 +37,7 @@
     "rules": {
       "prettier/prettier": "error"
     },
+  
     "env": {
       "node": true,
       "es2021": true
