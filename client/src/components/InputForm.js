@@ -10,29 +10,33 @@ const InputForm = ({ onSubmit }) => {
     onSubmit({ cvText, jobDesc });
   };
 
-  return (
-    <form onSubmit={handleSubmit} className="input-form">
-      <div className="input-group">
-        <textarea
-          id="cvText"
-          className="wide-input"
-          value={cvText}
-          onChange={(e) => setCvText(e.target.value)}
-          placeholder="CV Text"
-        />
-      </div>
-      <div className="input-group">
-        <textarea
-          id="jobDesc"
-          className="wide-input"
-          value={jobDesc}
-          onChange={(e) => setJobDesc(e.target.value)}
-          placeholder="Job Description"
-        />
-      </div>
-      <button type="submit" className="generate-button">Generate Cover Letter</button>
-    </form>
-  );
+return (
+  <form onSubmit={handleSubmit} className="input-form">
+    <div className="input-group">
+      <label htmlFor="cvText">CV Text:</label>
+      <textarea
+        id="cvText"
+        className="wide-input"
+        value={cvText}
+        onChange={(e) => setCvText(e.target.value)}
+        placeholder="CV Text"
+        required
+      />
+    </div>
+    <div className="input-group">
+      <label htmlFor="jobDesc">Job Description:</label>
+      <textarea
+        id="jobDesc"
+        className="wide-input"
+        value={jobDesc}
+        onChange={(e) => setJobDesc(e.target.value)}
+        placeholder="Job Description"
+        required
+      />
+    </div>
+    <button type="submit" className="generate-button">Generate Cover Letter</button>
+  </form>
+);
 };
 
 export default InputForm;
