@@ -150,7 +150,7 @@ app.post('/register', async (req, res) => {
 });
 
 // User Login
-aapp.post('/login', async (req, res) => {
+app.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
