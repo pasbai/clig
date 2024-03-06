@@ -4,10 +4,10 @@
   "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
   "scripts": {
-    "start": "yarn --cwd server start",
-    "build": "yarn --cwd client install && yarn --cwd client build && yarn --cwd server install",
+    "start": "npm --prefix server start",
+    "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "concurrently \"yarn --cwd server start\" \"yarn --cwd client start\""
+    "dev": "concurrently \"npm --prefix server start\" \"npm --prefix client start\""
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
