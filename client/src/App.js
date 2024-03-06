@@ -27,15 +27,6 @@ const onLoginSuccess = (email) => {
   setShowModal(false); // Assuming you want to close the modal on successful login
 };
 
-// Set token in HttpOnly cookie with secure flag enabled in production
-  res.cookie('token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production', // Enable secure flag on production
-    sameSite: 'strict',
-    maxAge: 24 * 60 * 60 * 1000, // 1 day
-  });
-};
-
 // Function to handle successful registration
 const toggleDescription = () => {
   setIsExpanded(!isExpanded);
@@ -198,6 +189,5 @@ return (
 </div>
 </Router>
 );
-    }
     
 export default App;
