@@ -290,9 +290,9 @@ function createPrompt(cvText, jobDesc) {
 // Serving static files from the React build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
 
-// All other GET requests not handled before will return the React app CREATE INDEX.HTML FILE
+// All other GET requests not handled before will return the React app
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+  res.sendFile(path.join(__dirname, '../client/build/index.html'));
 });
 
 // Error handling middleware

@@ -27,7 +27,7 @@ const RegistrationForm = ({ onLoginSuccess }) => {
         },
         body: JSON.stringify({
           email: formData.email,
-          password: formData.password // Assuming your API does not need the confirmPassword for registration
+          password: formData.password
         }),
       });
       if (!response.ok) {
