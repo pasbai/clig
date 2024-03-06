@@ -133,7 +133,6 @@ app.post('/register', async (req, res) => {
     
     await user.save();
 
-    // Assuming user, emailVerificationToken are defined after your user registration logic
     const verificationLink = `https://clig.ai/verify-email?token=${emailVerificationToken}`;
     await sendEmail(
       user.email,
@@ -144,27 +143,19 @@ app.post('/register', async (req, res) => {
     const payload = { userId: user.id };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1d' });
     res.status(201).json({ token });
-  } 
-  
-  catch (error) {
+  } catch (error) {
     console.error(error);
-    res.status(201).json({ message: 'Please check your email to verify your account.' });
-    res.status(500).send('Error in saving');
+    res.status(500).json({ message: 'Error in registration process' }); // Simplified and corrected error response
   }
 });
 
 // User Login
-app.post('/login', async (req, res) => {
+aapp.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
-    if (!user) {
-      // To prevent user enumeration, use a generic error message
-      return res.status(401).json({ message: 'Invalid login credentials' });
-    }
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      // Same as above, use a generic message
+    if (!user || !await bcrypt.compare(password, user.password)) {
+      // Generic error message for both user not found and password mismatch
       return res.status(401).json({ message: 'Invalid login credentials' });
     }
     const payload = { userId: user.id };
@@ -173,16 +164,16 @@ app.post('/login', async (req, res) => {
     // Set token in HttpOnly cookie
     res.cookie('token', token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production', // Enable secure flag on production
+      secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     });
 
-    res.status(200).json({ message: 'Authentication successful' });
-    res.json({ token });
+    // Send a single response
+    res.status(200).json({ message: 'Authentication successful', token: token });
   } catch (e) {
     console.error(e);
-    res.status(0).json({ message: 'An error occurred during the login process' });
+    res.status(500).json({ message: 'An error occurred during the login process' });
   }
 });
 
