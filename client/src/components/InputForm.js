@@ -13,7 +13,6 @@ const InputForm = ({ onSubmit }) => {
 return (
   <form onSubmit={handleSubmit} className="input-form">
     <div className="input-group">
-      <label htmlFor="cvText">CV Text:</label>
       <textarea
         id="cvText"
         className="wide-input"
@@ -24,7 +23,6 @@ return (
       />
     </div>
     <div className="input-group">
-      <label htmlFor="jobDesc">Job Description:</label>
       <textarea
         id="jobDesc"
         className="wide-input"
