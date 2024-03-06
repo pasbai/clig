@@ -18,7 +18,7 @@
     "web-vitals": "^3.5.2"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.x",
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "eslint": "^8.0.0",
     "eslint-config-prettier": "^9.1.0",
     "prettier": "^3.2.5"
