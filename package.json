@@ -1,7 +1,7 @@
 {
   "name": "clig.ai",
   "version": "1.0.0",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
   "scripts": {
     "start": "yarn --cwd server start",

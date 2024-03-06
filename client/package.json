@@ -1,7 +1,7 @@
 {
   "name": "client",
   "version": "0.1.0",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
   "proxy": "http://localhost:3001",
   "dependencies": {

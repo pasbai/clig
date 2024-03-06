@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
   "type": "module",
   "scripts": {
