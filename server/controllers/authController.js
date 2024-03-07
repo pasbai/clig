@@ -3,11 +3,6 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { generateToken } from '../utils/tokenGenerator';
 
-// Function to generate JWT
-const generateToken = (user) => {
-  return jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '30d' });
-};
-
 // Register User
 export const register = async (req, res) => {
   const { email, password } = req.body;
@@ -16,11 +11,16 @@ export const register = async (req, res) => {
     if (user) {
       return res.status(400).json({ message: 'User already exists' });
     }
-    user = new User({ email, password });
+
+    const hashedPassword = await bcrypt.hash(password, 12);
+    user = new User({
+      email,
+      password: hashedPassword
+    });
     await user.save();
 
     const token = generateToken(user);
-    
+
     // Set token in HTTP-only cookie
     res.cookie('token', token, {
       httpOnly: true,

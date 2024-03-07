@@ -17,8 +17,7 @@ import coverLetterRoute from './routes/coverLetterRoute.js';
 import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import authRoutes from './routes/authRoutes'; // Adjust the path as necessary
-import { sendEmail } from './utils/emailUtil';
+import authRoutes from './routes/authRoutes.js';
 
 app.use('/api', authRoutes);
 
