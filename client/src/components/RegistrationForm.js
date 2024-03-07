@@ -20,7 +20,7 @@ const RegistrationForm = ({ onLoginSuccess }) => {
       return;
     }
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/register`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -68,4 +68,4 @@ const RegistrationForm = ({ onLoginSuccess }) => {
   );  
   }
   
-export default RegistrationForm
+export default RegistrationForm;
