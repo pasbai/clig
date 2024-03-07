@@ -1,54 +1,21 @@
 {
   "dev": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-clig-dev-45362-authRole",
-      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-dev-45362-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-dev-45362-authRole",
+      "AuthRoleName": "amplify-clig-dev-4637a-authRole",
+      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-dev-4637a-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-dev-4637a-authRole",
       "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-clig-dev-45362-deployment",
-      "UnauthRoleName": "amplify-clig-dev-45362-unauthRole",
-      "StackName": "amplify-clig-dev-45362",
-      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-dev-45362/eab15060-dbfa-11ee-8076-0e84ba97808f",
-      "AmplifyAppId": "d3w43p1pf3jc3z"
+      "DeploymentBucketName": "amplify-clig-dev-4637a-deployment",
+      "UnauthRoleName": "amplify-clig-dev-4637a-unauthRole",
+      "StackName": "amplify-clig-dev-4637a",
+      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-dev-4637a/ccc215a0-dc75-11ee-a799-0affff17028d",
+      "AmplifyAppId": "d1s6xwymaxp2bk"
     },
     "categories": {
       "function": {
         "clig": {
-          "openaiApiKey": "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",
-          "mongodbUri": "mongodb+srv://pasb94:OpFKpBNFOJbG9cVy@clig.b3fftwc.mongodb.net/",
-          "jwtSecret": "auUho9uLDRDPaUtMiyUzdUqniKA47kl3843tAmv4oKs",
-          "awsAccessKeyId": "AKIAQTJ6MF2IPHCKSZGA",
-          "awsSecretAccessKey": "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",
-          "awsRegion": "us-east-1",
-          "emailFrom": "contact@clig.ai",
-          "bcryptSaltRounds": "12"
-        }
-      }
-    }
-  },
-  "clig": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-clig-clig-db8c9-authRole",
-      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-db8c9-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-db8c9-authRole",
-      "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-clig-clig-db8c9-deployment",
-      "UnauthRoleName": "amplify-clig-clig-db8c9-unauthRole",
-      "StackName": "amplify-clig-clig-db8c9",
-      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-db8c9/6be0d9c0-dc01-11ee-a688-1212ea714eeb",
-      "AmplifyAppId": "dy0n4oxub0dze"
-    },
-    "categories": {
-      "function": {
-        "clig": {
-          "deploymentBucketName": "amplify-clig-clig-db8c9-deployment",
-          "s3Key": "amplify-builds/clig-705179526a7137494f59-build.zip",
-          "openaiApiKey": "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",
-          "mongodbUri": "mongodb+srv://pasb94:OpFKpBNFOJbG9cVy@clig.b3fftwc.mongodb.net/",
-          "jwtSecret": "auUho9uLDRDPaUtMiyUzdUqniKA47kl3843tAmv4oKs",
-          "emailFrom": "contact@clig.ai",
-          "bcryptSaltRounds": "12",
-          "reactAppBackendUrl": "https://lmov4c8d0k.execute-api.us-east-1.amazonaws.com/clig"
+          "deploymentBucketName": "amplify-clig-dev-4637a-deployment",
+          "s3Key": "amplify-builds/clig-7576466b714a49337961-build.zip"
         }
       },
       "api": {

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "paths": {
-    "/register": {
-      "name": "/register",
+    "/items": {
+      "name": "/items",
       "lambdaFunction": "clig",
       "permissions": {
         "setting": "open"

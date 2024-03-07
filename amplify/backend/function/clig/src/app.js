@@ -10,11 +10,6 @@ See the License for the specific language governing permissions and limitations 
 /* Amplify Params - DO NOT EDIT
 	ENV
 	REGION
-	OPENAI_API_KEY
-	MONGODB_URI
-	JWT_SECRET
-	EMAIL_FROM
-	BCRYPT_SALT_ROUNDS
 Amplify Params - DO NOT EDIT */
 
 const express = require('express')
@@ -38,12 +33,12 @@ app.use(function(req, res, next) {
  * Example get method *
  **********************/
 
-app.get('/api', function(req, res) {
+app.get('/items', function(req, res) {
   // Add your code here
   res.json({success: 'get call succeed!', url: req.url});
 });
 
-app.get('/api/*', function(req, res) {
+app.get('/items/*', function(req, res) {
   // Add your code here
   res.json({success: 'get call succeed!', url: req.url});
 });
@@ -52,12 +47,12 @@ app.get('/api/*', function(req, res) {
 * Example post method *
 ****************************/
 
-app.post('/api', function(req, res) {
+app.post('/items', function(req, res) {
   // Add your code here
   res.json({success: 'post call succeed!', url: req.url, body: req.body})
 });
 
-app.post('/api/*', function(req, res) {
+app.post('/items/*', function(req, res) {
   // Add your code here
   res.json({success: 'post call succeed!', url: req.url, body: req.body})
 });
@@ -66,12 +61,12 @@ app.post('/api/*', function(req, res) {
 * Example put method *
 ****************************/
 
-app.put('/api', function(req, res) {
+app.put('/items', function(req, res) {
   // Add your code here
   res.json({success: 'put call succeed!', url: req.url, body: req.body})
 });
 
-app.put('/api/*', function(req, res) {
+app.put('/items/*', function(req, res) {
   // Add your code here
   res.json({success: 'put call succeed!', url: req.url, body: req.body})
 });
@@ -80,12 +75,12 @@ app.put('/api/*', function(req, res) {
 * Example delete method *
 ****************************/
 
-app.delete('/api', function(req, res) {
+app.delete('/items', function(req, res) {
   // Add your code here
   res.json({success: 'delete call succeed!', url: req.url});
 });
 
-app.delete('/api/*', function(req, res) {
+app.delete('/items/*', function(req, res) {
   // Add your code here
   res.json({success: 'delete call succeed!', url: req.url});
 });

@@ -15,24 +15,6 @@
     },
     "s3Key": {
       "Type": "String"
-    },
-    "openaiApiKey": {
-      "Type": "String"
-    },
-    "mongodbUri": {
-      "Type": "String"
-    },
-    "jwtSecret": {
-      "Type": "String"
-    },
-    "emailFrom": {
-      "Type": "String"
-    },
-    "bcryptSaltRounds": {
-      "Type": "String"
-    },
-    "reactAppBackendUrl": {
-      "Type": "String"
     }
   },
   "Conditions": {
@@ -87,24 +69,6 @@
             },
             "REGION": {
               "Ref": "AWS::Region"
-            },
-            "OPENAI_API_KEY": {
-              "Ref": "openaiApiKey"
-            },
-            "MONGODB_URI": {
-              "Ref": "mongodbUri"
-            },
-            "JWT_SECRET": {
-              "Ref": "jwtSecret"
-            },
-            "EMAIL_FROM": {
-              "Ref": "emailFrom"
-            },
-            "BCRYPT_SALT_ROUNDS": {
-              "Ref": "bcryptSaltRounds"
-            },
-            "REACT_APP_BACKEND_URL": {
-              "Ref": "reactAppBackendUrl"
             }
           }
         },
@@ -125,12 +89,12 @@
         "RoleName": {
           "Fn::If": [
             "ShouldNotCreateEnvResources",
-            "cligLambdaRole12ece631",
+            "cligLambdaRole98311f78",
             {
               "Fn::Join": [
                 "",
                 [
-                  "cligLambdaRole12ece631",
+                  "cligLambdaRole98311f78",
                   "-",
                   {
                     "Ref": "env"

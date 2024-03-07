@@ -24,55 +24,7 @@
     }
   },
   "parameters": {
-    "AMPLIFY_function_clig_bcryptSaltRounds": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
     "AMPLIFY_function_clig_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_clig_emailFrom": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_clig_jwtSecret": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_clig_mongodbUri": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_clig_openaiApiKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_clig_reactAppBackendUrl": {
       "usedBy": [
         {
           "category": "function",
