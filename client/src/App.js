@@ -36,7 +36,7 @@ const toggleDescription = () => {
   useEffect(() => {
     const verifySession = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/auth/verify`, {
+        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/verify`, {
           credentials: 'include', // Necessary to include cookies
         });
         if (response.ok) {
@@ -61,7 +61,7 @@ const toggleDescription = () => {
   // Function to handle logout
   const handleLogout = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/logout`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/logout`, {
         method: 'POST',
         credentials: 'include',
       });
@@ -169,8 +169,8 @@ return (
       )}
     </div>
     <Routes>
-      <Route path="/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
-      <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />
+      <Route path="/api/request-password-reset" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetRequestForm />} />
+      <Route path="/api/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <PasswordResetForm />} />
       <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} />
     </Routes>
     {isLoading && <div className="loading">Loading...</div>}

@@ -205,7 +205,7 @@ app.get('/verify-email', async (req, res) => {
 });
 
 // Request Password Reset
-app.post('/request-password-reset', async (req, res) => {
+app.post('/api/request-password-reset', async (req, res) => {
   const { email } = req.body;
   const user = await User.findOne({ email });
   if (user) {
@@ -220,7 +220,7 @@ app.post('/request-password-reset', async (req, res) => {
 });
 
 // Reset Password
-app.post('/reset-password', async (req, res) => {
+app.post('/api/reset-password', async (req, res) => {
   const { token, newPassword } = req.body;
   const userId = await verifyResetToken(token); // Implement to check if the token is valid and return the user ID
   if (userId) {
