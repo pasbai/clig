@@ -19,8 +19,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import authRoutes from './routes/authRoutes.js';
 
-app.use('/api', authRoutes);
-
 // Define __dirname for ES Module environment
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +28,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 // Create Express app
 const app = express();
+app.use('/api', authRoutes);
 
 app.use(helmet());
 app.use(express.json());
