@@ -1,29 +1,23 @@
-import { ses } from '../config/awsConfig';
+// emailUtil.js using AWS SDK v3
+import { SendEmailCommand } from '@aws-sdk/client-ses';
+import { sesClient } from '../config/awsConfig'; // Adjust the import path as needed
 
 export const sendEmail = async (to, subject, htmlBody) => {
-    const params = {
-        Source: process.env.EMAIL_FROM, // Your verified SES email address
-        Destination: {
-            ToAddresses: [to], // Array of recipients email addresses
-        },
-        Message: {
-            Subject: {
-                Data: subject,
-                Charset: 'UTF-8',
-            },
-            Body: {
-                Html: { // This part changes to send HTML content
-                    Data: htmlBody,
-                    Charset: 'UTF-8',
-                },
-            },
-        },
-    };
+  const params = {
+    Source: process.env.EMAIL_FROM, // Ensure this is set in your .env and verified in SES
+    Destination: { ToAddresses: [to] },
+    Message: {
+      Subject: { Data: subject },
+      Body: { Html: { Data: htmlBody } },
+    },
+  };
 
-    try {
-        const data = await ses.sendEmail(params).promise();
-        console.log('Email sent:', data);
-    } catch (error) {
-        console.error('Error sending email:', error);
-    }
+  const command = new SendEmailCommand(params);
+
+  try {
+    const data = await sesClient.send(command);
+    console.log('Email sent:', data);
+  } catch (error) {
+    console.error('Error sending email:', error);
+  }
 };

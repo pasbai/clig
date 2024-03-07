@@ -72,12 +72,12 @@ connectToMongoDB();
 // Email sending logic
 const sendEmail = async (to, subject, htmlBody) => {
   const params = {
-    Source: 'contact@clig.ai',
-    Destination: { ToAddresses: [to] },
+    Source: 'contact@clig.ai', // Ensure this email address is verified in Amazon SES
+    Destination: { ToAddresses: [to] }, // Array of email addresses to which you want to send the email
     Message: {
       Subject: { Data: subject },
-      Body: { Html: { Data: htmlBody } }
-    }
+      Body: { Html: { Data: htmlBody } }, // For HTML emails
+    },
   };
 
   const command = new SendEmailCommand(params);
@@ -87,7 +87,7 @@ const sendEmail = async (to, subject, htmlBody) => {
     console.log("Email sent:", data);
   } catch (error) {
     console.error("Error sending email:", error);
-    throw error;
+    throw error; // Re-throw the error if you want calling functions to handle it
   }
 };
 
