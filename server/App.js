@@ -13,10 +13,14 @@ import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
 import { generateToken, verifyResetToken, generateResetToken, saveResetToken } from './utils/tokenGenerator.js';
-import coverLetterRoutes from './routes/coverLetterRoutes.js';
+import coverLetterRoute from './routes/coverLetterRoute.js';
 import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import authRoutes from './routes/authRoutes'; // Adjust the path as necessary
+import { sendEmail } from './utils/emailUtil';
+
+app.use('/api', authRoutes);
 
 // Define __dirname for ES Module environment
 const __filename = fileURLToPath(import.meta.url);
@@ -30,7 +34,7 @@ const app = express();
 
 app.use(helmet());
 app.use(express.json());
-app.use('/api', coverLetterRoutes);
+app.use('/api', coverLetterRoute);
 
 app.set('trust proxy', false);
 
@@ -65,15 +69,6 @@ const connectToMongoDB = async () => {
 
 connectToMongoDB();
 
-// Configure AWS SES Client
-const sesClient = new SESClient({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  },
-});
-
 // Email sending logic
 const sendEmail = async (to, subject, htmlBody) => {
   const params = {
@@ -97,19 +92,24 @@ const sendEmail = async (to, subject, htmlBody) => {
 };
 
 // Session Verification Endpoint
-app.get('/auth/verify', (req, res) => {
+app.get('/auth/verify', async (req, res) => {
   const token = req.cookies.token;
   if (!token) {
-    return res.status(401).json({ isLoggedIn: false });
+    return res.status(401).json({ isLoggedIn: false, message: "No token provided" });
   }
 
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      return res.status(401).json({ isLoggedIn: false });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id); // Ensure the property matches how userId is stored in the token
+    if (!user) {
+      return res.status(404).json({ isLoggedIn: false, message: "User not found" });
     }
-    // Optionally, return user information you might need in the UI
-    return res.json({ isLoggedIn: true, userId: decoded.userId });
-  });
+    // Successful verification; include user's email in the response
+    return res.json({ isLoggedIn: true, userId: user._id, email: user.email });
+  } catch (err) {
+    console.error('Error verifying token:', err);
+    return res.status(500).json({ isLoggedIn: false, message: "Internal server error during verification" });
+  }
 });
 
 // User Registration

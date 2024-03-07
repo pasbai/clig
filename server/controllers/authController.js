@@ -1,6 +1,7 @@
 import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { generateToken } from '../utils/tokenGenerator';
 
 // Function to generate JWT
 const generateToken = (user) => {
@@ -57,4 +58,10 @@ export const login = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
+};
+
+// Logout User
+export const logout = async (req, res) => {
+  res.cookie('token', '', { expires: new Date(0) });
+  res.status(200).json({ message: 'Logout successful' });
 };

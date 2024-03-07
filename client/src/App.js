@@ -43,14 +43,18 @@ const toggleDescription = () => {
           const data = await response.json();
           setIsLoggedIn(data.isLoggedIn);
           if (data.isLoggedIn) {
-            setUserEmail(data.email); // Assuming the backend sends back the email
+            setUserEmail(data.email); // Backend sends back the email
           }
+        } else {
+          throw new Error('Failed to verify session');
         }
       } catch (error) {
         console.error('Session verification error:', error);
+        // Here update the UI or state to reflect the error
+        setError('Session verification failed. Please log in again.');
       }
     };
-
+  
     verifySession();
   }, []);
 
@@ -77,7 +81,7 @@ const handleFormSubmit = async (formData) => {
   setCoverLetter('');
 
   try {
-    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/generate-cover-letter`, {
+    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/generate-cover-letter`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
