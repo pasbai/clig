@@ -1,7 +1,7 @@
 import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
-import { generateToken } from '../utils/tokenGenerator';
+import { generateToken } from '../utils/tokenGenerator.js';
 
 // Register User
 export const register = async (req, res) => {
