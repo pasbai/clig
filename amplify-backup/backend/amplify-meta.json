@@ -1,0 +1,39 @@
+{
+  "providers": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-clig-clig-db8c9-authRole",
+      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-db8c9-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-db8c9-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-clig-clig-db8c9-deployment",
+      "UnauthRoleName": "amplify-clig-clig-db8c9-unauthRole",
+      "StackName": "amplify-clig-clig-db8c9",
+      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-db8c9/6be0d9c0-dc01-11ee-a688-1212ea714eeb",
+      "AmplifyAppId": "dy0n4oxub0dze"
+    }
+  },
+  "api": {
+    "c2225554444": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "clig"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    }
+  },
+  "function": {
+    "clig": {
+      "build": true,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  }
+}
