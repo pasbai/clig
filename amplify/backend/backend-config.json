@@ -1,0 +1,78 @@
+{
+  "api": {
+    "c2225554444": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    }
+  },
+  "auth": {
+    "clig": {
+      "dependsOn": [],
+      "frontendAuthConfig": {
+        "mfaConfiguration": "OFF",
+        "mfaTypes": [
+          "SMS"
+        ],
+        "passwordProtectionSettings": {
+          "passwordPolicyCharacters": [],
+          "passwordPolicyMinLength": 8
+        },
+        "signupAttributes": [
+          "EMAIL"
+        ],
+        "socialProviders": [],
+        "usernameAttributes": [],
+        "verificationMechanisms": [
+          "EMAIL"
+        ]
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito",
+      "serviceType": "managed"
+    }
+  },
+  "function": {
+    "GenerateCoverLetter": {
+      "build": true,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_GenerateCoverLetter_openaiApiKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_GenerateCoverLetter_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    }
+  }
+}
