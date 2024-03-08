@@ -7,6 +7,16 @@ import LoginForm from './components/LoginForm';
 import RegistrationForm from './components/RegistrationForm';
 import PasswordResetRequestForm from './components/PasswordResetRequestForm';
 import PasswordResetForm from './components/PasswordResetForm';
+import { Amplify } from 'aws-amplify';
+import config from './amplifyconfiguration.json';
+import { Authenticator } from '@aws-amplify/ui-react';
+import '@aws-amplify/ui-react/styles.css';
+import { AuthState, onAuthUIStateChange } from '@aws-amplify/ui-components';
+import { withAuthenticator } from '@aws-amplify/ui-react';
+import '@aws-amplify/ui-react/styles.css';
+import config from './amplifyconfiguration.json';
+
+Amplify.configure(config);
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
@@ -18,6 +28,39 @@ const App = () => {
   const [userEmail, setUserEmail] = useState('');
   const [copySuccess, setCopySuccess] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
+  const [authState, setAuthState] = useState();
+  const [user, setUser] = useState();
+
+  // Function to toggle application description visibility
+  const toggleDescription = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+
+  // AWS auth
+  useEffect(() => {
+    return onAuthUIStateChange((nextAuthState, authData) => {
+      setAuthState(nextAuthState);
+      setUser(authData);
+    });
+  }, []);
+
+  const renderAuthenticator = () => (
+    <Authenticator>
+      {({ signOut, user }) => (
+        <div>
+          <h1>Hello, {user.username}</h1>
+          <button onClick={signOut}>Sign Out</button>
+        </div>
+      )}
+    </Authenticator>
+  );
+
+  // Function to show the authentication modal
+  const showAuthModal = () => {
+    setModalContent('auth');
+    setShowModal(true);
+  };
 
 
   // Function to handle successful login
@@ -27,52 +70,47 @@ const onLoginSuccess = (email) => {
   setShowModal(false); // Close the modal on successful login
 };
 
-// Function to handle successful registration
-const toggleDescription = () => {
-  setIsExpanded(!isExpanded);
-};
-
-  // Function to check user session
-  useEffect(() => {
-    const verifySession = async () => {
-      try {
-        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/verify`, {
-          credentials: 'include', // Necessary to include cookies
-        });
-        if (response.ok) {
-          const data = await response.json();
-          setIsLoggedIn(data.isLoggedIn);
-          if (data.isLoggedIn) {
-            setUserEmail(data.email); // Backend sends back the email
-          }
-        } else {
-          throw new Error('Failed to verify session');
-        }
-      } catch (error) {
-        console.error('Session verification error:', error);
-        // Here update the UI or state to reflect the error
-        setError('Session verification failed. Please log in again.');
-      }
-    };
+  // // Function to check user session
+  // useEffect(() => {
+  //   const verifySession = async () => {
+  //     try {
+  //       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/verify`, {
+  //         credentials: 'include', // Necessary to include cookies
+  //       });
+  //       if (response.ok) {
+  //         const data = await response.json();
+  //         setIsLoggedIn(data.isLoggedIn);
+  //         if (data.isLoggedIn) {
+  //           setUserEmail(data.email); // Backend sends back the email
+  //         }
+  //       } else {
+  //         throw new Error('Failed to verify session');
+  //       }
+  //     } catch (error) {
+  //       console.error('Session verification error:', error);
+  //       // Here update the UI or state to reflect the error
+  //       setError('Session verification failed. Please log in again.');
+  //     }
+  //   };
   
-    verifySession();
-  }, []);
+  //   verifySession();
+  // }, []);
 
-  // Function to handle logout
-  const handleLogout = async () => {
-    try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
-      if (response.ok) {
-        setIsLoggedIn(false);
-        setUserEmail('');
-      }
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
-  };
+  // // Function to handle logout
+  // const handleLogout = async () => {
+  //   try {
+  //     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/logout`, {
+  //       method: 'POST',
+  //       credentials: 'include',
+  //     });
+  //     if (response.ok) {
+  //       setIsLoggedIn(false);
+  //       setUserEmail('');
+  //     }
+  //   } catch (error) {
+  //     console.error('Logout error:', error);
+  //   }
+  // };
 
   //Function to generate cover letter
 const handleFormSubmit = async (formData) => {
@@ -119,38 +157,28 @@ const copyToClipboard = text => {
 
 return (
   <Router>
-  <div className="App">
-    <header className="header">
-      {!isLoggedIn ? (
-        <button onClick={() => setShowModal(true)} className="registerButton">Register/Login</button>
-      ) : (
-        <div>
-          <span>{userEmail}</span>
-          <button onClick={handleLogout} className="registerButton">Logout</button>
-        </div>
-      )}
-    </header>
-    {showModal && (
-      <div className="modal-backdrop">
-        <div className="modal-content">
-          <Modal onClose={() => setShowModal(false)}>
-            {modalContent === 'register' ? (
-              <RegistrationForm onLoginSuccess={onLoginSuccess} />
-            ) : (
-              <LoginForm onLoginSuccess={onLoginSuccess} />
-            )}
-            <div style={{ marginTop: '10px' }}>
-              {modalContent === 'register' ? (
-                <p>Already have an account? <button onClick={() => setModalContent('login')} className="App-link">Login</button></p>
-              ) : (
-                <p>Need an account? <button onClick={() => setModalContent('register')} className="App-link">Register</button></p>
+    <div className="App">
+      <header className="header">
+        <button onClick={() => { setShowModal(true); setModalContent('auth'); }} className="registerButton">Login / Register</button>
+      </header>
+
+      {showModal && (
+        <Modal onClose={() => setShowModal(false)}>
+          {modalContent === 'auth' ? (
+            <Authenticator>
+              {({ signOut, user }) => (
+                <>
+                  <h1>Welcome, {user.username}</h1>
+                  <button onClick={signOut}>Sign Out</button>
+                </>
               )}
-            </div>
-          </Modal>
-          <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
-        </div>
-      </div>
-    )}
+            </Authenticator>
+          ) : (
+            // You can include other modal contents here if necessary
+            <p>Additional modal content goes here.</p>
+          )}
+        </Modal>
+      )}
     <div style={{ textAlign: 'center' }}>
       <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
     </div>
