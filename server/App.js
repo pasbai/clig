@@ -1,56 +1,60 @@
-import dotenv from 'dotenv';
 import express from 'express';
-import { body, validationResult } from 'express-validator';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import rateLimit from 'express-rate-limit';
-import OpenAI from "openai";
-import coverLetterRoute from './routes/coverLetterRoute.js';
 import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
-// Define __dirname for ES Module environment
+import coverLetterRoute from './routes/coverLetterRoute.js';
+
+// Initialize dotenv to use environment variables
+dotenv.config();
+
+// Define __dirname in ES Module syntax
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment variables
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
-
-// Create Express app
+// Initialize the Express app
 const app = express();
 
+// Apply Helmet for basic security
 app.use(helmet());
+
+// Enable CORS for all routes
 app.use(cors());
+
+// Parse JSON bodies and URL-encoded bodies
 app.use(bodyParser.json({ limit: '5mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
-app.use('/api', coverLetterRoute);
 
-// Set rate limiter for all requests
+// Apply rate limiting to all requests
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  max: 100, // Limit each IP to 100 requests per window
 }));
 
-// OpenAI instance
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
-
-// Serve static files from the React app
+// Serve static files from the React app build directory
 app.use(express.static(path.join(__dirname, '../client/build')));
 
-// All other GET requests not handled before will return the React app
+// Use the cover letter route for API endpoints
+app.use('/api', coverLetterRoute);
+
+// Serve the React app for all other GET requests
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/build/index.html'));
 });
 
+// Define the port from environment variables or default to 3000
 const port = process.env.PORT || 3000;
+
+// Start the server
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
 
-// Error handling middleware
+// Error handling middleware for unexpected errors
 app.use((err, req, res, next) => {
   console.error('Unexpected error:', err);
   res.status(500).send('Internal Server Error');
