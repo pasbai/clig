@@ -1,4 +1,4 @@
-Copyright (c) [2024], [Patrick Sackmann]
+Copyright (c) 2024, Patrick Sackmann
 
 All rights reserved.
 
