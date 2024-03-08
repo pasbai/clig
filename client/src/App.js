@@ -6,8 +6,7 @@ import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 import '@aws-amplify/ui-react/styles.css';
-import config from './amplifyconfiguration.json';
-// import { AuthState, onAuthUIStateChange } from '@aws-amplify/ui-components'; Investigate if needed
+import config from './aws-exports';
 
 
 Amplify.configure(config);
