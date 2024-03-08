@@ -22,7 +22,7 @@ Experience the future of job applications with clig.ai. Let AI streamline your c
 
 ## Usage
 
-Input: Copy and paste your CV and the job description into the designated text fields.
+Input: Copy and paste your CV and the job description into the designated user input fields.
 Generation: Click the "Generate" button. clig.ai analyzes the provided information to create a tailored draft.
 Customization: Review and personalize the draft, infusing it with your unique voice and experiences.
 Application: Use your polished cover letter to apply for jobs with confidence.
