@@ -22,10 +22,13 @@ Experience the future of job applications with clig.ai. Let AI streamline your c
 
 ## Usage
 
-Input: Copy and paste your CV and the job description into the designated user input fields.
-Generation: Click the "Generate" button. clig.ai analyzes the provided information to create a tailored draft.
-Customization: Review and personalize the draft, infusing it with your unique voice and experiences.
-Application: Use your polished cover letter to apply for jobs with confidence.
+Preparation: Begin by copying and pasting your CV alongside the job description you're targeting into their respective user input fields on clig.ai.
+
+Initiation of Generation: Proceed by clicking the "Generate Cover Letter" button. This action prompts clig.ai to methodically examine and integrate the details furnished, crafting a bespoke cover letter draft tailored to your professional profile and the job requirements.
+
+Tailoring and Refinement: Upon generation, meticulously review the initial draft. This step is crucial for infusing the document with your individual narrative, ensuring it resonates with your professional journey and distinct achievements.
+
+Finalization and Application: Armed with a refined and personalized cover letter, you are now poised to apply to your desired positions, bolstering your job application with a compelling narrative that stands out to potential employers.
 
 ## Contributing
 
@@ -33,10 +36,10 @@ This project is private and currently not open for contributions.
 
 ## License
 
-© clig.ai, 2023. All Rights Reserved.
+© clig.ai, 2024. All Rights Reserved.
 
 This code is proprietary and confidential. Unauthorized copying of this file, via any medium, is strictly prohibited. This project and its contents are the exclusive property of clig.ai and are intended for clig.ai personnel only.
 
 ## Contact
 
-For any inquiries, please contact through GitHub @pasb94.
+For any inquiries, <contact@clig.ai>.
