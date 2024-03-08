@@ -88,6 +88,10 @@ const App = () => {
             <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
           </Modal>
         )}
+        
+        <div style={{ textAlign: 'center' }}>
+      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
+    </div>
 
 <div className="description">
       <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
