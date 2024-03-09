@@ -26,10 +26,12 @@ app.use(bodyParser.json({ limit: '5mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
 
 // Custom CORS middleware
-const customCors = cors({
-  origin: 'https://www.clig.ai',
-  credentials: true,
-});
+app.use(cors({
+  origin: '*', // Allow any origin
+  credentials: true, // Allow credentials
+  methods: ['GET', 'POST', 'OPTIONS'], // Specify allowed HTTP methods
+  allowedHeaders: ['Content-Type', 'Authorization'], // Specify allowed headers
+}));
 
 // Apply custom CORS and rate limiting to all requests
 app.use(customCors);
