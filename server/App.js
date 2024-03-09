@@ -6,7 +6,6 @@ import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
-
 import coverLetterRoute from './routes/coverLetterRoute.js';
 
 // Initialize dotenv to use environment variables
@@ -22,12 +21,18 @@ const app = express();
 // Apply Helmet for basic security
 app.use(helmet());
 
-// Enable CORS for all routes
-app.use(cors());
-
 // Parse JSON bodies and URL-encoded bodies
 app.use(bodyParser.json({ limit: '5mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
+
+// Custom CORS middleware
+const customCors = cors({
+  origin: 'https://www.clig.ai',
+  credentials: true,
+});
+
+// Apply custom CORS and rate limiting to all requests
+app.use(customCors);
 
 // Apply rate limiting to all requests
 app.use(rateLimit({

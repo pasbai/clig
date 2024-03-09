@@ -31,14 +31,14 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const response = await fetch(`https://qow4ganrd1.execute-api.us-east-1.amazonaws.com/dev/api/generate-cover-letter`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/generate-cover-letter`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+            'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ cvText, jobDesc }),
         credentials: 'include',
-      });
+    });
 
       if (!response.ok) {
         const errorResponse = await response.json();
