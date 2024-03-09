@@ -25,37 +25,37 @@ const App = () => {
   };
 
   // Function to handle form submission for cover letter generation
-  const handleFormSubmit = async (formData) => {
-    setIsLoading(true);
-    setError('');
-    setCoverLetter('');
+const handleFormSubmit = async (formData) => {
+  setIsLoading(true);
+  setError('');
+  setCoverLetter('');
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/generate-cover-letter`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ cvText, jobDesc }),
-        credentials: 'include',
-    });
+    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/generate-cover-letter`, {
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+      credentials: 'include',
+  });
 
-      if (!response.ok) {
-        const errorResponse = await response.json();
-        throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
-      }
-
-      const result = await response.json();
-      setCoverLetter(result.coverLetter);
-    } catch (error) {
-      console.error('Error:', error);
-      setError(error.message || 'An unexpected error occurred.');
-    } finally {
-      setIsLoading(false);
+    if (!response.ok) {
+      const errorResponse = await response.json();
+      throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
     }
-  };
 
-  // Copy cover letter to clipboard
+    const result = await response.json();
+    setCoverLetter(result.coverLetter);
+  } catch (error) {
+    console.error('Error:', error);
+    setError(error.message || 'An unexpected error occurred.');
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+  // Copy cover letter to clipboard maybe convert to function?
   const copyToClipboard = text => {
     navigator.clipboard.writeText(text).then(() => {
       setCopySuccess("Cover letter copied to clipboard!");
