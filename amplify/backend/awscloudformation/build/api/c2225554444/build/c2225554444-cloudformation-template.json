@@ -1,5 +1,5 @@
 {
-  "Description": "{\"createdOn\":\"Mac\",\"createdBy\":\"Amplify\",\"createdWith\":\"12.10.1\",\"stackType\":\"api-API Gateway\",\"metadata\":{}}",
+  "Description": "API Gateway Resource for AWS Amplify CLI",
   "AWSTemplateFormatVersion": "2010-09-09",
   "Parameters": {
     "functionGenerateCoverLetterName": {
@@ -229,12 +229,7 @@
                   "passthroughBehavior": "when_no_match",
                   "httpMethod": "POST",
                   "type": "aws_proxy"
-                },
-                "security": [
-                  {
-                    "sigv4": []
-                  }
-                ]
+                }
               }
             },
             "/api/generate-cover-letter/{proxy+}": {
@@ -329,12 +324,7 @@
                   "passthroughBehavior": "when_no_match",
                   "httpMethod": "POST",
                   "type": "aws_proxy"
-                },
-                "security": [
-                  {
-                    "sigv4": []
-                  }
-                ]
+                }
               }
             }
           },
@@ -378,7 +368,7 @@
         "Name": "c2225554444"
       }
     },
-    "c2225554444Default4XXResponsece939d78": {
+    "c2225554444Default4XXResponse71ec866a": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -393,7 +383,7 @@
         }
       }
     },
-    "c2225554444Default5XXResponsece939d78": {
+    "c2225554444Default5XXResponse71ec866a": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -408,7 +398,7 @@
         }
       }
     },
-    "DeploymentAPIGWc222555444481dafc9d": {
+    "DeploymentAPIGWc22255544443f2856d5": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -426,8 +416,8 @@
         }
       },
       "DependsOn": [
-        "c2225554444Default4XXResponsece939d78",
-        "c2225554444Default5XXResponsece939d78"
+        "c2225554444Default4XXResponse71ec866a",
+        "c2225554444Default5XXResponse71ec866a"
       ]
     }
   }
