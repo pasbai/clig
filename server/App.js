@@ -26,10 +26,8 @@ app.use(bodyParser.json({ limit: '5mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
 
 app.use(cors({
-  origin: 'https://www.clig.ai', // Specify the exact origin or use a function for dynamic origin validation
-  credentials: true, // Allow credentials
-  methods: ['GET', 'POST', 'OPTIONS'], // Specify allowed HTTP methods
-  allowedHeaders: ['Content-Type', 'Authorization'], // Specify allowed headers
+  origin: 'https://www.clig.ai', // Adjust to your frontend domain
+  credentials: true, // Important for sessions or authentication
 }));
 
 
