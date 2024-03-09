@@ -25,16 +25,13 @@ app.use(helmet());
 app.use(bodyParser.json({ limit: '5mb' }));
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb', parameterLimit: 50000 }));
 
-// Custom CORS middleware
 app.use(cors({
-  origin: '*', // Allow any origin
+  origin: 'https://www.clig.ai', // Specify the exact origin or use a function for dynamic origin validation
   credentials: true, // Allow credentials
   methods: ['GET', 'POST', 'OPTIONS'], // Specify allowed HTTP methods
   allowedHeaders: ['Content-Type', 'Authorization'], // Specify allowed headers
 }));
 
-// Apply custom CORS and rate limiting to all requests
-app.use(customCors);
 
 // Apply rate limiting to all requests
 app.use(rateLimit({
