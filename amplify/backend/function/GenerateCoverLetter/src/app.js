@@ -18,6 +18,7 @@ const bodyParser = require('body-parser')
 const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware')
 const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
 const { Configuration, OpenAIApi } = require("openai");
+const cors = require('cors');
 
 // AWS Lambda environment variable for OpenAI API key
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -34,14 +35,20 @@ app.use(awsServerlessExpressMiddleware.eventContext())
 //   next()
 // });
 
-// Enable CORS for all methods
-app.use(function(req, res, next) {
-  res.header("Access-Control-Allow-Origin", "https://www.clig.ai"); // Specify your frontend domain
-  res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
-  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-  res.header("Access-Control-Allow-Credentials", "true"); // To allow cookies
-  next();
-});
+app.use(cors({
+  origin: 'https://www.clig.ai',
+  methods: ['GET, POST, PUT, DELETE, OPTIONS'],
+  credentials: true,
+}))
+
+// // Enable CORS for all methods
+// app.use(function(req, res, next) {
+//   res.header("Access-Control-Allow-Origin", "https://www.clig.ai"); // Specify your frontend domain
+//   res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
+//   res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+//   res.header("Access-Control-Allow-Credentials", "true"); // To allow cookies
+//   next();
+// });
 
 // Configure the OpenAI API client
 const configuration = new Configuration({
