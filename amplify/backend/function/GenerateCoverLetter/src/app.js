@@ -23,42 +23,21 @@ const cors = require('cors');
 // AWS Lambda environment variable for OpenAI API key
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
-// declare a new express app
+// Declare a new express app
 const app = express()
 app.use(bodyParser.json())
 app.use(awsServerlessExpressMiddleware.eventContext())
 
-// // Enable CORS for all methods (original)
-// app.use(function(req, res, next) {
-//   res.header("Access-Control-Allow-Origin", "https://www.clig.ai")
-//   res.header("Access-Control-Allow-Headers", "*")
-//   next()
-// });
-
-app.use(cors({
+// CORS Settings
+const corsOptions = {
   origin: 'https://www.clig.ai',
-  methods: ['GET, POST, PUT, DELETE, OPTIONS'],
+  methods: 'GET,POST,PUT,DELETE,OPTIONS',
+  allowedHeaders: 'X-Requested-With,content-type,Authorization',
   credentials: true,
-}))
+};
 
-// Add headers before the routes are defined
-app.use(function (req, res, next) {
+app.use(cors(corsOptions));
 
-  // Website you wish to allow to connect
-  res.setHeader('Access-Control-Allow-Origin', 'https://www.clig.ai');
-
-  // Request methods you wish to allow
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-
-  // Request headers you wish to allow
-  res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
-
-  // Set to true if you need the website to include cookies in the requests sent
-  // to the API (e.g. in case you use sessions)
-  res.setHeader('Access-Control-Allow-Credentials', true);
-// Pass to next layer of middleware
-next();
-});
 
 // // Enable CORS for all methods
 // app.use(function(req, res, next) {
