@@ -4,7 +4,6 @@ import { Authenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify, Auth } from 'aws-amplify';
 import Amplify, { Auth } from 'aws-amplify';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
