@@ -13,11 +13,11 @@ See the License for the specific language governing permissions and limitations 
 	OPENAI_API_KEY
 Amplify Params - DO NOT EDIT */
 
-const express = require('express')
-const bodyParser = require('body-parser')
-const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware')
-const cors = require('cors');
-const OpenAI = require('openai');
+import express from 'express';
+import { json } from 'body-parser';
+import { eventContext } from 'aws-serverless-express/middleware';
+import cors from 'cors';
+import { Configuration, OpenAIApi } from 'openai';
 
 
 // AWS Lambda environment variable for OpenAI API key
@@ -25,8 +25,8 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 // Declare a new express app
 const app = express()
-app.use(bodyParser.json())
-app.use(awsServerlessExpressMiddleware.eventContext())
+app.use(json())
+app.use(eventContext())
 
 // CORS Settings
 const corsOptions = {
@@ -49,10 +49,10 @@ app.use(cors(corsOptions));
 // });
 
 // Configure the OpenAI API client
-const openai = new OpenAI.Configuration({
+const openai = new Configuration({
   apiKey: OPENAI_API_KEY,
 });
-const openaiClient = new OpenAI.OpenAIApi(openai);
+const openaiClient = new OpenAIApi(openai);
 
 // POST method for generating cover letters
 app.post('/api/generate-cover-letter', async (req, res) => {
@@ -84,4 +84,4 @@ app.listen(3000, function() {
   console.log("App started");
 });
 
-module.exports = app;
+export default app;
