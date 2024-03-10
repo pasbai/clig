@@ -10,9 +10,11 @@ For permissions beyond the scope of this license, write to contact@clig.ai.
 
 
 /* Amplify Params - DO NOT EDIT
+	API_C314159_APIID
+	API_C314159_APINAME
+	AUTH_CLIG_USERPOOLID
 	ENV
 	REGION
-	OPENAI_API_KEY
 Amplify Params - DO NOT EDIT */
 
 import express from 'express';
