@@ -56,7 +56,7 @@ const handleFormSubmit = async (formData) => {
       credentials: 'include',
   });
 
-    if (!user, !response.ok) {
+    if (!response.ok) {
       const errorResponse = await response.json();
       throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
     }
