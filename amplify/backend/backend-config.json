@@ -1,0 +1,36 @@
+{
+  "api": {
+    "clig31415": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    }
+  },
+  "function": {
+    "GenerateCoverLetter": {
+      "build": true,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_GenerateCoverLetter_openaiApiKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    }
+  }
+}
