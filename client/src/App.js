@@ -70,6 +70,7 @@ const handleFormSubmit = async (formData) => {
 
   return (
     <Router>
+      <Authenticator>
       <div className="App">
         <header className="header">
         {user ? (
@@ -130,6 +131,7 @@ const handleFormSubmit = async (formData) => {
           </div>
         )}
       </div>
+      </Authenticator>
     </Router>
   );
 };
