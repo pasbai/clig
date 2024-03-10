@@ -23,23 +23,6 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
 
-  // // Check user logic work in progress
-  // useEffect(() => {
-  //   // Define an async function inside useEffect
-  //   async function checkUser() {
-  //     try {
-  //       const authUser = await Auth.currentAuthenticatedUser();
-  //       setUser(authUser);
-  //     } catch (error) {
-  //       console.error('Error checking for authenticated user: ', error);
-  //     }
-  //   }
-  
-  //   // Call the async function
-  //   checkUser();
-  // }, []); // The empty array ensures this effect runs only once after the initial render
-  
-
   // Function to handle form submission for cover letter generation
 const handleFormSubmit = async (formData) => {
   setIsLoading(true);
