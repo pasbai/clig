@@ -16,9 +16,9 @@ Amplify Params - DO NOT EDIT */
 const express = require('express')
 const bodyParser = require('body-parser')
 const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware')
-const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
-const { Configuration, OpenAIApi } = require("openai");
 const cors = require('cors');
+const OpenAI = require('openai');
+
 
 // AWS Lambda environment variable for OpenAI API key
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -49,13 +49,13 @@ app.use(cors(corsOptions));
 // });
 
 // Configure the OpenAI API client
-const configuration = new Configuration({
+const openai = new OpenAI.Configuration({
   apiKey: OPENAI_API_KEY,
 });
-const openai = new OpenAIApi(configuration);
+const openaiClient = new OpenAI.OpenAIApi(openai);
 
 // POST method for generating cover letters
-app.post('/api/generate-cover-letter', async function(req, res) {
+app.post('/api/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
 
   if (!cvText || !jobDesc) {
@@ -63,10 +63,10 @@ app.post('/api/generate-cover-letter', async function(req, res) {
   }
 
   try {
-    const response = await openai.createCompletion({
+    const response = await openaiClient.createCompletion({
       model: "gpt-3.5-turbo-0125",
-      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}.
-      The cover letter should be written in a business professional tone, and should be around 350 words,
+      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
+      The cover letter should be written in a business professional tone, and should be around 35 words, 
       structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to my ${cvText}. Avoid generic phrases and aim for a personalized and compelling narrative. The output language of the cover letter should be the same as the ${jobDesc}.`,
       max_tokens: 1024,
       temperature: 0.7,
