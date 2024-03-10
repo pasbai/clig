@@ -1,9 +1,11 @@
 /*
-Copyright 2017 - 2017 Amazon.com, Inc. or its affiliates. All Rights Reserved.
-Licensed under the Apache License, Version 2.0 (the "License"). You may not use this file except in compliance with the License. A copy of the License is located at
-    http://aws.amazon.com/apache2.0/
-or in the "license" file accompanying this file. This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and limitations under the License.
+Copyright (c) 2024, Patrick Sackmann
+
+All rights reserved.
+
+This software and associated documentation files (the "Software") are the proprietary information of Patrick Sackmann and are confidential in nature. No part of the Software, including this documentation, may be copied, modified, distributed, reproduced, or transmitted in any form or by any means, without the prior written permission of Patrick Sackmann.
+
+For permissions beyond the scope of this license, write to contact@clig.ai.
 */
 
 
@@ -14,47 +16,29 @@ See the License for the specific language governing permissions and limitations 
 Amplify Params - DO NOT EDIT */
 
 import express from 'express';
-import { json } from 'body-parser';
-import { eventContext } from 'aws-serverless-express/middleware';
 import cors from 'cors';
 import { Configuration, OpenAIApi } from 'openai';
-
 
 // AWS Lambda environment variable for OpenAI API key
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
-// Declare a new express app
-const app = express()
-app.use(json())
-app.use(eventContext())
+// Initialize express app
+const app = express();
+app.use(express.json());
 
-// CORS Settings
-const corsOptions = {
+// Configure CORS
+app.use(cors({
   origin: 'https://www.clig.ai',
-  methods: 'GET,POST,PUT,DELETE,OPTIONS',
-  allowedHeaders: 'X-Requested-With,content-type,Authorization',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
-};
+}));
 
-app.use(cors(corsOptions));
+// Initialize OpenAI client
+const configuration = new Configuration({ apiKey: OPENAI_API_KEY });
+const openai = new OpenAIApi(configuration);
 
-
-// // Enable CORS for all methods
-// app.use(function(req, res, next) {
-//   res.header("Access-Control-Allow-Origin", "https://www.clig.ai"); // Specify your frontend domain
-//   res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
-//   res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-//   res.header("Access-Control-Allow-Credentials", "true"); // To allow cookies
-//   next();
-// });
-
-// Configure the OpenAI API client
-const openai = new Configuration({
-  apiKey: OPENAI_API_KEY,
-});
-const openaiClient = new OpenAIApi(openai);
-
-// POST method for generating cover letters
+// Define the route for generating cover letters
 app.post('/api/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
 
@@ -63,7 +47,7 @@ app.post('/api/generate-cover-letter', async (req, res) => {
   }
 
   try {
-    const response = await openaiClient.createCompletion({
+    const response = await openai.createCompletion({
       model: "gpt-3.5-turbo-0125",
       prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
       The cover letter should be written in a business professional tone, and should be around 35 words, 
@@ -80,8 +64,5 @@ app.post('/api/generate-cover-letter', async (req, res) => {
   }
 });
 
-app.listen(3000, function() {
-  console.log("App started");
-});
-
-export default app;
+// Export the app for the AWS serverless express library to handle
+export const handler = serverless(app);
