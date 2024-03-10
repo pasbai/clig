@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
+import { Authenticator, useAuthenticator, withAuthenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 import '@aws-amplify/ui-react/styles.css';
 import config from './aws-exports';
+import Auth from '@aws-amplify/auth';
 
 
 Amplify.configure(config);
@@ -18,12 +19,29 @@ const App = () => {
   const [showModal, setShowModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
-  const { user, signOut } = useAuthenticator((context) => [context.user]);
+  const [user, setUser] = useState<any>(null);
 
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
+
+  // Check user logic
+  useEffect(() => {
+    // Define an async function inside useEffect
+    async function checkUser() {
+      try {
+        const authUser = await Auth.currentAuthenticatedUser();
+        setUser(authUser);
+      } catch (error) {
+        console.error('Error checking for authenticated user: ', error);
+      }
+    }
+  
+    // Call the async function
+    checkUser();
+  }, []); // The empty array ensures this effect runs only once after the initial render
+  
 
   // Function to handle form submission for cover letter generation
 const handleFormSubmit = async (formData) => {
@@ -41,7 +59,7 @@ const handleFormSubmit = async (formData) => {
       credentials: 'include',
   });
 
-    if (!response.ok) {
+    if (!user, !response.ok) {
       const errorResponse = await response.json();
       throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
     }
@@ -70,7 +88,6 @@ const handleFormSubmit = async (formData) => {
 
   return (
     <Router>
-      <Authenticator>
       <div className="App">
         <header className="header">
         {user ? (
@@ -131,9 +148,8 @@ const handleFormSubmit = async (formData) => {
           </div>
         )}
       </div>
-      </Authenticator>
     </Router>
   );
 };
 
-export default App;
+export default withAuthenticator(App, { includeGreetings: true });
