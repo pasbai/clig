@@ -24,10 +24,10 @@ const App = () => {
   };
 
   // Function to handle form submission for cover letter generation
-const handleFormSubmit = async (formData) => {
-  setIsLoading(true);
-  setError('');
-  setCoverLetter('');
+  async function handleFormSubmit(formData) {
+    setIsLoading(true);
+    setError('');
+    setCoverLetter('');
 
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/generate-cover-letter`, {
@@ -39,20 +39,20 @@ const handleFormSubmit = async (formData) => {
         credentials: 'include',
       });
 
-    if (!response.ok) {
-      const errorResponse = await response.json();
-      throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
-    }
+      if (!response.ok) {
+        const errorResponse = await response.json();
+        throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
+      }
 
-    const result = await response.json();
-    setCoverLetter(result.coverLetter);
-  } catch (error) {
-    console.error('Error:', error);
-    setError(error.message || 'An unexpected error occurred.');
-  } finally {
-    setIsLoading(false);
+      const result = await response.json();
+      setCoverLetter(result.coverLetter);
+    } catch (error) {
+      console.error('Error:', error);
+      setError(error.message || 'An unexpected error occurred.');
+    } finally {
+      setIsLoading(false);
+    }
   }
-};
 
   // Copy cover letter to clipboard maybe convert to function?
   const copyToClipboard = text => {
