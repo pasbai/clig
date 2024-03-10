@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Authenticator } from '@aws-amplify/ui-react';
+import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
@@ -18,6 +18,7 @@ const App = () => {
   const [showModal, setShowModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
+  const { user, signOut } = useAuthenticator((context) => [context.user]);
 
   // Toggle expanded description
   const toggleDescription = () => {
@@ -71,7 +72,15 @@ const handleFormSubmit = async (formData) => {
     <Router>
       <div className="App">
         <header className="header">
-          <button onClick={() => setShowModal(true)} className="registerButton">Login / Register</button>
+        {user ? (
+            <button onClick={() => setShowModal(true)} className="registerButton">
+              {user.username}
+            </button>
+          ) : (
+            <button onClick={() => setShowModal(true)} className="registerButton">
+              Login / Register
+            </button>
+          )}
         </header>
 
         {showModal && (
