@@ -31,7 +31,7 @@ const handleFormSubmit = async (formData) => {
   setCoverLetter('');
 
     try {
-    const response = await fetch(`/api/generate-cover-letter`, {
+    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/generate-cover-letter`, {
       method: 'POST',
       headers: {
           'Content-Type': 'application/json',
