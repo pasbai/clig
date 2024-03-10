@@ -17,28 +17,27 @@ const App = () => {
   const [showModal, setShowModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
-  const [user, setUser] = useState<any>(null);
 
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
 
-  // Check user logic
-  useEffect(() => {
-    // Define an async function inside useEffect
-    async function checkUser() {
-      try {
-        const authUser = await Auth.currentAuthenticatedUser();
-        setUser(authUser);
-      } catch (error) {
-        console.error('Error checking for authenticated user: ', error);
-      }
-    }
+  // // Check user logic work in progress
+  // useEffect(() => {
+  //   // Define an async function inside useEffect
+  //   async function checkUser() {
+  //     try {
+  //       const authUser = await Auth.currentAuthenticatedUser();
+  //       setUser(authUser);
+  //     } catch (error) {
+  //       console.error('Error checking for authenticated user: ', error);
+  //     }
+  //   }
   
-    // Call the async function
-    checkUser();
-  }, []); // The empty array ensures this effect runs only once after the initial render
+  //   // Call the async function
+  //   checkUser();
+  // }, []); // The empty array ensures this effect runs only once after the initial render
   
 
   // Function to handle form submission for cover letter generation
@@ -88,15 +87,9 @@ const handleFormSubmit = async (formData) => {
     <Router>
       <div className="App">
         <header className="header">
-        {user ? (
-            <button onClick={() => setShowModal(true)} className="registerButton">
-              {user.username}
-            </button>
-          ) : (
             <button onClick={() => setShowModal(true)} className="registerButton">
               Login / Register
             </button>
-          )}
         </header>
 
         {showModal && (
@@ -150,4 +143,4 @@ const handleFormSubmit = async (formData) => {
   );
 };
 
-export default Authenticator(App, { includeGreetings: true });
+export default App;
