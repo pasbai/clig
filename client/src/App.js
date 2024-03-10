@@ -150,4 +150,4 @@ const handleFormSubmit = async (formData) => {
   );
 };
 
-export default withAuthenticator(App, { includeGreetings: true });
+export default Authenticator(App, { includeGreetings: true });
