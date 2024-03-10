@@ -3,6 +3,13 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-1",
+    "aws_cloud_logic_custom": [
+        {
+            "name": "c314159",
+            "endpoint": "https://lu99gwtg7f.execute-api.us-east-1.amazonaws.com/dev",
+            "region": "us-east-1"
+        }
+    ],
     "aws_cognito_identity_pool_id": "us-east-1:0dbce731-9a0a-43da-b170-51b500146925",
     "aws_cognito_region": "us-east-1",
     "aws_user_pools_id": "us-east-1_Z6mHbvMZt",
@@ -23,13 +30,6 @@ const awsmobile = {
     },
     "aws_cognito_verification_mechanisms": [
         "EMAIL"
-    ],
-    "aws_cloud_logic_custom": [
-        {
-            "name": "c314159",
-            "endpoint": "https://lu99gwtg7f.execute-api.us-east-1.amazonaws.com/dev",
-            "region": "us-east-1"
-        }
     ]
 };
 
