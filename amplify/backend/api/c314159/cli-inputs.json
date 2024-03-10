@@ -7,6 +7,13 @@
       "permissions": {
         "setting": "open"
       }
+    },
+    "/generate-cover-letter": {
+      "name": "/generate-cover-letter",
+      "lambdaFunction": "GenerateCoverLetter",
+      "permissions": {
+        "setting": "open"
+      }
     }
   }
 }

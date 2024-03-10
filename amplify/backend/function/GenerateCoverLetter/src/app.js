@@ -39,7 +39,7 @@ const configuration = new Configuration({ apiKey: OPENAI_API_KEY });
 const openai = new OpenAIApi(configuration);
 
 // Define the route for generating cover letters
-app.post('/api/generate-cover-letter', async (req, res) => {
+app.post('/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
 
   if (!cvText || !jobDesc) {
