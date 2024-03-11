@@ -30,7 +30,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const response = await fetch(`https://imcqeu4llojxgnw6uvmn55udem0uykjq.lambda-url.us-east-1.on.aws/generate-cover-letter`, {
+      const response = await fetch(`https://jj6ce48fw2.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
