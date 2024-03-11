@@ -57,7 +57,15 @@ app.post('/generate-cover-letter', async (req, res) => {
   try {
     const response = await openai.createCompletion({
       model: "gpt-4-0125-preview",
-      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. The cover letter should be written in a business professional tone and around 350 words, structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) The output is only the whole cover letter, without naming each paragraph such as "1. Attention" and continue, skip the paragraph title and just write the content of each paragraph. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Include keywords, mission, vision, and other important points from the ${jobDesc} and connect them logically to the ${cvText} to create an excellent, well-thought and logical cover letter. Avoid generic phrases and aim for a personalized and compelling narrative. The output language of the cover letter should be the same as the ${jobDesc}.`,
+      prompt: `Given the following CV: ${cvText} and job description: ${jobDesc}, generate a cover letter. The cover letter should:
+      - Be written in the same language as the job description ${jobDesc}.
+      - Follow a business professional tone and be approximately 350 words.
+      - Be structured according to the AIDA principle with 4 paragraphs: 1) Attention, 2) Interest, 3) Desire, 4) Action. 
+      - Present the content of each paragraph without naming each paragraph (e.g., avoid stating "1. Attention" etc.).
+      - Start with engaging and unique phrases, avoiding generic openings like "I am writing to express my enthusiasm...". A better start would be "I am deeply aligned with the vision of...".
+      - Include keywords, mission, vision, and other significant points from the job description, logically connecting them to the CV to create a compelling, personalized narrative.
+      
+      Ensure the cover letter reflects the essence and requirements of the job description, showcasing the candidate's suitability and enthusiasm for the role.`,
       max_tokens: 4096,
       temperature: 0.7,
     });
