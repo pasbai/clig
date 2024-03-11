@@ -21,6 +21,14 @@
       },
       "api": {
         "clig31415": {}
+      },
+      "auth": {
+        "clig": {
+          "userPoolId": "us-east-1_fuPfydcB9",
+          "userPoolName": "clig",
+          "webClientId": "319b4are3fc90lfr1h220b6udv",
+          "nativeClientId": "319b4are3fc90lfr1h220b6udv"
+        }
       }
     }
   }

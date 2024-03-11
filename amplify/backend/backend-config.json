@@ -15,6 +15,15 @@
       "service": "API Gateway"
     }
   },
+  "auth": {
+    "clig": {
+      "customAuth": false,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito",
+      "serviceType": "imported"
+    }
+  },
   "function": {
     "GenerateCoverLetter": {
       "build": true,
@@ -24,6 +33,38 @@
     }
   },
   "parameters": {
+    "AMPLIFY_auth_clig_nativeClientId": {
+      "usedBy": [
+        {
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ]
+    },
+    "AMPLIFY_auth_clig_userPoolId": {
+      "usedBy": [
+        {
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ]
+    },
+    "AMPLIFY_auth_clig_userPoolName": {
+      "usedBy": [
+        {
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ]
+    },
+    "AMPLIFY_auth_clig_webClientId": {
+      "usedBy": [
+        {
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ]
+    },
     "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
       "usedBy": [
         {
