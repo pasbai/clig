@@ -19,68 +19,61 @@ Amplify Params - DO NOT EDIT */
 
 const express = require('express')
 const bodyParser = require('body-parser')
-const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware')
+const awsServerlessExpress = require('aws-serverless-express');
 const cors = require('cors');
 const { Configuration, OpenAIApi } = require('openai');
 
-// AWS Lambda environment variable for OpenAI API key
+// Load the OpenAI API key from environment variables
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
-// declare a new express app
+
+// Initialize express application
 const app = express();
 app.use(bodyParser.json());
-app.use(awsServerlessExpressMiddleware.eventContext());
 
 // Configure CORS
 app.use(cors({
   origin: 'https://www.clig.ai',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: [ 'GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'X-Amz-Date', 'Authorization', 'X-Api-Key', 'X-Amz-Security-Token'],
   credentials: true,
 }));
 
-// Initialize OpenAI client
-const configuration = new Configuration({ apiKey: OPENAI_API_KEY });
+// Initialize OpenAI client with the API key
+const configuration = new Configuration({
+  apiKey: OPENAI_API_KEY,
+});
 const openai = new OpenAIApi(configuration);
 
-// Define the route for generating cover letters
+// POST endpoint for generating cover letters
 app.post('/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
 
+  // Validate input
   if (!cvText || !jobDesc) {
-    return res.status(400).send({
-      error: "CV text and Job description are required.",
-      headers: {
-        "Access-Control-Allow-Origin": "https://www.clig.ai",
-      }
-    });
+    return res.status(400).json({ error: "CV text and Job description are required." });
   }
 
   try {
     const response = await openai.createCompletion({
       model: "gpt-3.5-turbo-0125",
-      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. 
-      The cover letter should be written in a business professional tone and around 350 words, 
-      structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) You should only output the whole cover letter, you don't have to name each paragraph such as "1. Attention" and continue, skip the title and just write the content. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Attention: take mission, vision or keywords from the ${jobDesc} and connect it logically to the ${cvText}. Avoid generic phrases and aim for a personalized and compelling narrative. The output language of the cover letter should be the same as the ${jobDesc}.`,
+      prompt: `Create a cover letter based on this CV: ${cvText} and this job description: ${jobDesc}. The cover letter should be written in a business professional tone and around 350 words, structured according to the AIDA principle with 4 paragraphs: (1. Attention, 2. Interest, 3. Desire, and 4. Action.) The output is only the whole cover letter, without naming each paragraph such as "1. Attention" and continue, skip the paragraph title and just write the content of each paragraph. Avoid generic starting phrases like: "I am writing to express my enthusiasm...", better is for example: "I am deeply aligned with the vision of..." and continue. Include keywords, mission, vision, and other important points from the ${jobDesc} and connect them logically to the ${cvText} to create an excellent, well-thought and logical cover letter. Avoid generic phrases and aim for a personalized and compelling narrative. The output language of the cover letter should be the same as the ${jobDesc}.`,
       max_tokens: 4096,
       temperature: 0.7,
     });
 
-    res.set({
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "https://www.clig.ai",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization"
-    }).status(200).send({ coverLetter: response.data.choices[0].text.trim() });
+      // Respond with the generated cover letter
+    res.json({ coverLetter: response.data.choices[0].text.trim() });
   } catch (error) {
     console.error('Error with OpenAI API:', error);
-    res.status(500).send({
-      error: 'An error occurred while generating the cover letter.',
-      headers: {
-        "Access-Control-Allow-Origin": "https://www.clig.ai",
-      }
-    });
+    res.status(500).json({ error: 'An error occurred while generating the cover letter.' });
   }
 });
 
-module.exports = app;
+// Convert the Express app to a Lambda-compatible server
+const server = awsServerlessExpress.createServer(app);
+
+// Export the Lambda handler
+exports.handler = (event, context) => {
+  return awsServerlessExpress.proxy(server, event, context, 'PROMISE').promise;
+};
