@@ -30,7 +30,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/generate-cover-letter`, {
+      const response = await fetch(`https://imcqeu4llojxgnw6uvmn55udem0uykjq.lambda-url.us-east-1.on.aws/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
