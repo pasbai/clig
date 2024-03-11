@@ -24,7 +24,23 @@
     }
   },
   "parameters": {
+    "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
     "AMPLIFY_function_GenerateCoverLetter_openaiApiKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_GenerateCoverLetter_s3Key": {
       "usedBy": [
         {
           "category": "function",
