@@ -35,7 +35,7 @@ app.use(awsServerlessExpressMiddleware.eventContext())
 app.use(cors({
   origin: 'https://www.clig.ai',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: [Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token],
   credentials: true,
 }));
 
