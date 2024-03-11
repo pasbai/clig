@@ -1,35 +1,35 @@
 {
-  "clig": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-clig-clig-211705-authRole",
-      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-211705-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-211705-authRole",
-      "Region": "us-east-1",
-      "DeploymentBucketName": "amplify-clig-clig-211705-deployment",
-      "UnauthRoleName": "amplify-clig-clig-211705-unauthRole",
-      "StackName": "amplify-clig-clig-211705",
-      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-211705/2b511830-df1b-11ee-862e-0a046f14f0d5",
-      "AmplifyAppId": "d2uje2vkx2ni4"
-    },
-    "categories": {
-      "function": {
-        "GenerateCoverLetter": {
-          "openaiApiKey": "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",
-          "deploymentBucketName": "amplify-clig-clig-211705-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-30714876306a36343477-build.zip"
-        }
-      },
-      "api": {
-        "clig31415": {}
-      },
-      "auth": {
-        "clig": {
-          "userPoolId": "us-east-1_fuPfydcB9",
-          "userPoolName": "clig",
-          "webClientId": "319b4are3fc90lfr1h220b6udv",
-          "nativeClientId": "319b4are3fc90lfr1h220b6udv"
-        }
-      }
-    }
-  }
+	"clig": {
+		"awscloudformation": {
+			"AuthRoleName": "amplify-clig-clig-211705-authRole",
+			"UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-211705-unauthRole",
+			"AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-211705-authRole",
+			"Region": "us-east-1",
+			"DeploymentBucketName": "amplify-clig-clig-211705-deployment",
+			"UnauthRoleName": "amplify-clig-clig-211705-unauthRole",
+			"StackName": "amplify-clig-clig-211705",
+			"StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-211705/2b511830-df1b-11ee-862e-0a046f14f0d5",
+			"AmplifyAppId": "d2uje2vkx2ni4"
+		},
+		"categories": {
+			"function": {
+				"GenerateCoverLetter": {
+					"openaiApiKey": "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",
+					"deploymentBucketName": "amplify-clig-clig-211705-deployment",
+					"s3Key": "amplify-builds/GenerateCoverLetter-30714876306a36343477-build.zip"
+				}
+			},
+			"api": {
+				"clig31415": {}
+			},
+			"auth": {
+				"clig": {
+					"userPoolId": "us-east-1_fuPfydcB9",
+					"userPoolName": "clig",
+					"webClientId": "319b4are3fc90lfr1h220b6udv",
+					"nativeClientId": "319b4are3fc90lfr1h220b6udv"
+				}
+			}
+		}
+	}
 }
