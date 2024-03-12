@@ -58,25 +58,15 @@ app.post('/generate-cover-letter', async (req, res) => {
       model: "gpt-4-turbo-preview",
       type: "json_object"
     });
+
     console.log(completion.choices[0]);
+    res.json({ coverLetter: completion.choices[0].message.content }); // Return the cover letter as JSON response
 
   } catch (error) {
     console.error('Error with OpenAI API:', error);
     res.status(500).json({ error: 'An error occurred while generating the cover letter.' });
   }
 });
-
-// Check if the OpenAI API response is a valid JSON
-const isJSON = (obj) => {
-  try {
-    JSON.parse(obj);
-    return true;
-  } catch (e) {
-    return false;
-  }
-};
-
-console.log(isJSON(completion.choices[0].message.content));
 
 // Convert the Express app to a Lambda-compatible server
 const server = awsServerlessExpress.createServer(app);
