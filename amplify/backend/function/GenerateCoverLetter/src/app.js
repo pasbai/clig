@@ -27,6 +27,9 @@ const OpenAI = require('openai');
 const app = express();
 app.use(bodyParser.json());
 
+// Load the OpenAI API key from environment variables
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+
 // Configure CORS
 app.use(cors({
   origin: 'https://www.clig.ai',
@@ -43,9 +46,6 @@ const openai = new OpenAI({
 // POST endpoint for generating cover letters
 app.post('/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
-
-  // Load the OpenAI API key from environment variables
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
   // Validate input
   if (!cvText || !jobDesc) {

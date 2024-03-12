@@ -16,7 +16,7 @@
         "GenerateCoverLetter": {
           "openaiApiKey": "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",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-7939496b43762f34656e-build.zip"
+          "s3Key": "amplify-builds/GenerateCoverLetter-62544c71615467506559-build.zip"
         }
       },
       "api": {
