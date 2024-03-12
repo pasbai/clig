@@ -23,9 +23,6 @@ const awsServerlessExpress = require('aws-serverless-express');
 const cors = require('cors');
 const OpenAI = require('openai');
 
-// Load the OpenAI API key from environment variables
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-
 // Initialize express application
 const app = express();
 app.use(bodyParser.json());
@@ -46,6 +43,9 @@ const openai = new OpenAI({
 // POST endpoint for generating cover letters
 app.post('/generate-cover-letter', async (req, res) => {
   const { cvText, jobDesc } = req.body;
+
+  // Load the OpenAI API key from environment variables
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
   // Validate input
   if (!cvText || !jobDesc) {
