@@ -112,7 +112,7 @@ const App = () => {
           <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} />
         </Routes>
 
-        {isLoading && <div className="loading">Loading...</div>}
+        {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
