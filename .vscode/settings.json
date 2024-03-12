@@ -9,5 +9,7 @@
     "amplify/backend/awscloudformation": true
   },
   "window.autoDetectColorScheme": true,
-  "git.ignoreLimitWarning": true
+  "git.ignoreLimitWarning": true,
+  "eslint.workingDirectories": ["javascriptv3/example_code/reactnative/ReactNativeApp", "javascriptv3"],
+
 }
