@@ -88,6 +88,14 @@
           "resourceName": "GenerateCoverLetter"
         }
       ]
+    },
+    "AMPLIFY_function_ProcessCoverLetterRequests_openaiApiKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ProcessCoverLetterRequests"
+        }
+      ]
     }
   }
 }
