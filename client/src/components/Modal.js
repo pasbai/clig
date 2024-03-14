@@ -3,26 +3,28 @@ import React, { useRef, useEffect } from 'react';
 const Modal = ({ onClose, children }) => {
   const modalContentRef = useRef(null);
 
-  // Event listener to close the modal if clicked outside
   useEffect(() => {
+    // Prevent background scroll
+    document.body.style.overflow = 'hidden';
+    
     const handleClickOutside = (event) => {
       if (modalContentRef.current && !modalContentRef.current.contains(event.target)) {
         onClose(); // Close modal
       }
     };
 
-    // Add when the component mounts
     document.addEventListener('mousedown', handleClickOutside);
 
-    // Return function to be called when unmounted
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      // Re-enable background scroll
+      document.body.style.overflow = 'unset';
     };
   }, [onClose]);
 
   return (
-    <div className="modal-backdrop show">
-      <div className="modal-content" ref={modalContentRef}>
+    <div className="modal-backdrop show" onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()} ref={modalContentRef}>
         {children}
       </div>
     </div>

@@ -122,7 +122,7 @@
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-  /* maybe test needed max-height: 80vh */ 
+  max-height: 80vh
 }
 
 .modal-close-button {
@@ -146,6 +146,12 @@
 .privacy-policy-content {
   text-align: left;
   padding: 20px;
+  max-height: 80vh;
+  overflow-y: scroll;
+}
+
+.body-no-scroll {
+  overflow: hidden;
 }
 
 /* Responsive Design Adjustments for smaller screens */

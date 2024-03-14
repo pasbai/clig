@@ -128,14 +128,17 @@ const App = () => {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
-<footer className="footer">
+        <footer className="footer">
           <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
         </footer>
         {showPrivacyPolicy && (
           <Modal onClose={() => setShowPrivacyPolicy(false)}>
-            <PrivacyPolicy />
+            <div>
+              <PrivacyPolicy />
+              <button onClick={() => setShowPrivacyPolicy(false)} className="modal-close-button">Close</button>
+            </div>
           </Modal>
-        )}
+)}
       </div>
     </Router>
   );
