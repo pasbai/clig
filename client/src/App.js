@@ -7,6 +7,8 @@ import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
+import PrivacyPolicy from './components/PrivacyPolicy';
+
 
 Amplify.configure(config);
 
@@ -17,6 +19,7 @@ const App = () => {
   const [showModal, setShowModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
+  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
   // Toggle expanded description
   const toggleDescription = () => {
@@ -63,6 +66,11 @@ const App = () => {
       setCopySuccess("Failed to copy to clipboard.");
       setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
     });
+  };
+
+  // Toggle for Privacy Policy
+  const togglePrivacyPolicy = () => {
+    setShowPrivacyPolicy(!showPrivacyPolicy);
   };
 
   return (
@@ -121,6 +129,10 @@ const App = () => {
           </div>
         )}
       </div>
+      <footer className='footer'>
+            <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
+          </footer>
+          {showPrivacyPolicy && <PrivacyPolicy />}
     </Router>
   );
 };
