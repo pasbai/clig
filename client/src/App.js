@@ -68,7 +68,7 @@ const App = () => {
     });
   };
 
-  // Toggle for Privacy Policy
+  // Toggle function for displaying the Privacy Policy modal
   const togglePrivacyPolicy = () => {
     setShowPrivacyPolicy(!showPrivacyPolicy);
   };
@@ -95,7 +95,7 @@ const App = () => {
             <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
           </Modal>
         )}
-        
+
         <div style={{ textAlign: 'center' }}>
       <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
     </div>
@@ -128,11 +128,15 @@ const App = () => {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
+<footer className="footer">
+          <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
+        </footer>
+        {showPrivacyPolicy && (
+          <Modal onClose={() => setShowPrivacyPolicy(false)}>
+            <PrivacyPolicy />
+          </Modal>
+        )}
       </div>
-        <footer className='footer'>
-              <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
-            </footer>
-            {showPrivacyPolicy && <PrivacyPolicy />}
     </Router>
   );
 };

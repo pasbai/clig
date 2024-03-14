@@ -141,6 +141,11 @@
   text-decoration: none;
 }
 
+.privacy-policy-content {
+  text-align: left;
+  padding: 20px;
+}
+
 /* Responsive Design Adjustments for smaller screens */
 @media (max-width: 768px) {
   .modal-content {

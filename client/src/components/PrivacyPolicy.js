@@ -2,7 +2,7 @@ import React from 'react';
 
 const PrivacyPolicy = () => {
   return (
-    <div className="App">
+    <div className="privacy-policy-content">
       <h2>Privacy Policy</h2>
       <p>Last updated: 14/03/2024</p>
       
