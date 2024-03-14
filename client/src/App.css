@@ -121,7 +121,7 @@
   margin: auto;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow-y: scroll;
   /* maybe test needed max-height: 80vh */ 
 }
 
