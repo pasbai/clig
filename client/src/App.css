@@ -121,6 +121,8 @@
   margin: auto;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  /* maybe test needed max-height: 80vh */ 
 }
 
 .modal-close-button {
@@ -132,7 +134,7 @@
   width: 100%;
   padding: 20px;
   text-align: center;
-  position: fixed;
+  position: relative;
   bottom: 0;
 }
 
