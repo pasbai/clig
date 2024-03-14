@@ -129,10 +129,10 @@ const App = () => {
           </div>
         )}
       </div>
-      <footer className='footer'>
-            <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
-          </footer>
-          {showPrivacyPolicy && <PrivacyPolicy />}
+        <footer className='footer'>
+              <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
+            </footer>
+            {showPrivacyPolicy && <PrivacyPolicy />}
     </Router>
   );
 };

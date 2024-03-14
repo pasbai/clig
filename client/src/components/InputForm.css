@@ -22,4 +22,5 @@
   
   .generate-button {
     text-align: center;
+    position: fixed;
   }
