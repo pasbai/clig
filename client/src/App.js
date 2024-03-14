@@ -135,7 +135,7 @@ const App = () => {
           <Modal onClose={() => setShowPrivacyPolicy(false)}>
             <div>
               <PrivacyPolicy />
-              <button onClick={() => setShowPrivacyPolicy(false)} className="modal-close-button">Close</button>
+              <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
             </div>
           </Modal>
 )}

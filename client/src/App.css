@@ -115,19 +115,33 @@
   background-color: var(--background-color);
   padding: 20px;
   border-radius: 10px;
+  position: relative; /* Needed for absolute positioning of children */
+  padding-top: 40px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   width: 95%;
   max-width: 500px;
   margin: auto;
   display: flex;
   flex-direction: column;
-  overflow-y: scroll;
+  overflow-y: auto;
   max-height: 80vh
 }
 
 .modal-close-button {
   align-self: flex-end;
   margin-top: 10px;
+}
+
+.privacy-policy-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  color: var(--primary-color); /* Adjust based on your color scheme */
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 20px; /* Rounded corners for aesthetics */
 }
 
 .footer {
