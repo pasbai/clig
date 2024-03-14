@@ -138,7 +138,7 @@ const App = () => {
               <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
             </div>
           </Modal>
-)}
+        )}
       </div>
     </Router>
   );
