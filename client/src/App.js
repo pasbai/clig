@@ -4,7 +4,7 @@ import { Authenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify, Authenticator } from 'aws-amplify';
+import { Amplify } from 'aws-amplify';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 
@@ -30,18 +30,12 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const currentUser = await Auth.currentAuthenticatedUser();
-      const username = currentUser.username; // Access username from the current user session
-      
-      const enhancedFormData = { ...formData, username }; // Include username in formData
-
       const response = await fetch(`https://jj6ce48fw2.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(enhancedFormData),
-        credentials: 'include',
+        body: JSON.stringify(formData),
       });
 
       if (!response.ok) {

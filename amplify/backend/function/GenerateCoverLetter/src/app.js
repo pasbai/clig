@@ -40,7 +40,7 @@ app.use(cors({
 
 // POST endpoint for generating cover letters
 app.post('/generate-cover-letter', async (req, res) => {
-  const { cvText, jobDesc, username } = req.body;
+  const { cvText, jobDesc } = req.body;
 
   // Validate input
   if (!cvText || !jobDesc) {
@@ -49,7 +49,7 @@ app.post('/generate-cover-letter', async (req, res) => {
 
   // Prepare the message for SQS
   const params = {
-    MessageBody: JSON.stringify({ cvText, jobDesc, username }),
+    MessageBody: JSON.stringify({ cvText, jobDesc }),
     QueueUrl: queueUrl,
   };
 
