@@ -147,7 +147,6 @@
   text-align: left;
   padding: 20px;
   max-height: 80vh;
-  overflow-y: scroll;
 }
 
 .body-no-scroll {
