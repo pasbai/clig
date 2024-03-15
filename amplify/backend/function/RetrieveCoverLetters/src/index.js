@@ -10,22 +10,31 @@
 	TABLE_NAME
 Amplify Params - DO NOT EDIT */
 
-const AWS = require('aws-sdk');
-const docClient = new AWS.DynamoDB.DocumentClient();
-
 /**
  * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
  */
 exports.handler = async (event) => {
     console.log(`EVENT: ${JSON.stringify(event)}`);
-    
+    return {
+        statusCode: 200,
+    //  Uncomment below to enable CORS requests
+    //  headers: {
+    //      "Access-Control-Allow-Origin": "*",
+    //      "Access-Control-Allow-Headers": "*"
+    //  },
+        body: JSON.stringify('Hello from Lambda!'),
+    };
+};
+
+const AWS = require('aws-sdk');
+const docClient = new AWS.DynamoDB.DocumentClient();
+
+exports.handler = async (event) => {
     // Use an environment variable to get the table name
     const tableName = process.env.TABLE_NAME;
 
-    // Extract the userId from the event
-    // Note: Modify this line based on how your actual event structure provides the userId
-    // If using Cognito with API Gateway, you might need a different way to extract the userId
-    const userId = event.requestContext?.identity?.cognitoIdentityId || 'defaultUserId';
+    // Assuming you're correctly fetching the user's ID from the event
+    const userId = event.requestContext.identity.cognitoIdentityId;
 
     const params = {
         TableName: tableName,
@@ -39,23 +48,12 @@ exports.handler = async (event) => {
         const data = await docClient.query(params).promise();
         return {
             statusCode: 200,
-            // Uncomment below to enable CORS requests
-            headers: {
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Headers": "*"
-            },
-            body: JSON.stringify(data.Items),
+            body: JSON.stringify(data.Items)
         };
     } catch (err) {
-        console.error('Error:', err);
         return {
             statusCode: 500,
-            // Uncomment below to enable CORS requests
-            headers: {
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Headers": "*"
-            },
-            body: JSON.stringify({ error: err.message }),
+            body: JSON.stringify({ error: err.message })
         };
     }
 };

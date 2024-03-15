@@ -22,6 +22,11 @@
           "openaiApiKey": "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",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
           "s3Key": "amplify-builds/ProcessCoverLetterRequests-4241413537744a594f43-build.zip"
+        },
+        "RetrieveCoverLetters": {
+          "tableName": "coverLetters",
+          "deploymentBucketName": "amplify-clig-clig-211705-deployment",
+          "s3Key": "amplify-builds/RetrieveCoverLetters-6a2b575272304a596b47-build.zip"
         }
       },
       "api": {
