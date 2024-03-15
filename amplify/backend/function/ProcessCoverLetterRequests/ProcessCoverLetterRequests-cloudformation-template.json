@@ -144,12 +144,12 @@
         "RoleName": {
           "Fn::If": [
             "ShouldNotCreateEnvResources",
-            "cligLambdaRole3745939c",
+            "cligLambdaRolef66af276-clig ",
             {
               "Fn::Join": [
                 "",
                 [
-                  "cligLambdaRole3745939c",
+                  "cligLambdaRolef66af276-clig ",
                   "-",
                   {
                     "Ref": "env"
