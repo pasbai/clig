@@ -80,152 +80,46 @@
       ],
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
-    }
-  },
-  "parameters": {
-    "AMPLIFY_auth_clig_nativeClientId": {
-      "usedBy": [
+    },
+    "RetrieveCoverLetters": {
+      "build": true,
+      "dependsOn": [
         {
+          "attributes": [
+            "ApiName",
+            "ApiId"
+          ],
+          "category": "api",
+          "resourceName": "clig31415"
+        },
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
           "category": "auth",
           "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_userPoolId": {
-      "usedBy": [
+        },
         {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_userPoolName": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_webClientId": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_openaiApiKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_openaiApiKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_arn": {
-      "usedBy": [
-        {
+          "attributes": [
+            "Name",
+            "Arn",
+            "StreamArn"
+          ],
           "category": "storage",
           "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_partitionKeyName": {
-      "usedBy": [
+        },
         {
+          "attributes": [
+            "Name",
+            "Arn",
+            "StreamArn"
+          ],
           "category": "storage",
-          "resourceName": "CoverLetters"
+          "resourceName": "coverLetters"
         }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_partitionKeyType": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_region": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_sortKeyName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_sortKeyType": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_streamArn": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_tableName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
     }
   },
   "storage": {
