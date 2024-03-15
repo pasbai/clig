@@ -19,22 +19,70 @@ See the License for the specific language governing permissions and limitations 
 	OPENAI_API_KEY
 Amplify Params - DO NOT EDIT */
 
-const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
+const { SQSClient, ReceiveMessageCommand, DeleteMessageCommand } = require("@aws-sdk/client-sqs");
+const { DynamoDBClient, PutCommand } = require("@aws-sdk/client-dynamodb");
 const { DeleteCommand, DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, ScanCommand } = require('@aws-sdk/lib-dynamodb');
 const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware')
 const bodyParser = require('body-parser')
 const express = require('express')
 const OpenAI = require('openai');
+const jwt = require("jsonwebtoken"); // If needed to manually parse JWT token
 
-const ddbClient = new DynamoDBClient({ region: process.env.TABLE_REGION });
-const ddbDocClient = DynamoDBDocumentClient.from(ddbClient);
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const ddbClient = new DynamoDBClient({ region: "us-east-1" });
+const docClient = DynamoDBDocumentClient.from(ddbClient);
+const sqsClient = new SQSClient({ region: "us-east-1" });
+const queueUrl = "https://sqs.us-east-1.amazonaws.com/041469882000/clig";
 
-let tableName = "";
-if (process.env.ENV && process.env.ENV !== "NONE") {
-  tableName = tableName + '-' + process.env.ENV;
-}
+exports.handler = async (event) => {
+    // Assuming the userId is passed in the event body or as a path parameter
+    const userId = event.requestContext.authorizer.claims.sub; // Adjust based on actual event structure
 
+    try {
+        const receivedMessages = await sqsClient.send(new ReceiveMessageCommand({
+            QueueUrl: queueUrl,
+            MaxNumberOfMessages: 1,
+        }));
+
+        if (!receivedMessages.Messages || receivedMessages.Messages.length === 0) {
+            console.log("No messages to process.");
+            return { statusCode: 200, body: JSON.stringify({ message: "No messages to process" }) };
+        }
+
+        const message = receivedMessages.Messages[0];
+        const { cvText, jobDesc } = JSON.parse(message.Body);
+        const completion = await openai.createCompletion({
+            model: "text-davinci-002",
+            prompt: `Generate a cover letter based on this CV: ${cvText} and job description: ${jobDesc}.`,
+            max_tokens: 1024,
+        });
+
+        const coverLetterContent = completion.choices[0].text;
+        console.log("Generated Cover Letter:", coverLetterContent);
+
+        await docClient.send(new PutCommand({
+            TableName: "CoverLetters",
+            Item: {
+                userId: userId,
+                coverLetterId: message.MessageId, // Consider generating a more meaningful ID
+                content: coverLetterContent,
+                creationDate: new Date().toISOString(),
+                ttl: Math.floor(Date.now() / 1000) + 86400, // TTL for 24 hours
+            },
+        }));
+
+        await sqsClient.send(new DeleteMessageCommand({
+            QueueUrl: queueUrl,
+            ReceiptHandle: message.ReceiptHandle,
+        }));
+
+        return { statusCode: 200, body: JSON.stringify({ message: "Cover letter processed and saved" }) };
+    } catch (error) {
+        console.error("Error:", error);
+        return { statusCode: 500, body: JSON.stringify({ error: "Failed to process cover letter request" }) };
+    }
+};
+
+// Extras 
 const userIdPresent = false; // TODO: update in case is required to use that definition
 const partitionKeyName = "";
 const partitionKeyType = "";
@@ -70,9 +118,7 @@ const convertUrlType = (param, type) => {
 
 
 // Initialize OpenAI client with the API key
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 exports.handler = async () => {
   try {

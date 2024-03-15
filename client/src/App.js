@@ -50,8 +50,9 @@ const App = () => {
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
       }
 
-      const result = await response.json();
+      const result = await response.json(); 
       setCoverLetter(result.coverLetter);
+    
     } catch (error) {
       console.error('Error:', error);
       setError(error.message || 'An unexpected error occurred.');
