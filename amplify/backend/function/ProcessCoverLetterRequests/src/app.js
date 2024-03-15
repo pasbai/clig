@@ -60,7 +60,7 @@ exports.handler = async (event) => {
         console.log("Generated Cover Letter:", coverLetterContent);
 
         await docClient.send(new PutCommand({
-            TableName: "CoverLetters",
+            TableName: "coverLetters",
             Item: {
                 userId: userId,
                 coverLetterId: message.MessageId, // Consider generating a more meaningful ID
