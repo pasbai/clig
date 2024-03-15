@@ -19,7 +19,9 @@
           "s3Key": "amplify-builds/GenerateCoverLetter-796c6d2f5063694b354f-build.zip"
         },
         "ProcessCoverLetterRequests": {
-          "openaiApiKey": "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"
+          "openaiApiKey": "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",
+          "deploymentBucketName": "amplify-clig-clig-211705-deployment",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequests-4863627a31695a477535-build.zip"
         }
       },
       "api": {
@@ -31,6 +33,18 @@
           "userPoolName": "clig",
           "webClientId": "319b4are3fc90lfr1h220b6udv",
           "nativeClientId": "319b4are3fc90lfr1h220b6udv"
+        }
+      },
+      "storage": {
+        "CoverLetters": {
+          "tableName": "CoverLetters",
+          "region": "us-east-1",
+          "arn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters",
+          "streamArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters/stream/2024-03-13T18:11:32.927",
+          "partitionKeyName": "coverLetterId",
+          "partitionKeyType": "S",
+          "sortKeyName": "creationDate",
+          "sortKeyType": "S"
         }
       }
     }

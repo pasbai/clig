@@ -4,7 +4,7 @@ import { Authenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
+import { Amplify, Auth } from 'aws-amplify';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
@@ -33,14 +33,18 @@ const App = () => {
     setCoverLetter('');
 
     try {
+      const session = await Auth.currentSession();
+      const idToken = session.getIdToken().getJwtToken();
+      
       const response = await fetch(`https://jj6ce48fw2.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`
         },
         body: JSON.stringify(formData),
       });
-
+      
       if (!response.ok) {
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
@@ -74,31 +78,29 @@ const App = () => {
   };
 
   return (
-    <Router>
-      <div className="App">
-        <header className="header">
-            <button onClick={() => setShowModal(true)} className="registerButton">
-              Login / Register
-            </button>
-        </header>
+    <Authenticator>
+      {({ signOut, user }) => (
+        <Router>
+          <div className="App">
+            <header className="header">
+                <button onClick={() => setShowModal(true)} className="registerButton">
+                  Login / Register
+                </button>
+            </header>
 
-        {showModal && (
-          <Modal onClose={() => setShowModal(false)}>
-            <Authenticator>
-              {({ signOut, user }) => (
-                <>
-                  <h1>Welcome, {user.username}</h1>
-                  <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
-                </>
-              )}
-            </Authenticator>
-            <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
-          </Modal>
-        )}
+          {showModal && (
+            <Modal onClose={() => setShowModal(false)}>
+                  <div>
+                    <h1>Welcome, {user.username}</h1>
+                    <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
+                    <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
+                  </div>
+            </Modal>
+          )}
 
-        <div style={{ textAlign: 'center' }}>
-      <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
-    </div>
+          <div style={{ textAlign: 'center' }}>
+        <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
+      </div>
 
 <div className="description">
       <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
@@ -128,9 +130,11 @@ const App = () => {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
+
         <footer className="footer">
           <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
         </footer>
+
         {showPrivacyPolicy && (
           <Modal onClose={() => setShowPrivacyPolicy(false)}>
             <div>
@@ -141,7 +145,8 @@ const App = () => {
         )}
       </div>
     </Router>
-  );
-};
+  )}
+    </Authenticator>
+  )};
 
 export default App;

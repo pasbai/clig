@@ -30,6 +30,56 @@
       "dependsOn": [],
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
+    },
+    "ProcessCoverLetterRequests": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributeEnvMap": {
+            "Arn": "TABLE_ARN",
+            "Name": "TABLE_NAME"
+          },
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        },
+        {
+          "attributes": [
+            "ApiName",
+            "ApiId"
+          ],
+          "category": "api",
+          "resourceName": "clig31415"
+        },
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "clig"
+        },
+        {
+          "attributes": [
+            "Name"
+          ],
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn",
+            "StreamArn"
+          ],
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
     }
   },
   "parameters": {
@@ -89,6 +139,14 @@
         }
       ]
     },
+    "AMPLIFY_function_ProcessCoverLetterRequests_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ProcessCoverLetterRequests"
+        }
+      ]
+    },
     "AMPLIFY_function_ProcessCoverLetterRequests_openaiApiKey": {
       "usedBy": [
         {
@@ -96,6 +154,86 @@
           "resourceName": "ProcessCoverLetterRequests"
         }
       ]
+    },
+    "AMPLIFY_function_ProcessCoverLetterRequests_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ProcessCoverLetterRequests"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_arn": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_partitionKeyName": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_partitionKeyType": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_region": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_sortKeyName": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_sortKeyType": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_streamArn": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    },
+    "AMPLIFY_storage_CoverLetters_tableName": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "CoverLetters"
+        }
+      ]
+    }
+  },
+  "storage": {
+    "CoverLetters": {
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "DynamoDB",
+      "serviceType": "imported"
     }
   }
 }
