@@ -21,11 +21,11 @@
     },
     "storageCoverLettersName": {
       "Type": "String",
-      "Default": "storageCoverLettersName"
+      "Default": "storagecoverLettersName"
     },
     "storageCoverLettersArn": {
       "Type": "String",
-      "Default": "storageCoverLettersArn"
+      "Default": "storagecoverLettersArn"
     },
     "apiclig31415ApiName": {
       "Type": "String",
@@ -45,7 +45,7 @@
     },
     "storageCoverLettersStreamArn": {
       "Type": "String",
-      "Default": "storageCoverLettersStreamArn"
+      "Default": "storagecoverLettersStreamArn"
     }
   },
   "Conditions": {
@@ -114,13 +114,13 @@
               "Ref": "functionGenerateCoverLetterName"
             },
             "STORAGE_COVERLETTERS_NAME": {
-              "Ref": "storageCoverLettersName"
+              "Ref": "storagecoverLettersName"
             },
             "STORAGE_COVERLETTERS_ARN": {
-              "Ref": "storageCoverLettersArn"
+              "Ref": "storagecoverLettersArn"
             },
             "STORAGE_COVERLETTERS_STREAMARN": {
-              "Ref": "storageCoverLettersStreamArn"
+              "Ref": "storagecoverLettersStreamArn"
             },
             "OPENAI_API_KEY": {
               "Ref": "openaiApiKey"
@@ -229,14 +229,14 @@
               ],
               "Resource": [
                 {
-                  "Ref": "storageCoverLettersArn"
+                  "Ref": "storagecoverLettersArn"
                 },
                 {
                   "Fn::Join": [
                     "/",
                     [
                       {
-                        "Ref": "storageCoverLettersArn"
+                        "Ref": "storagecoverLettersArn"
                       },
                       "index/*"
                     ]
@@ -455,14 +455,14 @@
               ],
               "Resource": [
                 {
-                  "Ref": "storageCoverLettersArn"
+                  "Ref": "storagecoverLettersArn"
                 },
                 {
                   "Fn::Join": [
                     "/",
                     [
                       {
-                        "Ref": "storageCoverLettersArn"
+                        "Ref": "storagecoverLettersArn"
                       },
                       "index/*"
                     ]

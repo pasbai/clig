@@ -21,7 +21,7 @@
         "ProcessCoverLetterRequests": {
           "openaiApiKey": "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",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequests-4241413537744a594f43-build.zip"
+          "s3Key": "amplify-builds/ProcessCoverLetterRequests-33303337382b6f33326c-build.zip"
         },
         "RetrieveCoverLetters": {
           "tableName": "coverLetters",
