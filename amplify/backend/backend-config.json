@@ -35,16 +35,13 @@
       "build": true,
       "dependsOn": [
         {
-          "attributeEnvMap": {
-            "Arn": "TABLE_ARN",
-            "Name": "TABLE_NAME"
-          },
           "attributes": [
             "Name",
-            "Arn"
+            "Arn",
+            "StreamArn"
           ],
           "category": "storage",
-          "resourceName": "CoverLetters"
+          "resourceName": "coverLetters" 
         },
         {
           "attributes": [
@@ -60,22 +57,6 @@
           ],
           "category": "auth",
           "resourceName": "clig"
-        },
-        {
-          "attributes": [
-            "Name"
-          ],
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        },
-        {
-          "attributes": [
-            "Name",
-            "Arn",
-            "StreamArn"
-          ],
-          "category": "storage",
-          "resourceName": "CoverLetters"
         }
       ],
       "providerPlugin": "awscloudformation",
@@ -106,199 +87,14 @@
             "StreamArn"
           ],
           "category": "storage",
-          "resourceName": "CoverLetters"
-        },
-        {
-          "attributes": [
-            "Name",
-            "Arn",
-            "StreamArn"
-          ],
-          "category": "storage",
-          "resourceName": "coverLetters"
+          "resourceName": "coverLetters" 
         }
       ],
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     }
   },
-  "parameters": {
-    "AMPLIFY_auth_clig_nativeClientId": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_userPoolId": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_userPoolName": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_auth_clig_webClientId": {
-      "usedBy": [
-        {
-          "category": "auth",
-          "resourceName": "clig"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_openaiApiKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_GenerateCoverLetter_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "GenerateCoverLetter"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_openaiApiKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_function_ProcessCoverLetterRequests_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "ProcessCoverLetterRequests"
-        }
-      ]
-    },
-    "AMPLIFY_function_RetrieveCoverLetters_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "RetrieveCoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_function_RetrieveCoverLetters_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "RetrieveCoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_function_RetrieveCoverLetters_tableName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "RetrieveCoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_arn": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_partitionKeyName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_partitionKeyType": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_region": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_sortKeyName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_sortKeyType": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_streamArn": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    },
-    "AMPLIFY_storage_CoverLetters_tableName": {
-      "usedBy": [
-        {
-          "category": "storage",
-          "resourceName": "CoverLetters"
-        }
-      ]
-    }
-  },
   "storage": {
-    "CoverLetters": {
-      "dependsOn": [],
-      "providerPlugin": "awscloudformation",
-      "service": "DynamoDB",
-      "serviceType": "imported"
-    },
     "coverLetters": {
       "providerPlugin": "awscloudformation",
       "service": "DynamoDB"

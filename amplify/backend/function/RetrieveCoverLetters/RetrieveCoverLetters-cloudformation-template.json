@@ -31,17 +31,17 @@
       "Type": "String",
       "Default": "authcligUserPoolId"
     },
-    "storagecoverLetters-cligName": {
+    "storageCoverLettersName": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligName"
+      "Default": "storageCoverLettersName"
     },
-    "storagecoverLetters-cligArn": {
+    "storageCoverLettersArn": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligArn"
+      "Default": "storageCoverLettersArn"
     },
-    "storagecoverLetters-cligStreamArn": {
+    "storageCoverLettersStreamArn": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligStreamArn"
+      "Default": "storageCoverLettersStreamArn"
     },
     "storagecoverLettersName": {
       "Type": "String",
@@ -86,12 +86,12 @@
         "FunctionName": {
           "Fn::If": [
             "ShouldNotCreateEnvResources",
-            "RetrievecoverLetters-clig",
+            "RetrieveCoverLetters",
             {
               "Fn::Join": [
                 "",
                 [
-                  "RetrievecoverLetters-clig",
+                  "RetrieveCoverLetters",
                   "-",
                   {
                     "Ref": "env"
@@ -397,14 +397,14 @@
               ],
               "Resource": [
                 {
-                  "Ref": "storagecoverLetters-cligArn"
+                  "Ref": "storageCoverLettersArn"
                 },
                 {
                   "Fn::Join": [
                     "/",
                     [
                       {
-                        "Ref": "storagecoverLetters-cligArn"
+                        "Ref": "storageCoverLettersArn"
                       },
                       "index/*"
                     ]

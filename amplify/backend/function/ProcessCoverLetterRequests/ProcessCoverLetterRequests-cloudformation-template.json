@@ -21,11 +21,11 @@
     },
     "storageCoverLettersName": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligName"
+      "Default": "storageCoverLettersName"
     },
     "storageCoverLettersArn": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligArn"
+      "Default": "storageCoverLettersArn"
     },
     "apiclig31415ApiName": {
       "Type": "String",
@@ -45,7 +45,7 @@
     },
     "storageCoverLettersStreamArn": {
       "Type": "String",
-      "Default": "storagecoverLetters-cligStreamArn"
+      "Default": "storageCoverLettersStreamArn"
     }
   },
   "Conditions": {
@@ -114,13 +114,13 @@
               "Ref": "functionGenerateCoverLetterName"
             },
             "STORAGE_COVERLETTERS_NAME": {
-              "Ref": "storagecoverLetters-cligName"
+              "Ref": "storageCoverLettersName"
             },
             "STORAGE_COVERLETTERS_ARN": {
-              "Ref": "storagecoverLetters-cligArn"
+              "Ref": "storageCoverLettersArn"
             },
             "STORAGE_COVERLETTERS_STREAMARN": {
-              "Ref": "storagecoverLetters-cligStreamArn"
+              "Ref": "storageCoverLettersStreamArn"
             },
             "OPENAI_API_KEY": {
               "Ref": "openaiApiKey"
@@ -229,14 +229,14 @@
               ],
               "Resource": [
                 {
-                  "Ref": "storagecoverLetters-cligArn"
+                  "Ref": "storageCoverLettersArn"
                 },
                 {
                   "Fn::Join": [
                     "/",
                     [
                       {
-                        "Ref": "storagecoverLetters-cligArn"
+                        "Ref": "storageCoverLettersArn"
                       },
                       "index/*"
                     ]
@@ -455,14 +455,14 @@
               ],
               "Resource": [
                 {
-                  "Ref": "storagecoverLetters-cligArn"
+                  "Ref": "storageCoverLettersArn"
                 },
                 {
                   "Fn::Join": [
                     "/",
                     [
                       {
-                        "Ref": "storagecoverLetters-cligArn"
+                        "Ref": "storageCoverLettersArn"
                       },
                       "index/*"
                     ]
