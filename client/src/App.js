@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Authenticator } from '@aws-amplify/ui-react';
 import './App.css';
@@ -21,6 +21,9 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
+  // Add state to manage polling
+  const [isPolling, setIsPolling] = useState(false);
+  
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
@@ -45,14 +48,14 @@ const App = () => {
         body: JSON.stringify(formData),
       });
       
-      if (!response.ok) {
+      if (response.status === 202) {
+        // Response indicates request is accepted and being processed, start polling
+        setIsPolling(true);
+      } else if (!response.ok) {
+        // Handle other non-ok responses
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
       }
-
-      const result = await response.json(); 
-      setCoverLetter(result.coverLetter);
-    
     } catch (error) {
       console.error('Error:', error);
       setError(error.message || 'An unexpected error occurred.');
@@ -60,6 +63,42 @@ const App = () => {
       setIsLoading(false);
     }
   }
+
+// Polling for cover letter retrieval
+useEffect(() => {
+  if (isPolling) {
+    const intervalId = setInterval(async () => {
+      try {
+        const session = await Auth.currentSession();
+        const idToken = session.getIdToken().getJwtToken();
+        
+        const response = await fetch(`https://jj6ce48fw2.execute-api.us-east-1.amazonaws.com/clig/retrieve-cover-letter
+`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${idToken}`
+          },
+        });
+
+        if (response.ok) {
+          const { coverLetter } = await response.json();
+          if (coverLetter) {
+            setCoverLetter(coverLetter);
+            setIsPolling(false); // Stop polling once cover letter is retrieved
+          }
+        } else {
+          // Handle non-OK response
+          console.error('Polling response was not OK');
+        }
+      } catch (error) {
+        console.error('Polling error:', error);
+        setIsPolling(false); // Stop polling on error
+      }
+    }, 5000); // Adjust polling interval as needed
+
+    return () => clearInterval(intervalId); // Cleanup interval on component unmount or polling stop
+  }
+}, [isPolling]);
 
   // Copy cover letter to clipboard maybe convert to function?
   const copyToClipboard = text => {

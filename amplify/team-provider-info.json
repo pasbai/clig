@@ -16,7 +16,7 @@
         "GenerateCoverLetter": {
           "openaiApiKey": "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",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-383165305354554a354e-build.zip"
+          "s3Key": "amplify-builds/GenerateCoverLetter-446439506f77734e5562-build.zip"
         },
         "ProcessCoverLetterRequests": {
           "openaiApiKey": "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",
@@ -26,7 +26,7 @@
         "RetrieveCoverLetters": {
           "tableName": "coverLetters",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetters-6a2b575272304a596b47-build.zip"
+          "s3Key": "amplify-builds/RetrieveCoverLetters-78773950436f6a315a59-build.zip"
         }
       },
       "api": {
