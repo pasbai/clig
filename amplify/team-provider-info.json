@@ -42,7 +42,7 @@
       },
       "storage": {
         "CoverLetters": {
-          "tableName": "CoverLetters",
+          "tableName": "coverLetters",
           "region": "us-east-1",
           "arn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters",
           "streamArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters/stream/2024-03-13T18:11:32.927",
