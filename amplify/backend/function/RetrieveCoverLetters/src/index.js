@@ -10,50 +10,30 @@
 	TABLE_NAME
 Amplify Params - DO NOT EDIT */
 
-/**
- * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
- */
-exports.handler = async (event) => {
-    console.log(`EVENT: ${JSON.stringify(event)}`);
-    return {
-        statusCode: 200,
-    //  Uncomment below to enable CORS requests
-    //  headers: {
-    //      "Access-Control-Allow-Origin": "*",
-    //      "Access-Control-Allow-Headers": "*"
-    //  },
-        body: JSON.stringify('Hello from Lambda!'),
-    };
-};
-
 const AWS = require('aws-sdk');
 const docClient = new AWS.DynamoDB.DocumentClient();
 
 exports.handler = async (event) => {
-    // Use an environment variable to get the table name
+    const userId = event.requestContext.authorizer.claims.sub;
     const tableName = process.env.TABLE_NAME;
-
-    // Assuming you're correctly fetching the user's ID from the event
-    const userId = event.requestContext.identity.cognitoIdentityId;
 
     const params = {
         TableName: tableName,
         KeyConditionExpression: 'userId = :userId',
-        ExpressionAttributeValues: {
-            ':userId': userId
-        }
+        ExpressionAttributeValues: { ':userId': userId }
     };
 
     try {
         const data = await docClient.query(params).promise();
         return {
             statusCode: 200,
-            body: JSON.stringify(data.Items)
+            body: JSON.stringify(data.Items),
         };
     } catch (err) {
+        console.error(err);
         return {
             statusCode: 500,
-            body: JSON.stringify({ error: err.message })
+            body: JSON.stringify({ error: err.message }),
         };
     }
 };

@@ -30,13 +30,13 @@ app.use(bodyParser.json());
 const sqsClient = new SQSClient({ region: 'us-east-1' });
 const queueUrl = "https://sqs.us-east-1.amazonaws.com/041469882000/clig";
 
-// Configure CORS
-app.use(cors({
-  origin: 'https://www.clig.ai',
-  methods: [ 'GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'X-Amz-Date', 'Authorization', 'X-Api-Key', 'X-Amz-Security-Token'],
-  credentials: true,
-}));
+// // Configure CORS
+// app.use(cors({
+//   origin: 'https://www.clig.ai',
+//   methods: [ 'GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+//   allowedHeaders: ['Content-Type', 'X-Amz-Date', 'Authorization', 'X-Api-Key', 'X-Amz-Security-Token'],
+//   credentials: true,
+// }));
 
 // POST endpoint for generating cover letters
 app.post('/generate-cover-letter', async (req, res) => {
