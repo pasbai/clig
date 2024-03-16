@@ -63,7 +63,7 @@ exports.handler = async (event) => {
 
     // Save generated cover letter to DynamoDB
     await docClient.send(new PutCommand({
-      TableName: "coverLetters",
+      TableName: "clig",
       Item: {
           userId: userId,
           coverLetterId: message.MessageId, // Consider generating a more meaningful ID

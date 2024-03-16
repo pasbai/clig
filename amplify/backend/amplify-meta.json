@@ -31,7 +31,7 @@
         "RootUrl": "https://jj6ce48fw2.execute-api.us-east-1.amazonaws.com/clig",
         "ApiId": "jj6ce48fw2"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:41.559Z",
+      "lastPushTimeStamp": "2024-03-16T22:48:15.773Z",
       "providerMetadata": {
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/api/clig31415-cloudformation-template.json",
         "logicalId": "apiclig31415"
@@ -90,7 +90,7 @@
         "Name": "GenerateCoverLetter-clig",
         "LambdaExecutionRole": "cligLambdaRolef66af276-clig"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:41.562Z",
+      "lastPushTimeStamp": "2024-03-16T22:48:15.775Z",
       "providerMetadata": {
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/function/GenerateCoverLetter-cloudformation-template.json",
         "logicalId": "functionGenerateCoverLetter"
@@ -142,7 +142,7 @@
         "Name": "ProcessCoverLetterRequests-clig",
         "LambdaExecutionRole": "cligLambdaRolef66af276-clig-clig"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:41.563Z",
+      "lastPushTimeStamp": "2024-03-16T22:48:15.776Z",
       "providerMetadata": {
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequests-cloudformation-template.json",
         "logicalId": "functionProcessCoverLetterRequests"
@@ -194,7 +194,7 @@
         "Name": "RetrieveCoverLetters-clig",
         "LambdaExecutionRole": "cligLambdaRole8dd33a13-clig"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:41.565Z",
+      "lastPushTimeStamp": "2024-03-16T22:48:15.778Z",
       "providerMetadata": {
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/function/RetrieveCoverLetters-cloudformation-template.json",
         "logicalId": "functionRetrieveCoverLetters"
@@ -224,7 +224,7 @@
         "PartitionKeyType": "S",
         "Name": "coverLetters-clig"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:41.566Z",
+      "lastPushTimeStamp": "2024-03-16T22:48:15.779Z",
       "providerMetadata": {
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/storage/coverLetters-cloudformation-template.json",
         "logicalId": "storagecoverLetters"
@@ -237,7 +237,7 @@
         "s3TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/storage/clig-cloudformation-template.json",
         "logicalId": "storageclig"
       },
-      "lastPushTimeStamp": "2024-03-16T22:46:44.427Z"
+      "lastPushTimeStamp": "2024-03-16T22:48:18.757Z"
     }
   }
 }
