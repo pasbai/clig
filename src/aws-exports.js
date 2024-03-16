@@ -38,10 +38,6 @@ const awsmobile = {
     "aws_dynamodb_all_tables_region": "us-east-1",
     "aws_dynamodb_table_schemas": [
         {
-            "tableName": "CoverLetters",
-            "region": "us-east-1"
-        },
-        {
             "tableName": "coverLetters-clig",
             "region": "us-east-1"
         }

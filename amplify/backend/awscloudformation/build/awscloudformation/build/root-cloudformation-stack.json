@@ -193,8 +193,24 @@
           "openaiApiKey": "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",
           "deploymentBucketName": "amplify-clig-clig-211705-deployment",
           "s3Key": "amplify-builds/ProcessCoverLetterRequests-447378635071364c6641-build.zip",
-          "storageCoverLettersName": "CoverLetters",
-          "storageCoverLettersArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters",
+          "storagecoverLettersName": {
+            "Fn::GetAtt": [
+              "storagecoverLetters",
+              "Outputs.Name"
+            ]
+          },
+          "storagecoverLettersArn": {
+            "Fn::GetAtt": [
+              "storagecoverLetters",
+              "Outputs.Arn"
+            ]
+          },
+          "storagecoverLettersStreamArn": {
+            "Fn::GetAtt": [
+              "storagecoverLetters",
+              "Outputs.StreamArn"
+            ]
+          },
           "apiclig31415ApiName": {
             "Fn::GetAtt": [
               "apiclig31415",
@@ -208,13 +224,6 @@
             ]
           },
           "authcligUserPoolId": "us-east-1_fuPfydcB9",
-          "functionGenerateCoverLetterName": {
-            "Fn::GetAtt": [
-              "functionGenerateCoverLetter",
-              "Outputs.Name"
-            ]
-          },
-          "storageCoverLettersStreamArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters/stream/2024-03-13T18:11:32.927",
           "env": "clig"
         }
       }
@@ -240,9 +249,6 @@
             ]
           },
           "authcligUserPoolId": "us-east-1_fuPfydcB9",
-          "storageCoverLettersName": "CoverLetters",
-          "storageCoverLettersArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters",
-          "storageCoverLettersStreamArn": "arn:aws:dynamodb:us-east-1:041469882000:table/CoverLetters/stream/2024-03-13T18:11:32.927",
           "storagecoverLettersName": {
             "Fn::GetAtt": [
               "storagecoverLetters",
@@ -270,11 +276,6 @@
       "Properties": {
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/storage/coverLetters-cloudformation-template.json",
         "Parameters": {
-          "tableName": "coverLetters",
-          "partitionKeyName": "userId",
-          "partitionKeyType": "S",
-          "sortKeyName": "coverLetterId",
-          "sortKeyType": "S",
           "env": "clig"
         }
       }
