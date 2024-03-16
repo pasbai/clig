@@ -368,7 +368,7 @@
         "Name": "clig31415"
       }
     },
-    "clig31415Default4XXResponse68e26f54": {
+    "clig31415Default4XXResponsec72ace44": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -383,7 +383,7 @@
         }
       }
     },
-    "clig31415Default5XXResponse68e26f54": {
+    "clig31415Default5XXResponsec72ace44": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -398,7 +398,7 @@
         }
       }
     },
-    "DeploymentAPIGWclig3141558723ce8": {
+    "DeploymentAPIGWclig31415b8655f2a": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -416,8 +416,8 @@
         }
       },
       "DependsOn": [
-        "clig31415Default4XXResponse68e26f54",
-        "clig31415Default5XXResponse68e26f54"
+        "clig31415Default4XXResponsec72ace44",
+        "clig31415Default5XXResponsec72ace44"
       ]
     }
   }
