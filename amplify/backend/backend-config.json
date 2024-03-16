@@ -264,14 +264,5 @@
       ]
     }
   },
-  "storage": {
-    "clig": {
-      "providerPlugin": "awscloudformation",
-      "service": "DynamoDB"
-    },
-    "coverLetters": {
-      "providerPlugin": "awscloudformation",
-      "service": "DynamoDB"
-    }
-  }
+  "storage": {}
 }
