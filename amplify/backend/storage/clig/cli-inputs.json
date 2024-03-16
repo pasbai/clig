@@ -1,0 +1,14 @@
+{
+  "resourceName": "clig",
+  "tableName": "clig",
+  "partitionKey": {
+    "fieldName": "userId",
+    "fieldType": "string"
+  },
+  "sortKey": {
+    "fieldName": "coverLetterId",
+    "fieldType": "string"
+  },
+  "gsi": [],
+  "triggerFunctions": []
+}

@@ -279,6 +279,20 @@
           "env": "clig"
         }
       }
+    },
+    "storageclig": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-211705-deployment/amplify-cfn-templates/storage/clig-cloudformation-template.json",
+        "Parameters": {
+          "tableName": "clig",
+          "partitionKeyName": "userId",
+          "partitionKeyType": "S",
+          "sortKeyName": "coverLetterId",
+          "sortKeyType": "S",
+          "env": "clig"
+        }
+      }
     }
   }
 }
