@@ -1,0 +1,7 @@
+{
+  "tableName": "coverLetters",
+  "partitionKeyName": "userId",
+  "partitionKeyType": "S",
+  "sortKeyName": "coverLetterId",
+  "sortKeyType": "S"
+}
