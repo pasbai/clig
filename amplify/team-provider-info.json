@@ -9,7 +9,8 @@
       "UnauthRoleName": "amplify-clig-clig-194358-unauthRole",
       "StackName": "amplify-clig-clig-194358",
       "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-194358/51eadee0-e48e-11ee-9f70-0affc4c3d457",
-      "AmplifyAppId": "d2o9iss0agfyuo"
+      "AmplifyAppId": "d2o9iss0agfyuo",
+      "APIGatewayAuthURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json"
     },
     "categories": {
       "function": {
@@ -28,6 +29,12 @@
       },
       "storage": {
         "CoverLetters": {}
+      },
+      "auth": {
+        "clig": {}
+      },
+      "api": {
+        "clig314": {}
       }
     }
   }

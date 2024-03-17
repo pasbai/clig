@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "paths": {
+    "/generate-cover-letter": {
+      "name": "/generate-cover-letter",
+      "lambdaFunction": "GenerateCoverLetter",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create"
+        ]
+      }
+    },
+    "/retrieve-cover-letter": {
+      "name": "/retrieve-cover-letter",
+      "lambdaFunction": "RetrieveCoverLetter",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "read"
+        ]
+      }
+    }
+  }
+}
