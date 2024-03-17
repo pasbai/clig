@@ -173,6 +173,49 @@
         }
       }
     },
+    "AuthTriggerCustomLambdaStack": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json",
+        "Parameters": {
+          "env": "clig",
+          "userpoolId": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.UserPoolId"
+            ]
+          },
+          "userpoolArn": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.UserPoolArn"
+            ]
+          },
+          "functioncligCustomMessageLambdaExecutionRole": {
+            "Fn::GetAtt": [
+              "functioncligCustomMessage",
+              "Outputs.LambdaExecutionRoleArn"
+            ]
+          },
+          "functioncligCustomMessageArn": {
+            "Fn::GetAtt": [
+              "functioncligCustomMessage",
+              "Outputs.Arn"
+            ]
+          },
+          "functioncligCustomMessageName": {
+            "Fn::GetAtt": [
+              "functioncligCustomMessage",
+              "Outputs.Name"
+            ]
+          }
+        }
+      },
+      "DependsOn": [
+        "authclig",
+        "functioncligCustomMessage"
+      ]
+    },
     "functionGenerateCoverLetter": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
@@ -190,7 +233,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-52544e56617a5839515a-build.zip",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-305a417a61444862384b-build.zip",
           "env": "clig"
         }
       }
@@ -202,6 +245,22 @@
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
           "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functioncligCustomMessage": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/cligCustomMessage-cloudformation-template.json",
+        "Parameters": {
+          "modules": "verification-link",
+          "resourceName": "cligCustomMessage",
+          "REDIRECTURL": "https://www.clig.ai",
+          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
+          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip",
           "env": "clig"
         }
       }
@@ -225,8 +284,6 @@
       "Properties": {
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/clig-cloudformation-template.json",
         "Parameters": {
-          "identityPoolName": "clig_identitypool_21ca99b8",
-          "allowUnauthenticatedIdentities": false,
           "resourceNameTruncated": "clig21ca99b8",
           "userPoolName": "clig_userpool_21ca99b8",
           "autoVerifiedAttributes": "email",
@@ -234,20 +291,20 @@
           "mfaTypes": "SMS Text Message",
           "smsAuthenticationMessage": "Your authentication code is {####}",
           "smsVerificationMessage": "Your verification code is {####}",
-          "emailVerificationSubject": "Your verification code",
-          "emailVerificationMessage": "Your verification code is {####}",
+          "emailVerificationSubject": "Welcome to clig.ai! Please verify your account",
+          "emailVerificationMessage": "Thank you for signing up to clig.ai. To get started, please verify your email address by entering the following verification code in the application: Verification code: {####}",
           "defaultPasswordPolicy": false,
           "passwordPolicyMinLength": 8,
           "passwordPolicyCharacters": "",
           "requiredAttributes": "email",
           "aliasAttributes": "",
           "userpoolClientGenerateSecret": false,
-          "userpoolClientRefreshTokenValidity": 30,
+          "userpoolClientRefreshTokenValidity": "30",
           "userpoolClientWriteAttributes": "email",
           "userpoolClientReadAttributes": "email",
           "userpoolClientLambdaRole": "clig21ca99b8_userpoolclient_lambda_role",
           "userpoolClientSetAttributes": false,
-          "authSelections": "identityPoolAndUserPool",
+          "authSelections": "userPoolOnly",
           "resourceName": "clig",
           "sharedId": "21ca99b8",
           "serviceName": "Cognito",
@@ -266,7 +323,58 @@
           },
           "breakCircularDependency": true,
           "useEnabledMfas": true,
-          "dependsOn": "",
+          "dependsOn": "[object Object]",
+          "userPoolGroupList": "clig",
+          "userPoolGroups": false,
+          "adminQueries": false,
+          "triggers": "{\"CustomMessage\":[\"verification-link\"]}",
+          "hostedUI": false,
+          "verificationBucketName": "cligverificationbucket",
+          "parentStack": {
+            "Ref": "AWS::StackId"
+          },
+          "authTriggerConnections": "{\"triggerType\":\"CustomMessage\",\"lambdaFunctionName\":\"cligCustomMessage\"}",
+          "permissions": "",
+          "authProviders": "",
+          "env": "clig"
+        }
+      }
+    },
+    "authuserPoolGroups": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/userPoolGroups-cloudformation-template.json",
+        "Parameters": {
+          "AuthRoleArn": {
+            "Fn::GetAtt": [
+              "AuthRole",
+              "Arn"
+            ]
+          },
+          "UnauthRoleArn": {
+            "Fn::GetAtt": [
+              "UnauthRole",
+              "Arn"
+            ]
+          },
+          "authcligUserPoolId": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.UserPoolId"
+            ]
+          },
+          "authcligAppClientIDWeb": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.AppClientIDWeb"
+            ]
+          },
+          "authcligAppClientID": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.AppClientID"
+            ]
+          },
           "env": "clig"
         }
       }
@@ -302,209 +410,6 @@
           },
           "env": "clig"
         }
-      }
-    },
-    "UpdateRolesWithIDPFunction": {
-      "DependsOn": [
-        "AuthRole",
-        "UnauthRole",
-        "authclig"
-      ],
-      "Type": "AWS::Lambda::Function",
-      "Properties": {
-        "Code": {
-          "ZipFile": {
-            "Fn::Join": [
-              "\n",
-              [
-                "const response = require('cfn-response');",
-                "const { IAMClient, GetRoleCommand, UpdateAssumeRolePolicyCommand } = require('@aws-sdk/client-iam');",
-                "exports.handler = function(event, context) {",
-                "    // Don't return promise, response.send() marks context as done internally",
-                "    const ignoredPromise = handleEvent(event, context)",
-                "};",
-                "async function handleEvent(event, context) {",
-                "    try {",
-                "        let authRoleName = event.ResourceProperties.authRoleName;",
-                "        let unauthRoleName = event.ResourceProperties.unauthRoleName;",
-                "        let idpId = event.ResourceProperties.idpId;",
-                "        let authParamsJson = {",
-                "            'Version': '2012-10-17',",
-                "            'Statement': [{",
-                "                'Effect': 'Allow',",
-                "                'Principal': {'Federated': 'cognito-identity.amazonaws.com'},",
-                "                'Action': 'sts:AssumeRoleWithWebIdentity',",
-                "                'Condition': {",
-                "                    'StringEquals': {'cognito-identity.amazonaws.com:aud': idpId},",
-                "                    'ForAnyValue:StringLike': {'cognito-identity.amazonaws.com:amr': 'authenticated'}",
-                "                }",
-                "            }]",
-                "        };",
-                "        let unauthParamsJson = {",
-                "            'Version': '2012-10-17',",
-                "            'Statement': [{",
-                "                'Effect': 'Allow',",
-                "                'Principal': {'Federated': 'cognito-identity.amazonaws.com'},",
-                "                'Action': 'sts:AssumeRoleWithWebIdentity',",
-                "                'Condition': {",
-                "                    'StringEquals': {'cognito-identity.amazonaws.com:aud': idpId},",
-                "                    'ForAnyValue:StringLike': {'cognito-identity.amazonaws.com:amr': 'unauthenticated'}",
-                "                }",
-                "            }]",
-                "        };",
-                "        if (event.RequestType === 'Delete') {",
-                "            try {",
-                "                delete authParamsJson.Statement[0].Condition;",
-                "                delete unauthParamsJson.Statement[0].Condition;",
-                "                authParamsJson.Statement[0].Effect = 'Deny'",
-                "                unauthParamsJson.Statement[0].Effect = 'Deny'",
-                "                let authParams = {PolicyDocument: JSON.stringify(authParamsJson), RoleName: authRoleName};",
-                "                let unauthParams = {PolicyDocument: JSON.stringify(unauthParamsJson), RoleName: unauthRoleName};",
-                "                const iam = new IAMClient({region: event.ResourceProperties.region});",
-                "                let res = await Promise.all([",
-                "                    iam.send(new GetRoleCommand({RoleName: authParams.RoleName})),",
-                "                    iam.send(new GetRoleCommand({RoleName: unauthParams.RoleName}))",
-                "                ]);",
-                "                res = await Promise.all([",
-                "                    iam.send(new UpdateAssumeRolePolicyCommand(authParams)),",
-                "                    iam.send(new UpdateAssumeRolePolicyCommand(unauthParams))",
-                "                ]);",
-                "                response.send(event, context, response.SUCCESS, {});",
-                "            } catch (err) {",
-                "                console.log(err.stack);",
-                "                response.send(event, context, response.SUCCESS, {Error: err});",
-                "            }",
-                "        } else if (event.RequestType === 'Update' || event.RequestType === 'Create') {",
-                "            const iam = new IAMClient({region: event.ResourceProperties.region});",
-                "            let authParams = {PolicyDocument: JSON.stringify(authParamsJson), RoleName: authRoleName};",
-                "            let unauthParams = {PolicyDocument: JSON.stringify(unauthParamsJson), RoleName: unauthRoleName};",
-                "            const res = await Promise.all([",
-                "                iam.send(new UpdateAssumeRolePolicyCommand(authParams)),",
-                "                iam.send(new UpdateAssumeRolePolicyCommand(unauthParams))",
-                "            ]);",
-                "            response.send(event, context, response.SUCCESS, {});",
-                "        }",
-                "    } catch (err) {",
-                "        console.log(err.stack);",
-                "        response.send(event, context, response.FAILED, {Error: err});",
-                "    }",
-                "};"
-              ]
-            ]
-          }
-        },
-        "Handler": "index.handler",
-        "Runtime": "nodejs18.x",
-        "Timeout": 300,
-        "Role": {
-          "Fn::GetAtt": [
-            "UpdateRolesWithIDPFunctionRole",
-            "Arn"
-          ]
-        }
-      }
-    },
-    "UpdateRolesWithIDPFunctionOutputs": {
-      "Type": "Custom::LambdaCallout",
-      "Properties": {
-        "ServiceToken": {
-          "Fn::GetAtt": [
-            "UpdateRolesWithIDPFunction",
-            "Arn"
-          ]
-        },
-        "region": {
-          "Ref": "AWS::Region"
-        },
-        "idpId": {
-          "Fn::GetAtt": [
-            "authclig",
-            "Outputs.IdentityPoolId"
-          ]
-        },
-        "authRoleName": {
-          "Ref": "AuthRole"
-        },
-        "unauthRoleName": {
-          "Ref": "UnauthRole"
-        }
-      }
-    },
-    "UpdateRolesWithIDPFunctionRole": {
-      "Type": "AWS::IAM::Role",
-      "Properties": {
-        "RoleName": {
-          "Fn::Join": [
-            "",
-            [
-              {
-                "Ref": "AuthRole"
-              },
-              "-idp"
-            ]
-          ]
-        },
-        "AssumeRolePolicyDocument": {
-          "Version": "2012-10-17",
-          "Statement": [
-            {
-              "Effect": "Allow",
-              "Principal": {
-                "Service": [
-                  "lambda.amazonaws.com"
-                ]
-              },
-              "Action": [
-                "sts:AssumeRole"
-              ]
-            }
-          ]
-        },
-        "Policies": [
-          {
-            "PolicyName": "UpdateRolesWithIDPFunctionPolicy",
-            "PolicyDocument": {
-              "Version": "2012-10-17",
-              "Statement": [
-                {
-                  "Effect": "Allow",
-                  "Action": [
-                    "logs:CreateLogGroup",
-                    "logs:CreateLogStream",
-                    "logs:PutLogEvents"
-                  ],
-                  "Resource": "arn:aws:logs:*:*:*"
-                },
-                {
-                  "Effect": "Allow",
-                  "Action": [
-                    "iam:UpdateAssumeRolePolicy",
-                    "iam:GetRole"
-                  ],
-                  "Resource": {
-                    "Fn::GetAtt": [
-                      "AuthRole",
-                      "Arn"
-                    ]
-                  }
-                },
-                {
-                  "Effect": "Allow",
-                  "Action": [
-                    "iam:UpdateAssumeRolePolicy",
-                    "iam:GetRole"
-                  ],
-                  "Resource": {
-                    "Fn::GetAtt": [
-                      "UnauthRole",
-                      "Arn"
-                    ]
-                  }
-                }
-              ]
-            }
-          }
-        ]
       }
     }
   }

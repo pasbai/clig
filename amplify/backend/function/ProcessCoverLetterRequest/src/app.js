@@ -63,7 +63,7 @@ exports.handler = async (event) => {
       },
   }));
 
-  // Optionally delete the message from the SQS queue to prevent reprocessing
+  // Delete the message from the SQS queue to prevent reprocessing
   await sqsClient.send(new DeleteMessageCommand({
       QueueUrl: queueUrl,
       ReceiptHandle: message.ReceiptHandle,

@@ -25,7 +25,17 @@
   },
   "auth": {
     "clig": {
-      "dependsOn": [],
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn",
+            "Name"
+          ],
+          "category": "function",
+          "resourceName": "cligCustomMessage",
+          "triggerProvider": "Cognito"
+        }
+      ],
       "frontendAuthConfig": {
         "mfaConfiguration": "OFF",
         "mfaTypes": [
@@ -47,6 +57,21 @@
       "providerPlugin": "awscloudformation",
       "service": "Cognito",
       "serviceType": "managed"
+    },
+    "userPoolGroups": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "UserPoolId",
+            "AppClientIDWeb",
+            "AppClientID"
+          ],
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito-UserPool-Groups"
     }
   },
   "function": {
@@ -61,6 +86,11 @@
       "service": "Lambda"
     },
     "RetrieveCoverLetter": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "cligCustomMessage": {
       "build": true,
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
@@ -112,6 +142,46 @@
         {
           "category": "function",
           "resourceName": "RetrieveCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_cligCustomMessage_EMAILMESSAGE": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "cligCustomMessage"
+        }
+      ]
+    },
+    "AMPLIFY_function_cligCustomMessage_EMAILSUBJECT": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "cligCustomMessage"
+        }
+      ]
+    },
+    "AMPLIFY_function_cligCustomMessage_REDIRECTURL": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "cligCustomMessage"
+        }
+      ]
+    },
+    "AMPLIFY_function_cligCustomMessage_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "cligCustomMessage"
+        }
+      ]
+    },
+    "AMPLIFY_function_cligCustomMessage_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "cligCustomMessage"
         }
       ]
     }

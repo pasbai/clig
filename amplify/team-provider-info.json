@@ -10,7 +10,8 @@
       "StackName": "amplify-clig-clig-194358",
       "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-194358/51eadee0-e48e-11ee-9f70-0affc4c3d457",
       "AmplifyAppId": "d2o9iss0agfyuo",
-      "APIGatewayAuthURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json"
+      "APIGatewayAuthURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json",
+      "AuthTriggerTemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/auth-trigger-cloudformation-template.json"
     },
     "categories": {
       "function": {
@@ -20,18 +21,26 @@
         },
         "ProcessCoverLetterRequest": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-52544e56617a5839515a-build.zip"
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-305a417a61444862384b-build.zip"
         },
         "RetrieveCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
           "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip"
+        },
+        "cligCustomMessage": {
+          "REDIRECTURL": "https://www.clig.ai",
+          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
+          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip"
         }
       },
       "storage": {
         "CoverLetters": {}
       },
       "auth": {
-        "clig": {}
+        "clig": {},
+        "userPoolGroups": {}
       },
       "api": {
         "clig314": {}
