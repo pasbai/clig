@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
+import { Amplify, Authenticator } from 'aws-amplify';
 // check if needed import { fetchAuthSession, getCurrentUser } from 'aws-amplify/auth';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
