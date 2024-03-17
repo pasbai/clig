@@ -38,10 +38,6 @@
       "storage": {
         "CoverLetters": {}
       },
-      "auth": {
-        "clig": {},
-        "userPoolGroups": {}
-      },
       "api": {
         "clig314": {}
       }
