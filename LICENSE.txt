@@ -1,0 +1,7 @@
+Copyright (c) 2024, Patrick Sackmann
+
+All rights reserved.
+
+This software and associated documentation files (the "Software") are the proprietary information of Patrick Sackmann and are confidential in nature. No part of the Software, including this documentation, may be copied, modified, distributed, reproduced, or transmitted in any form or by any means, without the prior written permission of Patrick Sackmann.
+
+For permissions beyond the scope of this license, write to contact@clig.ai.

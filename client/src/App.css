@@ -1,0 +1,182 @@
+/* Root variable definitions for easy theme management */
+:root {
+  --primary-color: #000000; /* Black for primary text and elements */
+  --secondary-color: #333333; /* Dark gray for body text to ease readability */
+  --background-color: #ffffff; /* White background for contrast and clarity */
+  --accent-color: #0056b3; /* Blue for interactive elements for a pop of color */
+  --error-color: #d9534f; /* Red for error messages */
+  --modal-background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for modals */
+}
+
+/* General App styling */
+.App {
+  text-align: center;
+  background-color: var(--background-color);
+  color: var(--primary-color);
+}
+
+.App-logo {
+  height: 250px;
+  margin: 10 px auto; /* Adjust for logo spacing if needed*/
+  pointer-events: none;
+}
+
+.App-link {
+  color: var(--accent-color);
+}
+
+.App-title {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+/* Additional App Components */
+.loading, .error {
+  margin: 20px 0;
+}
+
+.loading {
+  color: var(--accent-color);
+}
+
+.error {
+  color: var(--error-color);
+}
+
+.cover-letter {
+  background-color: var(--background-color);
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 4px;
+  max-width: 80%;
+  text-align: left;
+  color: var(--secondary-color);
+}
+
+.header {
+  position: absolute;
+  top: 10px ;
+  right: 0;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.registerButton {
+  padding: 0.5rem 1rem;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.description, .short-description, .full-description {
+  margin: 10px auto; /* Adjust if necessary for smaller screens */
+  padding: 0 15px;
+}
+
+.description h2, .short-description h2, .full-description h2 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.description p, .short-description p, .full-description p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.form-field { /* In LoginForm and RegistrationForm */
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  align-items: center; /* Center align items horizontally */
+  margin-bottom: 20px; /* Keep your existing margin */
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--modal-background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--background-color);
+  padding: 20px;
+  border-radius: 10px;
+  position: relative; /* Needed for absolute positioning of children */
+  padding-top: 40px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 95%;
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 80vh
+}
+
+.modal-close-button {
+  align-self: flex-end;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  color: var(--primary-color); /* Adjust based on your color scheme */
+  border: none;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.privacy-policy-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  color: var(--primary-color); /* Adjust based on your color scheme */
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 20px; /* Rounded corners for aesthetics */
+}
+
+.footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+}
+
+.footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.privacy-policy-content {
+  text-align: left;
+  padding: 20px;
+  max-width: 70vh;
+  max-height: 80vh;
+}
+
+.body-no-scroll {
+  overflow: hidden;
+}
+
+/* Responsive Design Adjustments for smaller screens */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+    padding: 15px;
+  }
+}

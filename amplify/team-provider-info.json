@@ -1,0 +1,15 @@
+{
+  "clig": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-clig-clig-194358-authRole",
+      "UnauthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-194358-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::041469882000:role/amplify-clig-clig-194358-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-clig-clig-194358-deployment",
+      "UnauthRoleName": "amplify-clig-clig-194358-unauthRole",
+      "StackName": "amplify-clig-clig-194358",
+      "StackId": "arn:aws:cloudformation:us-east-1:041469882000:stack/amplify-clig-clig-194358/51eadee0-e48e-11ee-9f70-0affc4c3d457",
+      "AmplifyAppId": "d2o9iss0agfyuo"
+    }
+  }
+}
