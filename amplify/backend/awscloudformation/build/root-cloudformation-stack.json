@@ -1,5 +1,5 @@
 {
-  "Description": "Root Stack for AWS Amplify CLI",
+  "Description": "Root Stack for AWS Amplify Console",
   "AWSTemplateFormatVersion": "2010-09-09",
   "Parameters": {
     "DeploymentBucketName": {
@@ -149,6 +149,53 @@
         },
         "RoleName": {
           "Ref": "UnauthRoleName"
+        }
+      }
+    },
+    "functionGenerateCoverLetter": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/GenerateCoverLetter-cloudformation-template.json",
+        "Parameters": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/GenerateCoverLetter-684e506e507374574c35-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functionProcessCoverLetterRequest": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
+        "Parameters": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-52544e56617a5839515a-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functionRetrieveCoverLetter": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/RetrieveCoverLetter-cloudformation-template.json",
+        "Parameters": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "storageCoverLetters": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/storage/CoverLetters-cloudformation-template.json",
+        "Parameters": {
+          "tableName": "CoverLetters",
+          "partitionKeyName": "userId",
+          "partitionKeyType": "S",
+          "sortKeyName": "coverLetterId",
+          "sortKeyType": "S",
+          "env": "clig"
         }
       }
     }

@@ -1,1 +1,75 @@
-{}
+{
+  "function": {
+    "GenerateCoverLetter": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "ProcessCoverLetterRequest": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "RetrieveCoverLetter": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_GenerateCoverLetter_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "GenerateCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_ProcessCoverLetterRequest_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ProcessCoverLetterRequest"
+        }
+      ]
+    },
+    "AMPLIFY_function_ProcessCoverLetterRequest_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "ProcessCoverLetterRequest"
+        }
+      ]
+    },
+    "AMPLIFY_function_RetrieveCoverLetter_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "RetrieveCoverLetter"
+        }
+      ]
+    },
+    "AMPLIFY_function_RetrieveCoverLetter_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "RetrieveCoverLetter"
+        }
+      ]
+    }
+  },
+  "storage": {
+    "CoverLetters": {
+      "providerPlugin": "awscloudformation",
+      "service": "DynamoDB"
+    }
+  }
+}

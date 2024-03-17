@@ -1,3 +1,10 @@
 {
-  "aws_project_region": "us-east-1"
+  "aws_project_region": "us-east-1",
+  "aws_dynamodb_all_tables_region": "us-east-1",
+  "aws_dynamodb_table_schemas": [
+    {
+      "tableName": "CoverLetters-clig",
+      "region": "us-east-1"
+    }
+  ]
 }

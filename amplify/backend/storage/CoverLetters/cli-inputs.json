@@ -1,0 +1,14 @@
+{
+  "resourceName": "CoverLetters",
+  "tableName": "CoverLetters",
+  "partitionKey": {
+    "fieldName": "userId",
+    "fieldType": "string"
+  },
+  "sortKey": {
+    "fieldName": "coverLetterId",
+    "fieldType": "string"
+  },
+  "gsi": [],
+  "triggerFunctions": []
+}
