@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Authenticator } from '@aws-amplify/ui-react';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
-import { fetchAuthSession, getCurrentUser } from 'aws-amplify/auth';
+import { Amplify, Auth } from 'aws-amplify';
+// check if needed import { fetchAuthSession, getCurrentUser } from 'aws-amplify/auth';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
@@ -21,8 +20,34 @@ const App = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
+  const [user, setUser] = useState(null);
 
-  // Add state to manage polling
+// Current user check
+useEffect(() => {
+  checkCurrentUser();
+}, []);
+
+const checkCurrentUser = async () => {
+  try {
+    const currentUser = await Auth.currentAuthenticatedUser();
+    setUser(currentUser);
+  } catch (error) {
+    console.log('Not signed in', error);
+    setUser(null);
+  }
+};
+
+const handleSignOut = async () => {
+  try {
+    await Auth.signOut();
+    setUser(null);
+    setShowModal(false); // Optionally close the modal on sign out
+  } catch (error) {
+    console.error('Error signing out: ', error);
+  }
+};
+
+// Add state to manage polling
   const [isPolling, setIsPolling] = useState(false);
   
   // Toggle expanded description
@@ -31,7 +56,11 @@ const App = () => {
   };
 
   // Function to handle form submission for cover letter generation
-  async function handleFormSubmit(formData) {
+  const handleFormSubmit = async (formData) => {
+    if (!user) {
+      setShowModal(true); // Show login/register modal if user is not logged in
+      return;
+    }
     setIsLoading(true);
     setError('');
     setCoverLetter('');
@@ -73,8 +102,7 @@ useEffect(() => {
         const session = await Auth.currentSession();
         const idToken = session.getIdToken().getJwtToken();
         
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter
-`, {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${idToken}`
@@ -119,23 +147,24 @@ useEffect(() => {
   };
 
   return (
-    <Authenticator>
-      {({ signOut, user }) => (
         <Router>
           <div className="App">
             <header className="header">
-                <button onClick={() => setShowModal(true)} className="registerButton">
-                  Login / Register
-                </button>
-            </header>
-
+              <button onClick={() => setShowModal(true)} className="registerButton">
+                Login / Register
+              </button>
+          </header>
           {showModal && (
             <Modal onClose={() => setShowModal(false)}>
-                  <div>
+              <Authenticator>
+                {({ signOut, user }) => (
+                  <>
                     <h1>Welcome, {user.username}</h1>
                     <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
-                    <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
-                  </div>
+                  </>
+                )}
+              </Authenticator>
+              <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
             </Modal>
           )}
 
@@ -186,8 +215,7 @@ useEffect(() => {
         )}
       </div>
     </Router>
-  )}
-    </Authenticator>
-  )};
+  );
+};
 
 export default App;
