@@ -3,14 +3,13 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-1",
-    "aws_dynamodb_all_tables_region": "us-east-1",
-    "aws_dynamodb_table_schemas": [
+    "aws_cloud_logic_custom": [
         {
-            "tableName": "CoverLetters-clig",
+            "name": "clig314",
+            "endpoint": "https://5eosma0fe0.execute-api.us-east-1.amazonaws.com/clig",
             "region": "us-east-1"
         }
     ],
-    "aws_cognito_identity_pool_id": "us-east-1:c9a3a666-70b0-4b29-96fa-717e896cfa44",
     "aws_cognito_region": "us-east-1",
     "aws_user_pools_id": "us-east-1_mySbfjC86",
     "aws_user_pools_web_client_id": "3m6u89cha6rkqcusjjoon0lhoo",
@@ -31,10 +30,10 @@ const awsmobile = {
     "aws_cognito_verification_mechanisms": [
         "EMAIL"
     ],
-    "aws_cloud_logic_custom": [
+    "aws_dynamodb_all_tables_region": "us-east-1",
+    "aws_dynamodb_table_schemas": [
         {
-            "name": "clig314",
-            "endpoint": "https://5eosma0fe0.execute-api.us-east-1.amazonaws.com/clig",
+            "tableName": "CoverLetters-clig",
             "region": "us-east-1"
         }
     ]

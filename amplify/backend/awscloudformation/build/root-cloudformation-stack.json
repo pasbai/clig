@@ -216,65 +216,35 @@
         "functioncligCustomMessage"
       ]
     },
-    "functionGenerateCoverLetter": {
+    "apiclig314": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/GenerateCoverLetter-cloudformation-template.json",
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/clig314-cloudformation-template.json",
         "Parameters": {
-          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-684e506e507374574c35-build.zip",
-          "env": "clig"
-        }
-      }
-    },
-    "functionProcessCoverLetterRequest": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
-        "Parameters": {
-          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-305a417a61444862384b-build.zip",
-          "env": "clig"
-        }
-      }
-    },
-    "functionRetrieveCoverLetter": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/RetrieveCoverLetter-cloudformation-template.json",
-        "Parameters": {
-          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip",
-          "env": "clig"
-        }
-      }
-    },
-    "functioncligCustomMessage": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/cligCustomMessage-cloudformation-template.json",
-        "Parameters": {
-          "modules": "verification-link",
-          "resourceName": "cligCustomMessage",
-          "REDIRECTURL": "https://www.clig.ai",
-          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
-          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
-          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip",
-          "env": "clig"
-        }
-      }
-    },
-    "storageCoverLetters": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/storage/CoverLetters-cloudformation-template.json",
-        "Parameters": {
-          "tableName": "CoverLetters",
-          "partitionKeyName": "userId",
-          "partitionKeyType": "S",
-          "sortKeyName": "coverLetterId",
-          "sortKeyType": "S",
+          "functionGenerateCoverLetterName": {
+            "Fn::GetAtt": [
+              "functionGenerateCoverLetter",
+              "Outputs.Name"
+            ]
+          },
+          "functionGenerateCoverLetterArn": {
+            "Fn::GetAtt": [
+              "functionGenerateCoverLetter",
+              "Outputs.Arn"
+            ]
+          },
+          "functionRetrieveCoverLetterName": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Name"
+            ]
+          },
+          "functionRetrieveCoverLetterArn": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Arn"
+            ]
+          },
           "env": "clig"
         }
       }
@@ -379,35 +349,65 @@
         }
       }
     },
-    "apiclig314": {
+    "functionGenerateCoverLetter": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/clig314-cloudformation-template.json",
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/GenerateCoverLetter-cloudformation-template.json",
         "Parameters": {
-          "functionGenerateCoverLetterName": {
-            "Fn::GetAtt": [
-              "functionGenerateCoverLetter",
-              "Outputs.Name"
-            ]
-          },
-          "functionGenerateCoverLetterArn": {
-            "Fn::GetAtt": [
-              "functionGenerateCoverLetter",
-              "Outputs.Arn"
-            ]
-          },
-          "functionRetrieveCoverLetterName": {
-            "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
-              "Outputs.Name"
-            ]
-          },
-          "functionRetrieveCoverLetterArn": {
-            "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
-              "Outputs.Arn"
-            ]
-          },
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/GenerateCoverLetter-684e506e507374574c35-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functionProcessCoverLetterRequest": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
+        "Parameters": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-305a417a61444862384b-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functionRetrieveCoverLetter": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/RetrieveCoverLetter-cloudformation-template.json",
+        "Parameters": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "functioncligCustomMessage": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/cligCustomMessage-cloudformation-template.json",
+        "Parameters": {
+          "modules": "verification-link",
+          "resourceName": "cligCustomMessage",
+          "REDIRECTURL": "https://www.clig.ai",
+          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
+          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip",
+          "env": "clig"
+        }
+      }
+    },
+    "storageCoverLetters": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/storage/CoverLetters-cloudformation-template.json",
+        "Parameters": {
+          "tableName": "CoverLetters",
+          "partitionKeyName": "userId",
+          "partitionKeyType": "S",
+          "sortKeyName": "coverLetterId",
+          "sortKeyType": "S",
           "env": "clig"
         }
       }
