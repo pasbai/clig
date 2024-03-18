@@ -4,14 +4,13 @@ import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
-import Auth from '@aws-amplify/auth';
 import { Authenticator } from '@aws-amplify/ui-react';
-import config from './aws-exports';
+import awsExports from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 
 
-Amplify.configure(config);
+Amplify.configure(awsExports);
 
 const App = () => {
   const [coverLetter, setCoverLetter] = useState('');
