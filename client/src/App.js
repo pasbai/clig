@@ -105,13 +105,14 @@ const App = () => {
 
     try {
       const session = await Auth.currentSession();
-      const idToken = session.getIdToken().getJwtToken();
-      
+      // const idToken = session.getIdToken().getJwtToken();
+      const authToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`,
+          'Authorization': `Bearer ${authToken}`,
         },
         body: JSON.stringify(formData),
       });
