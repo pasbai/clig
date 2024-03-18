@@ -36,14 +36,19 @@ const App = () => {
     setCoverLetter('');
 
     try {
+
       const session = await Auth.currentSession();
       const idToken = session.getIdToken().getJwtToken();
-      
+  
+      const userId = Auth.currentAuthenticatedUser().username;
+  
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`
+          'Authorization': `Bearer ${idToken}`,
+          'X-User-Id': userId  
+
         },
         body: JSON.stringify(formData),
       });
