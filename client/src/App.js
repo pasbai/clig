@@ -36,9 +36,6 @@ const App = () => {
     setCoverLetter('');
 
     try {
-        
-      const user = await Auth.currentAuthenticatedUser();
-      const userId = user.username;
 
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',

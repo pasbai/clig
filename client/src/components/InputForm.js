@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import './InputForm.css'; // Import your CSS file
-import { Amplify } from 'aws-amplify';
-import { Authenticator } from '@aws-amplify/ui-react';
 
 const InputForm = ({ onSubmit }) => {
   const [cvText, setCvText] = useState('');
