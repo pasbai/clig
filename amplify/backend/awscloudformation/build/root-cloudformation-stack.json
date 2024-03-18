@@ -206,20 +206,20 @@
         }
       }
     },
-    "authcligdac4f707": {
+    "authclig": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/cligdac4f707-cloudformation-template.json",
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/clig-cloudformation-template.json",
         "Parameters": {
-          "resourceNameTruncated": "cligdac4f707",
-          "userPoolName": "cligdac4f707_userpool_dac4f707",
+          "resourceNameTruncated": "clig8aff0a5e",
+          "userPoolName": "clig",
           "autoVerifiedAttributes": "email",
           "mfaConfiguration": "OFF",
           "mfaTypes": "SMS Text Message",
           "smsAuthenticationMessage": "Your authentication code is {####}",
           "smsVerificationMessage": "Your verification code is {####}",
           "emailVerificationSubject": "Welcome to clig.ai! Here is your verification code",
-          "emailVerificationMessage": "Welcome to clig.ai! Your verification code is {####}.",
+          "emailVerificationMessage": "Welcome to clig.ai, here is your verification code: {####}.",
           "defaultPasswordPolicy": true,
           "passwordPolicyMinLength": "8",
           "passwordPolicyCharacters": "Requires Lowercase,Requires Uppercase,Requires Numbers",
@@ -229,14 +229,16 @@
           "userpoolClientRefreshTokenValidity": "30",
           "userpoolClientWriteAttributes": "email",
           "userpoolClientReadAttributes": "email",
-          "userpoolClientLambdaRole": "cligdadac4f707_userpoolclient_lambda_role",
-          "userpoolClientSetAttributes": false,
-          "sharedId": "dac4f707",
-          "resourceName": "cligdac4f707",
+          "userpoolClientLambdaRole": "clig8aff0a5e_userpoolclient_lambda_role",
+          "userpoolClientSetAttributes": true,
+          "sharedId": "8aff0a5e",
+          "resourceName": "clig",
           "authSelections": "userPoolOnly",
           "useDefault": "manual",
-          "usernameAttributes": "email",
+          "userPoolGroups": false,
+          "adminQueries": false,
           "triggers": "{}",
+          "hostedUI": false,
           "userPoolGroupList": "",
           "serviceName": "Cognito",
           "usernameCaseSensitive": false,
@@ -255,14 +257,6 @@
           },
           "breakCircularDependency": true,
           "dependsOn": "",
-          "userPoolGroups": false,
-          "adminQueries": false,
-          "hostedUI": false,
-          "parentStack": {
-            "Ref": "AWS::StackId"
-          },
-          "permissions": "",
-          "authProviders": "",
           "env": "clig"
         }
       }

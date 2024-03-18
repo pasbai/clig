@@ -24,7 +24,7 @@
     }
   },
   "auth": {
-    "cligdac4f707": {
+    "clig": {
       "customAuth": false,
       "dependsOn": [],
       "frontendAuthConfig": {
@@ -44,9 +44,7 @@
           "EMAIL"
         ],
         "socialProviders": [],
-        "usernameAttributes": [
-          "EMAIL"
-        ],
+        "usernameAttributes": [],
         "verificationMechanisms": [
           "EMAIL"
         ]
