@@ -134,7 +134,7 @@ useEffect(() => {
               <Authenticator>
                 {({ signOut, user }) => (
                   <>
-                    <h1>Welcome, {user.signInDetails}</h1>
+                    <h1>Welcome, {user.username}</h1>
                     <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
                   </>
                 )}

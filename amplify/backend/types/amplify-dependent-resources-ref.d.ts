@@ -10,8 +10,6 @@ export type AmplifyDependentResourcesAttributes = {
     "cligdac4f707": {
       "AppClientID": "string",
       "AppClientIDWeb": "string",
-      "IdentityPoolId": "string",
-      "IdentityPoolName": "string",
       "UserPoolArn": "string",
       "UserPoolId": "string",
       "UserPoolName": "string"
