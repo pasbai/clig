@@ -118,8 +118,8 @@
   position: relative; /* Needed for absolute positioning of children */
   padding-top: 40px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 95%;
-  max-width: 500px;
+  width: 80vh;
+  max-width: 80vh;
   margin: auto;
   display: flex;
   flex-direction: column;
