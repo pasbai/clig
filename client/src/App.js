@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
+import { Amplify, Auth } from 'aws-amplify';
 import { Authenticator } from '@aws-amplify/ui-react';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
@@ -36,12 +36,12 @@ const App = () => {
     setCoverLetter('');
 
     try {
-
       const session = await Auth.currentSession();
       const idToken = session.getIdToken().getJwtToken();
   
-      const userId = Auth.currentAuthenticatedUser().username;
-  
+      const user = await Auth.currentAuthenticatedUser();
+      const userId = user.username;
+
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
         headers: {
