@@ -246,9 +246,9 @@
         "Parameters": {
           "modules": "verification-link",
           "resourceName": "cligCustomMessage",
-          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
-          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
           "REDIRECTURL": "https://www.clig.ai",
+          "EMAILSUBJECT": "Welcome to clig.ai, please confirm your account!",
+          "EMAILMESSAGE": "Welcome to clig.ai! Please confirm your email address by clicking the link below. This helps us ensure that we have the correct email for you and enhances the security of your account. Thank you for joining us on this journey towards crafting standout cover letters effortlessly.",
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
           "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip",
           "env": "clig"
