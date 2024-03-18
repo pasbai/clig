@@ -6,7 +6,6 @@ import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 import { Authenticator } from '@aws-amplify/ui-react';
 import config from './amplifyconfiguration.json';
-import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 
