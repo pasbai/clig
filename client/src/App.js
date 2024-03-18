@@ -22,31 +22,6 @@ const App = () => {
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [user, setUser] = useState(null);
 
-// Current user check
-useEffect(() => {
-  checkCurrentUser();
-}, []);
-
-const checkCurrentUser = async () => {
-  try {
-    const currentUser = await Auth.currentAuthenticatedUser();
-    setUser(currentUser);
-  } catch (error) {
-    console.log('Not signed in', error);
-    setUser(null);
-  }
-};
-
-const handleSignOut = async () => {
-  try {
-    await Auth.signOut();
-    setUser(null);
-    setShowModal(false); // Optionally close the modal on sign out
-  } catch (error) {
-    console.error('Error signing out: ', error);
-  }
-};
-
 // Add state to manage polling
   const [isPolling, setIsPolling] = useState(false);
   
@@ -159,7 +134,7 @@ useEffect(() => {
               <Authenticator>
                 {({ signOut, user }) => (
                   <>
-                    <h1>Welcome, {user.username}</h1>
+                    <h1>Welcome, {email}</h1>
                     <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
                   </>
                 )}
