@@ -42,7 +42,8 @@
         "clig314": {}
       },
       "auth": {
-        "clig": {}
+        "clig": {},
+        "userPoolGroups": {}
       }
     }
   }

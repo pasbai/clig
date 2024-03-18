@@ -206,6 +206,100 @@
         }
       }
     },
+    "authuserPoolGroups": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/userPoolGroups-cloudformation-template.json",
+        "Parameters": {
+          "AuthRoleArn": {
+            "Fn::GetAtt": [
+              "AuthRole",
+              "Arn"
+            ]
+          },
+          "UnauthRoleArn": {
+            "Fn::GetAtt": [
+              "UnauthRole",
+              "Arn"
+            ]
+          },
+          "authcligUserPoolId": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.UserPoolId"
+            ]
+          },
+          "authcligAppClientIDWeb": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.AppClientIDWeb"
+            ]
+          },
+          "authcligAppClientID": {
+            "Fn::GetAtt": [
+              "authclig",
+              "Outputs.AppClientID"
+            ]
+          },
+          "env": "clig"
+        }
+      }
+    },
+    "authclig": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/clig-cloudformation-template.json",
+        "Parameters": {
+          "resourceNameTruncated": "clig0e69b794",
+          "userPoolName": "clig0e69b794_userpool_0e69b794",
+          "autoVerifiedAttributes": "email",
+          "mfaConfiguration": "OFF",
+          "mfaTypes": "SMS Text Message",
+          "smsAuthenticationMessage": "Your authentication code is {####}",
+          "smsVerificationMessage": "Your verification code is {####}",
+          "emailVerificationSubject": "Welcome to clig.ai! Here is your verification code",
+          "emailVerificationMessage": "Welcome to clig.ai! Your verification code is {####}.",
+          "defaultPasswordPolicy": false,
+          "passwordPolicyMinLength": 8,
+          "passwordPolicyCharacters": "",
+          "requiredAttributes": "email",
+          "aliasAttributes": "",
+          "userpoolClientGenerateSecret": false,
+          "userpoolClientRefreshTokenValidity": "30",
+          "userpoolClientWriteAttributes": "email",
+          "userpoolClientReadAttributes": "email",
+          "userpoolClientLambdaRole": "clig0e69b794_userpoolclient_lambda_role",
+          "userpoolClientSetAttributes": true,
+          "sharedId": "0e69b794",
+          "resourceName": "clig",
+          "authSelections": "userPoolOnly",
+          "useDefault": "manual",
+          "userPoolGroups": true,
+          "adminQueries": false,
+          "triggers": "{}",
+          "hostedUI": false,
+          "userPoolGroupList": "clig",
+          "serviceName": "Cognito",
+          "usernameCaseSensitive": false,
+          "useEnabledMfas": true,
+          "authRoleArn": {
+            "Fn::GetAtt": [
+              "AuthRole",
+              "Arn"
+            ]
+          },
+          "unauthRoleArn": {
+            "Fn::GetAtt": [
+              "UnauthRole",
+              "Arn"
+            ]
+          },
+          "breakCircularDependency": true,
+          "dependsOn": "",
+          "env": "clig"
+        }
+      }
+    },
     "functionGenerateCoverLetter": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
