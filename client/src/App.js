@@ -3,17 +3,17 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
+import { Amplify, Auth } from 'aws-amplify';
 import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
 import awsExports from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { fetchAuthSession } from 'aws-amplify/auth';
 
-
 Amplify.configure(awsExports);
 
 const App = () => {
+  const [user, setUser] = useState(null);
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -52,46 +52,84 @@ const App = () => {
     }
   }
   
-  // Function to handle form submission for cover letter generation
-  const handleFormSubmit = async (formData) => {
+  // Check user log in
+  useEffect(() => {
+    checkUser();
+  }, []);
+
+  async function checkUser() {
+    try {
+      const userData = await Auth.currentAuthenticatedUser();
+      setUser(userData);
+    } catch {
+      setUser(null);
+    }
+  }
+
+  const handleSignOut = async () => {
+    try {
+      await Auth.signOut();
+      setUser(null);
+      setShowModal(false);
+    } catch (error) {
+      console.error('Error signing out: ', error);
+    }
+  };
+
+  // Placeholder for handling payment and cover letter generation
+  const handlePaymentAndGenerateCoverLetter = async (formData) => {
+    if (!user) {
+      setShowModal(true); // Show login/register modal if not logged in
+      return;
+    }
+    // Placeholder for payment integration logic
+    // Assume payment was successful for demonstration purposes
+    const hasPaid = true; // Dynamically verify this based on your payment flow
+    
+    if (hasPaid) {
+      generateCoverLetter(formData);
+    } else {
+      // Handle payment requirement (e.g., show payment modal)
+    }
+  };
+
+  // Adapted from your provided code for generating a cover letter
+  const generateCoverLetter = async (formData) => {
     setIsLoading(true);
     setError('');
     setCoverLetter('');
-  
+
     try {
-      // Fetch the current session and extract tokens correctly
-      const sessionInfo = await fetchAuthSession();
-      const idToken = sessionInfo?.idToken?.jwtToken; // Correctly accessing the JWT token
-  
-      if (!idToken) {
-        throw new Error("User session is not available.");
-      }
-  
+      const session = await Auth.currentSession();
+      const idToken = session.getIdToken().getJwtToken();
+      
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`, // Correctly using the JWT token
+          'Authorization': `Bearer ${idToken}`,
         },
         body: JSON.stringify(formData),
       });
-  
+
       if (response.status === 202) {
         // Response indicates request is accepted and being processed, start polling
         setIsPolling(true);
-      } else if (!response.ok) {
-        // Handle other non-ok responses
+      } else if (response.ok) {
+        // Direct response handling
+        const result = await response.json();
+        setCoverLetter(result.coverLetter);
+      } else {
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
       }
-    } catch (error) {
-      console.error('Error:', error);
-      setError(error.message || 'An unexpected error occurred.');
-    } finally {
-      setIsLoading(false);
-    }
+      } catch (error) {
+        console.error('Error:', error);
+        setError(error.message || 'An unexpected error occurred.');
+      } finally {
+        setIsLoading(false);
+      }
   };
-  
 
 // Polling for cover letter retrieval
 useEffect(() => {
@@ -159,10 +197,13 @@ useEffect(() => {
         <Router>
           <div className="App">
             <header className="header">
-              <button onClick={() => setShowModal(true)} className="registerButton">
-                Login / Register
-              </button>
-          </header>
+            {user ? (
+            <button onClick={handleSignOut} className="registerButton">Sign Out</button>
+          ) : (
+            <button onClick={() => setShowModal(true)} className="registerButton">Login / Register</button>
+          )}
+        </header>
+
           {showModal && (
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
@@ -196,9 +237,9 @@ useEffect(() => {
       )}
     </div>
 
-        <Routes>
-          <Route path="/" element={<InputForm onSubmit={handleFormSubmit} />} /> 
-        </Routes>
+      <Routes>
+        <Route path="/" element={<InputForm onSubmit={handlePaymentAndGenerateCoverLetter} />} />
+      </Routes>
 
         {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
