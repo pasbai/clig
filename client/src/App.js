@@ -112,7 +112,7 @@ const App = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${authToken}`,
+          'Authorization': `${session}.getIdToken().getJwtToken()`,
         },
         body: JSON.stringify(formData),
       });
