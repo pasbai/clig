@@ -4,8 +4,7 @@ import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
-import { Auth } from '@aws-amplify/auth';
-import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
+import { Authenticator } from '@aws-amplify/ui-react';
 import config from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
@@ -21,26 +20,6 @@ const App = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
-  const [user, setUser] = useState(null);
-  
-    // useEffect hook to run the checkCurrentUser function when the component mounts
-    useEffect(() => {
-      checkCurrentUser();
-    }, []); // The empty dependency array ensures this effect runs once after the initial render
-
-    // Function to check for the current authenticated user
-    const checkCurrentUser = async () => {
-      try {
-        // Attempt to retrieve the currently authenticated user
-        const currentUser = await Auth.currentAuthenticatedUser();
-        // If successful, update the user state with the retrieved user
-        setUser(currentUser);
-      } catch (error) {
-        // If no authenticated user is found or another error occurs, log the error and set the user state to null
-        console.log('No current user:', error);
-        setUser(null);
-      }
-    };
   
 // Add state to manage polling
   const [isPolling, setIsPolling] = useState(false);
@@ -52,10 +31,6 @@ const App = () => {
 
   // Function to handle form submission for cover letter generation
   const handleFormSubmit = async (formData) => {
-    if (!user) {
-      setShowModal(true);
-      return;
-    }
     setIsLoading(true);
     setError('');
     setCoverLetter('');
@@ -213,5 +188,4 @@ useEffect(() => {
   );
 };
 
-export default withAuthenticator(App, { includeGreetings: true });
-// export default App;
+export default App;
