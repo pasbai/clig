@@ -104,6 +104,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
+      const AuthModule = await import('aws-amplify').then(module => module.Auth);
       const session = await Auth.currentSession();
       // const idToken = session.getIdToken().getJwtToken();
       const authToken = (await fetchAuthSession()).tokens?.idToken?.toString();
