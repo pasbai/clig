@@ -4,10 +4,11 @@ import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
-import { Authenticator } from '@aws-amplify/ui-react';
+import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
 import awsExports from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import { fetchAuthSession } from 'aws-amplify/auth';
 
 
 Amplify.configure(awsExports);
@@ -28,26 +29,53 @@ const App = () => {
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
+  
 
+  // Current session
+  async function currentSession() {
+    try {
+      const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  async function fetchUserId() {
+    try {
+      const sessionInfo = await fetchAuthSession();
+      const userId = sessionInfo.userSub; // This is the Cognito User Pool user's unique identifier
+      console.log(`User ID: ${userId}`);
+      return userId;
+    } catch (error) {
+      console.error("Error fetching user ID:", error);
+      return null;
+    }
+  }
+  
   // Function to handle form submission for cover letter generation
   const handleFormSubmit = async (formData) => {
     setIsLoading(true);
     setError('');
     setCoverLetter('');
-
+  
     try {
-
+      // Fetch the current session and extract tokens correctly
+      const sessionInfo = await fetchAuthSession();
+      const idToken = sessionInfo?.idToken?.jwtToken; // Correctly accessing the JWT token
+  
+      if (!idToken) {
+        throw new Error("User session is not available.");
+      }
+  
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`,
-          'X-User-Id': userId  
-
+          'Authorization': `Bearer ${idToken}`, // Correctly using the JWT token
         },
         body: JSON.stringify(formData),
       });
-      
+  
       if (response.status === 202) {
         // Response indicates request is accepted and being processed, start polling
         setIsPolling(true);
@@ -62,26 +90,32 @@ const App = () => {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
+  
 
 // Polling for cover letter retrieval
 useEffect(() => {
+  let isMounted = true; // To avoid setting state on an unmounted component
+
   if (isPolling) {
     const intervalId = setInterval(async () => {
       try {
-        const session = await Auth.currentSession();
-        const idToken = session.getIdToken().getJwtToken();
-        
+        const sessionInfo = await fetchAuthSession();
+        const { idToken } = sessionInfo.tokens ?? {};
+        if (!idToken || !isMounted) {
+          throw new Error("User session or token is not available.");
+        }
+
         const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
           method: 'GET',
           headers: {
-            'Authorization': `Bearer ${idToken}`
+            'Authorization': `Bearer ${idToken.jwtToken}` // Use the JWT token
           },
         });
 
         if (response.ok) {
           const { coverLetter } = await response.json();
-          if (coverLetter) {
+          if (coverLetter && isMounted) {
             setCoverLetter(coverLetter);
             setIsPolling(false); // Stop polling once cover letter is retrieved
           }
@@ -91,11 +125,16 @@ useEffect(() => {
         }
       } catch (error) {
         console.error('Polling error:', error);
-        setIsPolling(false); // Stop polling on error
+        if (isMounted) {
+          setIsPolling(false); // Stop polling on error
+        }
       }
     }, 5000); // Adjust polling interval as needed
 
-    return () => clearInterval(intervalId); // Cleanup interval on component unmount or polling stop
+    return () => {
+      isMounted = false;
+      clearInterval(intervalId); // Cleanup interval on component unmount or polling stop
+    };
   }
 }, [isPolling]);
 
