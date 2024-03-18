@@ -239,7 +239,7 @@
           "adminQueries": false,
           "triggers": "{}",
           "hostedUI": false,
-          "userPoolGroupList": "clig",
+          "userPoolGroupList": "",
           "serviceName": "Cognito",
           "usernameCaseSensitive": false,
           "useEnabledMfas": true,
@@ -257,45 +257,6 @@
           },
           "breakCircularDependency": true,
           "dependsOn": "",
-          "env": "clig"
-        }
-      }
-    },
-    "authuserPoolGroups": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/auth/userPoolGroups-cloudformation-template.json",
-        "Parameters": {
-          "AuthRoleArn": {
-            "Fn::GetAtt": [
-              "AuthRole",
-              "Arn"
-            ]
-          },
-          "UnauthRoleArn": {
-            "Fn::GetAtt": [
-              "UnauthRole",
-              "Arn"
-            ]
-          },
-          "authcligUserPoolId": {
-            "Fn::GetAtt": [
-              "authclig",
-              "Outputs.UserPoolId"
-            ]
-          },
-          "authcligAppClientIDWeb": {
-            "Fn::GetAtt": [
-              "authclig",
-              "Outputs.AppClientIDWeb"
-            ]
-          },
-          "authcligAppClientID": {
-            "Fn::GetAtt": [
-              "authclig",
-              "Outputs.AppClientID"
-            ]
-          },
           "env": "clig"
         }
       }
