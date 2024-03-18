@@ -11,8 +11,8 @@ const awsmobile = {
         }
     ],
     "aws_cognito_region": "us-east-1",
-    "aws_user_pools_id": "us-east-1_OAd7ZdSJb",
-    "aws_user_pools_web_client_id": "22u2od74ii9r41gdpgv2n01lr4",
+    "aws_user_pools_id": "us-east-1_K7UQgRWDD",
+    "aws_user_pools_web_client_id": "bgg2eragit5qm2fjdfdo1a679",
     "oauth": {},
     "aws_cognito_username_attributes": [],
     "aws_cognito_social_providers": [],
@@ -24,8 +24,12 @@ const awsmobile = {
         "SMS"
     ],
     "aws_cognito_password_protection_settings": {
-        "passwordPolicyMinLength": 8,
-        "passwordPolicyCharacters": []
+        "passwordPolicyMinLength": "8",
+        "passwordPolicyCharacters": [
+            "REQUIRES_LOWERCASE",
+            "REQUIRES_UPPERCASE",
+            "REQUIRES_NUMBERS"
+        ]
     },
     "aws_cognito_verification_mechanisms": [
         "EMAIL"
