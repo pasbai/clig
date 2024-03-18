@@ -77,23 +77,26 @@ const App = () => {
     }
   };
 
-  // Placeholder for handling payment and cover letter generation
-  const handlePaymentAndGenerateCoverLetter = async (formData) => {
-    if (!user) {
-      setShowModal(true); // Show login/register modal if not logged in
-      return;
-    }
-    // Placeholder for payment integration logic
-    // Assume payment was successful for demonstration purposes
-    const hasPaid = true; // Dynamically verify this based on your payment flow
+  // // Placeholder for handling payment and cover letter generation
+  // const handlePaymentAndGenerateCoverLetter = async (formData) => {
+  //   if (!user) {
+  //     setShowModal(true); // Show login/register modal if not logged in
+  //     return;
+  //   }
+  //   // Placeholder for payment integration logic
+  //   // Assume payment was successful for demonstration purposes
+  //   const hasPaid = true; // Dynamically verify this based on your payment flow
     
-    if (hasPaid) {
-      generateCoverLetter(formData);
-    } else {
-      // Handle payment requirement (e.g., show payment modal)
-    }
+  //   if (hasPaid) {
+  //     generateCoverLetter(formData);
+  //   } else {
+  //     // Handle payment requirement (e.g., show payment modal)
+  //   }
+  // };
+  const handlePaymentAndGenerateCoverLetter = async (formData) => {
+    // Directly generate the cover letter without checking for payment
+    generateCoverLetter(formData);
   };
-
   // Adapted from your provided code for generating a cover letter
   const generateCoverLetter = async (formData) => {
     setIsLoading(true);
