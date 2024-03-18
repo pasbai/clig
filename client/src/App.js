@@ -36,9 +36,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const session = await Auth.currentSession();
-      const idToken = session.getIdToken().getJwtToken();
-  
+        
       const user = await Auth.currentAuthenticatedUser();
       const userId = user.username;
 
