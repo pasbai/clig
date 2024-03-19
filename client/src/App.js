@@ -114,7 +114,7 @@ const App = () => {
           'Content-Type': 'application/json',
           'Authorization': idToken,
         },
-        credentials: 'include',
+        Credentials: 'include',
         body: JSON.stringify(formData),
       });
 
@@ -244,7 +244,7 @@ useEffect(() => {
     </div>
 
       <Routes>
-        <Route path="/" element={<InputForm onSubmit={handlePaymentAndGenerateCoverLetter} />} />
+        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} />} />
       </Routes>
 
         {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
