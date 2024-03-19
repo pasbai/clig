@@ -57,15 +57,15 @@ const App = () => {
     checkUser();
   }, []);
 
-  async function checkUser() {
-    try {
-      const AuthModule = await import('aws-amplify').then(module => module.Auth);
-      const userData = await Auth.currentAuthenticatedUser();
-      setUser(userData);
-    } catch {
-      setUser(null);
-    }
-  }
+  // async function checkUser() {
+  //   try {
+  //     const AuthModule = await import('aws-amplify').then(module => module.Auth);
+  //     const userData = await Auth?.currentAuthenticatedUser?();
+  //     setUser(userData);
+  //   } catch {
+  //     setUser(null);
+  //   }
+  // }
 
   const handleSignOut = async () => {
     try {
@@ -104,8 +104,8 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const AuthModule = await import('aws-amplify').then(module => module.Auth);
-      const session = await AuthModule.Auth.currentSession();
+      // const AuthModule = await import('aws-amplify').then(module => module.Auth);
+      // const session = await AuthModule.Auth.currentSession();
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
