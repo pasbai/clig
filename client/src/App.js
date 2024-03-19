@@ -104,10 +104,10 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      const AuthModule = await import('aws-amplify').then(module => module.Auth);
-      const session = await AuthModule.Auth.currentSession();
-      // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-      const idToken = currentSession.getIdToken().getJwtToken();
+      // const AuthModule = await import('aws-amplify').then(module => module.Auth);
+      // const session = await AuthModule.Auth.currentSession();
+      const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+      // const idToken = currentSession.getIdToken().getJwtToken();
 
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
