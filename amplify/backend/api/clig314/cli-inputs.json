@@ -1,16 +1,6 @@
 {
   "version": 1,
   "paths": {
-    "/generate-cover-letter": {
-      "name": "/generate-cover-letter",
-      "lambdaFunction": "GenerateCoverLetter",
-      "permissions": {
-        "setting": "private",
-        "auth": [
-          "create"
-        ]
-      }
-    },
     "/retrieve-cover-letter": {
       "name": "/retrieve-cover-letter",
       "lambdaFunction": "RetrieveCoverLetter",
@@ -18,6 +8,18 @@
         "setting": "private",
         "auth": [
           "read"
+        ]
+      }
+    },
+    "/generate-cover-letter": {
+      "name": "/generate-cover-letter",
+      "lambdaFunction": "GenerateCoverLetter",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create",
+          "read",
+          "update"
         ]
       }
     }

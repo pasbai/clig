@@ -8,7 +8,7 @@
             "Arn"
           ],
           "category": "function",
-          "resourceName": "GenerateCoverLetter"
+          "resourceName": "RetrieveCoverLetter"
         },
         {
           "attributes": [
@@ -16,7 +16,7 @@
             "Arn"
           ],
           "category": "function",
-          "resourceName": "RetrieveCoverLetter"
+          "resourceName": "GenerateCoverLetter"
         }
       ],
       "providerPlugin": "awscloudformation",

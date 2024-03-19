@@ -10,6 +10,7 @@ const awsmobile = {
             "region": "us-east-1"
         }
     ],
+    "aws_cognito_identity_pool_id": "us-east-1:264bf11a-4d7b-4f51-bca5-dbc358679295",
     "aws_cognito_region": "us-east-1",
     "aws_user_pools_id": "us-east-1_K7UQgRWDD",
     "aws_user_pools_web_client_id": "bgg2eragit5qm2fjdfdo1a679",
