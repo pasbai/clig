@@ -114,6 +114,7 @@ const App = () => {
           'Content-Type': 'application/json',
           'Authorization': idToken,
         },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
