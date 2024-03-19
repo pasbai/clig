@@ -52,10 +52,10 @@ const App = () => {
     }
   }
   
-  // Check user log in
-  useEffect(() => {
-    checkUser();
-  }, []);
+  // // Check user log in
+  // useEffect(() => {
+  //   checkUser();
+  // }, []);
 
   // async function checkUser() {
   //   try {
