@@ -7,7 +7,7 @@ const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "u
 
 exports.handler = async (event) => {
     const userId = event.requestContext.authorizer.claims.sub;
-    const tableName = getEnvVariable("TABLE_NAME");
+    const tableName = process.env.TABLE_NAME;
 
     const params = {
         TableName: tableName,
