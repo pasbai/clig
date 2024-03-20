@@ -9,7 +9,7 @@ exports.handler = async (event) => {
 
     // Asynchronously invoke ProcessCoverLetterRequest Lambda function
     const params = {
-        FunctionName: 'ProcessCoverLetterRequest-clig',
+        FunctionName: process.env.FUNCTION_ARN,
         InvocationType: 'Event', // Asynchronous invocation
         Payload: payload,
     };
