@@ -119,7 +119,7 @@ const App = () => {
     try {
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
+      const response = await fetch(`https://5eosma0fe0.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -148,7 +148,7 @@ const App = () => {
       }
   };
 
-  
+
 // Fetch cover letter
 useEffect(() => {
   // Define the function to fetch the cover letter
@@ -159,7 +159,7 @@ useEffect(() => {
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
       
       // Make the request to retrieve the cover letter
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
+      const response = await fetch(`https://5eosma0fe0.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${idToken}`,
