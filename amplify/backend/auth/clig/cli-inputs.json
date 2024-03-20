@@ -1,6 +1,8 @@
 {
   "version": "1",
   "cognitoConfig": {
+    "identityPoolName": "clig_identitypool_55b17960",
+    "allowUnauthenticatedIdentities": false,
     "resourceNameTruncated": "clig09876459",
     "userPoolName": "clig",
     "autoVerifiedAttributes": [
@@ -38,7 +40,7 @@
     "userpoolClientSetAttributes": true,
     "sharedId": "09876459",
     "resourceName": "clig",
-    "authSelections": "userPoolOnly",
+    "authSelections": "identityPoolAndUserPool",
     "useDefault": "manual",
     "userPoolGroups": false,
     "adminQueries": false,
