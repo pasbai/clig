@@ -148,42 +148,58 @@ const App = () => {
       }
   };
 
+  
 // Fetch cover letter
-const fetchCoverLetter = async () => {
-  setIsLoading(true);
-  try {
-    const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-    // const accessToken = (await fetchAuthSession()).tokens?.accessToken.toString();
-    
-    const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${idToken}`,
-      },
-      credentials: 'include',
-      body: JSON.stringify(formData),
-    });
-
-    if (!response.ok) throw new Error('Failed to fetch the cover letter');
-    const data = await response.json();
-    setCoverLetter(data.coverLetter); // Adjust according to actual API response
-    setIsPolling(false);
-  } catch (err) {
-    setError('Failed to retrieve the cover letter. Please try again.');
-  } finally {
-    setIsLoading(false);
-  }
-};
-
-// Polling mechanism to check if the cover letter is ready
 useEffect(() => {
+  // Define the function to fetch the cover letter
+  const fetchCoverLetter = async () => {
+    setIsLoading(true); // Start loading
+    try {
+      // Attempt to retrieve the user's ID token for authentication
+      const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+      
+      // Make the request to retrieve the cover letter
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${idToken}`,
+        },
+      });
+
+      // If the response is not okay, throw an error
+      if (!response.ok) throw new Error('Failed to fetch the cover letter');
+
+      // Parse the response data
+      const data = await response.json();
+
+      // If data exists and contains the cover letter content, update state
+      if(data && data.content){
+        setCoverLetter(data.content); // Update the cover letter state
+        setIsPolling(false); // Stop polling as the cover letter has been retrieved
+      } else {
+        // Log or handle the case where no cover letter is found yet
+        console.log('Still waiting for the cover letter...');
+      }
+    } catch (err) {
+      // Log the error and update state to reflect the error condition
+      console.error('Error fetching cover letter:', err);
+      setError('Failed to retrieve the cover letter. Please try again.');
+      setIsPolling(false); // Consider stopping polling on error
+    } finally {
+      setIsLoading(false); // Stop loading irrespective of the outcome
+    }
+  };
+
+  // Set up the polling mechanism if polling is enabled
   let interval = null;
   if (isPolling) {
     interval = setInterval(fetchCoverLetter, 5000); // Check every 5 seconds
   }
-  return () => interval && clearInterval(interval);
-}, [isPolling]);
+
+  // Clean up function to clear the interval when the component unmounts or polling stops
+  return () => clearInterval(interval);
+}, [isPolling]); // Depend on isPolling to restart the effect if polling status changes
+
 
   // Copy cover letter to clipboard maybe convert to function?
   const copyToClipboard = text => {
