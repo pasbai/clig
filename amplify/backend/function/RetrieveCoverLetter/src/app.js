@@ -1,6 +1,5 @@
 const { DynamoDBClient, QueryCommand } = require("@aws-sdk/client-dynamodb");
 const { unmarshall } = require("@aws-sdk/util-dynamodb");
-const { getEnvVariable } = require("./utils"); // Assume a utility function to safely fetch env variables
 
 // Initialize DynamoDB Client
 const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "us-east-1" });
