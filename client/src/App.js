@@ -117,10 +117,7 @@ const App = () => {
     setCoverLetter('');
 
     try {
-      // const AuthModule = await import('aws-amplify').then(module => module.Auth);
-      // const session = await AuthModule.Auth.currentSession();
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-      // const idToken = currentSession.getIdToken().getJwtToken();
 
       const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
         method: 'POST',
@@ -151,15 +148,13 @@ const App = () => {
       }
   };
 
-// // Polling for cover letter retrieval
-// useEffect(() => {
-//   let isMounted = true; // To avoid setting state on an unmounted component
 // Fetch cover letter
 const fetchCoverLetter = async () => {
   setIsLoading(true);
   try {
     const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-
+    // const accessToken = (await fetchAuthSession()).tokens?.accessToken.toString();
+    
     const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
       method: 'GET',
       headers: {
