@@ -1,8 +1,6 @@
 {
   "version": "1",
   "cognitoConfig": {
-    "identityPoolName": "clig_identitypool_f55057f5",
-    "allowUnauthenticatedIdentities": false,
     "resourceNameTruncated": "clig09876459",
     "userPoolName": "clig",
     "autoVerifiedAttributes": [
@@ -33,13 +31,14 @@
       "email"
     ],
     "userpoolClientReadAttributes": [
-      "email"
+      "email",
+      "email_verified"
     ],
     "userpoolClientLambdaRole": "clig09876459_userpoolclient_lambda_role",
-    "userpoolClientSetAttributes": false,
+    "userpoolClientSetAttributes": true,
     "sharedId": "09876459",
     "resourceName": "clig",
-    "authSelections": "identityPoolAndUserPool",
+    "authSelections": "userPoolOnly",
     "useDefault": "manual",
     "userPoolGroups": false,
     "adminQueries": false,
@@ -62,6 +61,11 @@
       ]
     },
     "breakCircularDependency": true,
-    "dependsOn": []
+    "dependsOn": [],
+    "authProviders": [],
+    "parentStack": {
+      "Ref": "AWS::StackId"
+    },
+    "permissions": []
   }
 }
