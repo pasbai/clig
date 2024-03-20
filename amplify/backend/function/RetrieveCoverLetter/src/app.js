@@ -1,38 +1,37 @@
-/*
-Copyright 2017 - 2017 Amazon.com, Inc. or its affiliates. All Rights Reserved.
-Licensed under the Apache License, Version 2.0 (the "License"). You may not use this file except in compliance with the License. A copy of the License is located at
-    http://aws.amazon.com/apache2.0/
-or in the "license" file accompanying this file. This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and limitations under the License.
-*/
+const { DynamoDBClient, QueryCommand } = require("@aws-sdk/client-dynamodb");
+const { unmarshall } = require("@aws-sdk/util-dynamodb");
+const { getEnvVariable } = require("./utils"); // Assume a utility function to safely fetch env variables
 
-
-
-
-const AWS = require('aws-sdk');
-const docClient = new AWS.DynamoDB.DocumentClient();
+// Initialize DynamoDB Client
+const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "us-east-1" });
 
 exports.handler = async (event) => {
     const userId = event.requestContext.authorizer.claims.sub;
-    const tableName = process.env.TABLE_NAME;
+    const tableName = getEnvVariable("TABLE_NAME");
 
     const params = {
         TableName: tableName,
-        KeyConditionExpression: 'userId = :userId',
-        ExpressionAttributeValues: { ':userId': userId }
+        KeyConditionExpression: "userId = :userId",
+        ExpressionAttributeValues: {
+            ":userId": { S: userId },
+        },
     };
 
     try {
-        const data = await docClient.query(params).promise();
+        const { Items } = await dynamoDBClient.send(new QueryCommand(params));
+        const coverLetters = Items.map(item => unmarshall(item));
+
         return {
             statusCode: 200,
-            body: JSON.stringify(data.Items),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(coverLetters),
         };
-    } catch (err) {
-        console.error(err);
+    } catch (error) {
+        console.error("Error querying DynamoDB:", error);
         return {
             statusCode: 500,
-            body: JSON.stringify({ error: err.message }),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ error: "Failed to retrieve cover letter." }),
         };
     }
 };

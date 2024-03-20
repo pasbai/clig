@@ -21,10 +21,8 @@ const App = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
-  
-// Add state to manage polling
   const [isPolling, setIsPolling] = useState(false);
-  
+
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
@@ -77,35 +75,50 @@ const App = () => {
     }
   };
 
-  // // Placeholder for handling payment and cover letter generation
+  // // Payment and generateCoverLetter
   // const handlePaymentAndGenerateCoverLetter = async (formData) => {
-  //   if (!user) {
-  //     setShowModal(true); // Show login/register modal if not logged in
-  //     return;
-  //   }
-  //   // Placeholder for payment integration logic
-  //   // Assume payment was successful for demonstration purposes
-  //   const hasPaid = true; // Dynamically verify this based on your payment flow
-    
-  //   if (hasPaid) {
-  //     generateCoverLetter(formData);
-  //   } else {
-  //     // Handle payment requirement (e.g., show payment modal)
+  //   setIsLoading(true);
+  //   setError('');
+  //   setCoverLetter('');
+
+  //   try {
+  //     const session = await Auth.currentSession();
+  //     const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+
+  //     const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'Authorization': `Bearer ${idToken}`,
+  //       },
+  //       credentials: 'include',
+  //       body: JSON.stringify(formData),
+  //     });
+
+  //     if (response.status === 202) {
+  //       setIsPolling(true);
+  //     } else if (response.ok) {
+  //       const result = await response.json();
+  //       setCoverLetter(result.coverLetter);
+  //     } else {
+  //       throw new Error('Failed to generate the cover letter.');
+  //     }
+  //   } catch (error) {
+  //     setError(error.message || 'An unexpected error occurred.');
+  //   } finally {
+  //     setIsLoading(false);
   //   }
   // };
-  const handlePaymentAndGenerateCoverLetter = async (formData) => {
-    // Directly generate the cover letter without checking for payment
-    generateCoverLetter(formData);
-  };
-  // Adapted from your provided code for generating a cover letter
+
+  // generateCoverLetter POST method
   const generateCoverLetter = async (formData) => {
     setIsLoading(true);
     setError('');
     setCoverLetter('');
 
     try {
-      // const AuthModule = await import('aws-amplify').then(module => module.Auth);
-      // const session = await AuthModule.Auth.currentSession();
+      const AuthModule = await import('aws-amplify').then(module => module.Auth);
+      const session = await AuthModule.Auth.currentSession();
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
       // const idToken = currentSession.getIdToken().getJwtToken();
 
@@ -138,49 +151,43 @@ const App = () => {
       }
   };
 
-// Polling for cover letter retrieval
-useEffect(() => {
-  let isMounted = true; // To avoid setting state on an unmounted component
+// // Polling for cover letter retrieval
+// useEffect(() => {
+//   let isMounted = true; // To avoid setting state on an unmounted component
+// Fetch cover letter
+const fetchCoverLetter = async () => {
+  setIsLoading(true);
+  try {
+    const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
-  if (isPolling) {
-    const intervalId = setInterval(async () => {
-      try {
-        const sessionInfo = await fetchAuthSession();
-        const { idToken } = sessionInfo.tokens ?? {};
-        if (!idToken || !isMounted) {
-          throw new Error("User session or token is not available.");
-        }
+    const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${idToken}`,
+      },
+      credentials: 'include',
+      body: JSON.stringify(formData),
+    });
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
-          method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${idToken.jwtToken}` // Use the JWT token
-          },
-        });
-
-        if (response.ok) {
-          const { coverLetter } = await response.json();
-          if (coverLetter && isMounted) {
-            setCoverLetter(coverLetter);
-            setIsPolling(false); // Stop polling once cover letter is retrieved
-          }
-        } else {
-          // Handle non-OK response
-          console.error('Polling response was not OK');
-        }
-      } catch (error) {
-        console.error('Polling error:', error);
-        if (isMounted) {
-          setIsPolling(false); // Stop polling on error
-        }
-      }
-    }, 5000); // Adjust polling interval as needed
-
-    return () => {
-      isMounted = false;
-      clearInterval(intervalId); // Cleanup interval on component unmount or polling stop
-    };
+    if (!response.ok) throw new Error('Failed to fetch the cover letter');
+    const data = await response.json();
+    setCoverLetter(data.coverLetter); // Adjust according to actual API response
+    setIsPolling(false);
+  } catch (err) {
+    setError('Failed to retrieve the cover letter. Please try again.');
+  } finally {
+    setIsLoading(false);
   }
+};
+
+// Polling mechanism to check if the cover letter is ready
+useEffect(() => {
+  let interval = null;
+  if (isPolling) {
+    interval = setInterval(fetchCoverLetter, 5000); // Check every 5 seconds
+  }
+  return () => interval && clearInterval(interval);
 }, [isPolling]);
 
   // Copy cover letter to clipboard maybe convert to function?

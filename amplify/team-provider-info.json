@@ -17,7 +17,7 @@
       "function": {
         "GenerateCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-684e506e507374574c35-build.zip"
+          "s3Key": "amplify-builds/GenerateCoverLetter-654b576435495141492f-build.zip"
         },
         "ProcessCoverLetterRequest": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
