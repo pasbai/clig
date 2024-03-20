@@ -123,7 +123,7 @@ const App = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`,
+          'Authorization': `${idToken}`,
         },
         credentials: 'include',
         body: JSON.stringify(formData),
@@ -162,7 +162,7 @@ useEffect(() => {
       const response = await fetch(`https://5eosma0fe0.execute-api.us-east-1.amazonaws.com/clig/generate-cover-letter`, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${idToken}`,
+          'Authorization': `${idToken}`,
         },
       });
 
