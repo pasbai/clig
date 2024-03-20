@@ -272,7 +272,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/GenerateCoverLetter-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-4e543747386a75456c34-build.zip",
+          "s3Key": "amplify-builds/GenerateCoverLetter-654b576435495141492f-build.zip",
           "env": "clig"
         }
       }
@@ -283,7 +283,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-7a6f6652375a74526d30-build.zip",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-34573743514f52745672-build.zip",
           "env": "clig"
         }
       }
@@ -294,7 +294,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/RetrieveCoverLetter-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-562f3437664156577679-build.zip",
+          "s3Key": "amplify-builds/RetrieveCoverLetter-687a3562656b46424a43-build.zip",
           "env": "clig"
         }
       }

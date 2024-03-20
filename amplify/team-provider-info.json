@@ -25,7 +25,7 @@
         },
         "RetrieveCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-6b587a6c465867466552-build.zip"
+          "s3Key": "amplify-builds/RetrieveCoverLetter-687a3562656b46424a43-build.zip"
         },
         "cligCustomMessage": {
           "REDIRECTURL": "https://www.clig.ai",

@@ -5,8 +5,8 @@
   "main": "index.js",
   "license": "LICENSE.txt",
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.x.x",
-    "@aws-sdk/util-dynamodb": "^3.x.x"
+    "@aws-sdk/client-dynamodb": "^3.535.0",
+    "@aws-sdk/util-dynamodb": "^3.535.0"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.92"
