@@ -19,20 +19,27 @@ exports.handler = async (event) => {
         ExpressionAttributeValues: {
             ":userId": { S: userId },
         },
+        ScanIndexForward: false, // Ensures the results are returned in descending order by sort key
+        Limit: 1, // Retrieve only the most recent cover letter
     });
 
     try {
-        // Send the query command to DynamoDB
         const { Items } = await dynamoDBClient.send(params);
+        const coverLetter = Items.map(item => unmarshall(item))[0]; // Take the first (most recent) item
 
-        // Unmarshall the DynamoDB items to a more readable format
-        const coverLetters = Items.map(item => unmarshall(item));
+        // Check if a cover letter was found
+        if (!coverLetter) {
+            return {
+                statusCode: 404,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: "Cover letter not found." }),
+            };
+        }
 
-        // Respond with the query results
         return {
             statusCode: 200,
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(coverLetters),
+            body: JSON.stringify(coverLetter), // Return a single cover letter object
         };
     } catch (error) {
         console.error("Error querying DynamoDB:", error);
