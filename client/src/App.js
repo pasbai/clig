@@ -123,7 +123,7 @@ const App = () => {
       method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`,
+          'Authorization': `${idToken}`,
         },
         credentials: 'include',
         body: JSON.stringify(formData),
