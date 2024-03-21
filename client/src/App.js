@@ -123,7 +123,7 @@ const App = () => {
       method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `${idToken}`,
+          'Authorization': `Bearer ${idToken}`,
         },
         credentials: 'include',
         body: JSON.stringify(formData),
@@ -162,7 +162,7 @@ useEffect(() => {
       const response = await fetch(`${process.env.REACT_APP_API_URL}/retrieve-cover-letter`, {
       method: 'GET',
         headers: {
-          'Authorization': `${idToken}`,
+          'Authorization': `Bearer ${idToken}`,
         },
       });
 
