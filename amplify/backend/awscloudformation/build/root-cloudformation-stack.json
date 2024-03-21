@@ -240,7 +240,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/RetrieveCoverLetter-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-316753695972546c6f51-build.zip",
+          "s3Key": "amplify-builds/RetrieveCoverLetter-345358732b4c4e446853-build.zip",
           "env": "clig"
         }
       }
