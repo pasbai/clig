@@ -38,9 +38,6 @@
       "storage": {
         "CoverLetters": {}
       },
-      "api": {
-        "clig314": {}
-      },
       "auth": {
         "clig": {}
       }

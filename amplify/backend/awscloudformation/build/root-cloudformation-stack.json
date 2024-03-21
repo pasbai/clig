@@ -152,60 +152,6 @@
         }
       }
     },
-    "APIGatewayAuthStack": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json",
-        "Parameters": {
-          "authRoleName": {
-            "Ref": "AuthRoleName"
-          },
-          "unauthRoleName": {
-            "Ref": "UnauthRoleName"
-          },
-          "env": "clig",
-          "clig314": {
-            "Fn::GetAtt": [
-              "apiclig314",
-              "Outputs.ApiId"
-            ]
-          }
-        }
-      }
-    },
-    "apiclig314": {
-      "Type": "AWS::CloudFormation::Stack",
-      "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/clig314-cloudformation-template.json",
-        "Parameters": {
-          "functionRetrieveCoverLetterName": {
-            "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
-              "Outputs.Name"
-            ]
-          },
-          "functionRetrieveCoverLetterArn": {
-            "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
-              "Outputs.Arn"
-            ]
-          },
-          "functionGenerateCoverLetterName": {
-            "Fn::GetAtt": [
-              "functionGenerateCoverLetter",
-              "Outputs.Name"
-            ]
-          },
-          "functionGenerateCoverLetterArn": {
-            "Fn::GetAtt": [
-              "functionGenerateCoverLetter",
-              "Outputs.Arn"
-            ]
-          },
-          "env": "clig"
-        }
-      }
-    },
     "authclig": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
