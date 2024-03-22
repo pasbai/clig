@@ -17,15 +17,15 @@
       "function": {
         "GenerateCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-79394e466d4845716b71-build.zip"
+          "s3Key": "amplify-builds/GenerateCoverLetter-354f4e58354d6f734471-build.zip"
         },
         "ProcessCoverLetterRequest": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-7a6f6652375a74526d30-build.zip"
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-38545939746c72777a43-build.zip"
         },
         "RetrieveCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-345358732b4c4e446853-build.zip"
+          "s3Key": "amplify-builds/RetrieveCoverLetter-6c69416f444575504c74-build.zip"
         },
         "cligCustomMessage": {
           "REDIRECTURL": "https://www.clig.ai",
