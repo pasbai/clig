@@ -4,13 +4,13 @@ import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
+import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
-import awsExports from './aws-exports';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { fetchAuthSession } from 'aws-amplify/auth';
+import { signUp, signIn, signOut, decodeJWT, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
-Amplify.configure(awsExports);
+Amplify.configure(amplifyconfig);
 
 const App = () => {
   const [user, setUser] = useState(null);
@@ -28,44 +28,21 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
   
+  // Check user log in
+  useEffect(() => {
+    checkUser();
+  }, []);
 
-  // Current session
-  async function currentSession() {
+  async function checkUser() {
     try {
-      const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-    } catch (err) {
-      console.log(err);
+      const user = await Auth.currentAuthenticatedUser();
+      setUser(user);
+    } catch {
+      setUser(null);
     }
   }
 
-  async function fetchUserId() {
-    try {
-      const sessionInfo = await fetchAuthSession();
-      const userId = sessionInfo.userSub; // This is the Cognito User Pool user's unique identifier
-      console.log(`User ID: ${userId}`);
-      return userId;
-    } catch (error) {
-      console.error("Error fetching user ID:", error);
-      return null;
-    }
-  }
-  
-  // // Check user log in
-  // useEffect(() => {
-  //   checkUser();
-  // }, []);
-
-  // async function checkUser() {
-  //   try {
-  //     const AuthModule = await import('aws-amplify').then(module => module.Auth);
-  //     const userData = await Auth?.currentAuthenticatedUser?();
-  //     setUser(userData);
-  //   } catch {
-  //     setUser(null);
-  //   }
-  // }
-
-  const handleSignOut = async () => {
+  async function handleSignOut() {
     try {
       await Auth.signOut();
       setUser(null);
@@ -73,7 +50,7 @@ const App = () => {
     } catch (error) {
       console.error('Error signing out: ', error);
     }
-  };
+  }
 
   // // Payment and generateCoverLetter
   // const handlePaymentAndGenerateCoverLetter = async (formData) => {
