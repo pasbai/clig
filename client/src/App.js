@@ -88,7 +88,7 @@ const App = () => {
   // };
 
   // generateCoverLetter POST method
-  const generateCoverLetter = async (formData) => {
+  async function generateCoverLetter(formData) {
     setIsLoading(true);
     setError('');
     setCoverLetter('');
@@ -97,7 +97,7 @@ const App = () => {
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/generate-cover-letter`, {
-      method: 'POST',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${idToken}`
@@ -117,27 +117,27 @@ const App = () => {
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
       }
-      } catch (error) {
-        console.error('Error:', error);
-        setError(error.message || 'An unexpected error occurred.');
-      } finally {
-        setIsLoading(false);
-      }
-  };
+    } catch (error) {
+      console.error('Error:', error);
+      setError(error.message || 'An unexpected error occurred.');
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
 
 // Fetch cover letter
 useEffect(() => {
   // Define the function to fetch the cover letter
-  const fetchCoverLetter = async () => {
+  async function fetchCoverLetter() {
     setIsLoading(true); // Start loading
     try {
       // Attempt to retrieve the user's ID token for authentication
       const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-      
+
       // Make the request to retrieve the cover letter
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/retrieve-cover-letter`, {
-      method: 'GET',
+        method: 'GET',
         headers: {
           'Authorization': `Bearer ${idToken}`
         },
@@ -150,7 +150,7 @@ useEffect(() => {
       const data = await response.json();
 
       // If data exists and contains the cover letter content, update state
-      if(data && data.content){
+      if (data && data.content) {
         setCoverLetter(data.content); // Update the cover letter state
         setIsPolling(false); // Stop polling as the cover letter has been retrieved
       } else {
@@ -165,7 +165,7 @@ useEffect(() => {
     } finally {
       setIsLoading(false); // Stop loading irrespective of the outcome
     }
-  };
+  }
 
   // Set up the polling mechanism if polling is enabled
   let interval = null;
