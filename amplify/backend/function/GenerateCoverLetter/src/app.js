@@ -1,5 +1,6 @@
 const AWS = require('aws-sdk');
-const lambda = new AWS.Lambda();
+const { LambdaClient, InvokeCommand } = require("@aws-sdk/client-lambda");
+const lambda = new AWS.Lambda(); //is this correct with v3???
 
 exports.handler = async (event) => {
     const { cvText, jobDesc } = JSON.parse(event.body);

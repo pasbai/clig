@@ -1,7 +1,10 @@
 const OpenAI = require('openai')
-const AWS = require('aws-sdk');
-const docClient = new AWS.DynamoDB.DocumentClient();
 const { v4: uuidv4 } = require('uuid');
+const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
+const { DynamoDBDocumentClient } = require("@aws-sdk/lib-dynamodb");
+
+const dynamoDBClient = new DynamoDBClient({ region: "us-east-1" }); 
+const docClient = DynamoDBDocumentClient.from(dynamoDBClient);
 
 // Initialize OpenAI client with the API key
 const openai = new OpenAI({
@@ -10,7 +13,7 @@ const openai = new OpenAI({
 
 exports.handler = async (event) => {
     const { cvText, jobDesc, userId } = event; // Assuming direct invocation passes these directly
-
+    try {
 // Generate a unique coverLetterId
 const coverLetterId = `${Date.now()}-${uuidv4()}`;
 
@@ -26,9 +29,9 @@ const completion = await openai.chat.completions.create({
 
 // Assuming the model's JSON output is directly usable
 const coverLetterContent = JSON.parse(completion.data.choices[0].message.content);
-console.log("Generated Cover Letter:", coverLetterContent);
 
-const params = {
+// DynamoDB operation to store the generated cover letter
+await docClient.send(new PutCommand({
     TableName: "CoverLetters-clig",
     Item: {
         userId,
@@ -37,12 +40,18 @@ const params = {
         creationDate: new Date().toISOString(),
         ttl: Math.floor(Date.now() / 1000) + (30 * 24 * 60 * 60), // TTL for 30 days
     }
-};
+}));
 
-try {
-    await docClient.put(params).promise();
-    console.log("Cover letter generated and saved.");
+console.log("Cover letter generated and saved.");
+return {
+    statusCode: 200,
+    body: JSON.stringify({ message: "Cover letter generation completed successfully." })
+};
 } catch (error) {
-    console.error("Error saving cover letter to DynamoDB:", error);
+console.error("Error:", error);
+return {
+    statusCode: 500,
+    body: JSON.stringify({ error: "An error occurred during the operation." })
+};
 }
 };
