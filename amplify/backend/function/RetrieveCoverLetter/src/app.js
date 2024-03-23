@@ -6,7 +6,6 @@ const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "u
 
 exports.handler = async (event) => {
     // Extract the userId from the event object
-    // This assumes your API Gateway is configured to pass the Cognito user pool claim through
     const userId = event.requestContext.authorizer.claims.sub;
 
     // Specify your DynamoDB table name via environment variables
@@ -25,7 +24,7 @@ exports.handler = async (event) => {
 
     try {
         const { Items } = await dynamoDBClient.send(params);
-        const coverLetter = Items.map(item => unmarshall(item))[0]; // Take the first (most recent) item
+        const coverLetter = Items.length > 0 ? unmarshall(Items[0]) : null;
 
         // Check if a cover letter was found
         if (!coverLetter) {
@@ -36,10 +35,12 @@ exports.handler = async (event) => {
             };
         }
 
+        // Sending the cover letter content directly
         return {
             statusCode: 200,
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(coverLetter), // Return a single cover letter object
+            // Here we're ensuring that we only send the content part
+            body: JSON.stringify({ content: coverLetter.content }),
         };
     } catch (error) {
         console.error("Error querying DynamoDB:", error);
