@@ -37,6 +37,9 @@
       },
       "storage": {
         "CoverLetters": {}
+      },
+      "auth": {
+        "clig": {}
       }
     }
   }
