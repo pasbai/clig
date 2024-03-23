@@ -24,7 +24,7 @@ const completion = await openai.chat.completions.create({
     ],
     model: "gpt-4",
     response_format: { type: "json_object" },
-    max_tokens: "4096",
+    max_tokens: 4096,
 });
 
 // Assuming the model's JSON output is directly usable
