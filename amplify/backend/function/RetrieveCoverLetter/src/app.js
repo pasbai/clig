@@ -2,7 +2,7 @@ const { DynamoDBClient, QueryCommand } = require("@aws-sdk/client-dynamodb");
 const { unmarshall } = require("@aws-sdk/util-dynamodb");
 
 // Initialize the DynamoDB Client with the desired region
-const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "us-east-1" });
+const dynamoDBClient = new DynamoDBClient({ region: "us-east-1" });
 
 exports.handler = async (event) => {
     const userId = event.requestContext.authorizer.claims.sub;
@@ -17,16 +17,29 @@ exports.handler = async (event) => {
 
     try {
         const { Items } = await dynamoDBClient.send(params);
-        const coverLetterText = Items.length > 0 ? unmarshall(Items[0]).content : null;
+        const coverLetterText = Items?.length > 0 ? unmarshall(Items[0]).content : null;
         
         // Check if a cover letter was found
         if (!coverLetterText) {
-            return { statusCode: 404, body: "Cover letter not found." };
+            return { statusCode: 404, 
+                headers: {
+                    "Content-Type": "text/plain",
+                    "Access-Control-Allow-Methods": "GET",
+                    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+                    "Access-Control-Allow-Origin": "https://www.clig.ai	", 
+                },  
+                body: "Cover letter not found."
+            };
         }
 
         return {
             statusCode: 200,
-            headers: { "Content-Type": "text/plain" },
+            headers: {
+                "Content-Type": "text/plain",
+                "Access-Control-Allow-Methods": "GET",
+                "Access-Control-Allow-Headers": "Content-Type, Authorization",
+                "Access-Control-Allow-Origin": "https://www.clig.ai	", 
+            },
             body: coverLetterText, // Directly return the cover letter text
         };
     } catch (error) {
