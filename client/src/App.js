@@ -42,6 +42,15 @@ const App = () => {
     }
   }
 
+  // Current session
+  async function currentSession() {
+    try {
+      const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  // Signout
   async function handleSignOut() {
     try {
       await Auth.signOut();
