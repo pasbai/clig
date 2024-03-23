@@ -1,22 +1,22 @@
-const AWS = require('aws-sdk');
 const { LambdaClient, InvokeCommand } = require("@aws-sdk/client-lambda");
-const lambda = new AWS.Lambda(); //is this correct with v3???
+
+const lambdaClient = new LambdaClient({ region: "us-east-1" });
 
 exports.handler = async (event) => {
     const { cvText, jobDesc } = JSON.parse(event.body);
     const userId = event.requestContext.authorizer.claims.sub;
-
     const payload = JSON.stringify({ cvText, jobDesc, userId });
 
-    // Asynchronously invoke ProcessCoverLetterRequest Lambda function
-    const params = {
+    // Asynchronously invoke ProcessCoverLetterRequest Lambda function using AWS SDK V3
+    const command = new InvokeCommand({
         FunctionName: "arn:aws:lambda:us-east-1:041469882000:function:ProcessCoverLetterRequest-clig",
-        InvocationType: 'Event', // Asynchronous invocation
-        Payload: payload,
-    };
+        InvocationType: 'Event',
+        Payload: new TextEncoder().encode(payload),
+    });
 
     try {
-        await lambdaClient.invoke(params);
+        const response = await lambdaClient.send(command);
+        console.log("Invocation response:", response);
         return {
             statusCode: 202,
             body: JSON.stringify({ message: "Cover letter generation initiated." })
