@@ -10,7 +10,7 @@ exports.handler = async (event) => {
     const params = new QueryCommand({
         TableName: "CoverLetters-clig",
         KeyConditionExpression: "userId = :userId",
-        ExpressionAttributeValues: { ":userId": userId },
+        ExpressionAttributeValues: { ":userId": { S: userId } },
         ScanIndexForward: false, // Ensures the results are returned in descending order by sort key
         Limit: 1, // Retrieve only the most recent cover letter
     });
@@ -38,7 +38,7 @@ exports.handler = async (event) => {
                 "Content-Type": "text/plain",
                 "Access-Control-Allow-Methods": "GET",
                 "Access-Control-Allow-Headers": "Content-Type, Authorization",
-                "Access-Control-Allow-Origin": "https://www.clig.ai	", 
+                "Access-Control-Allow-Origin": "https://www.clig.ai", 
             },
             body: coverLetterText, // Directly return the cover letter text
         };
