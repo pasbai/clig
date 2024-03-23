@@ -152,6 +152,7 @@ useEffect(() => {
         headers: {
           'Authorization': `Bearer ${idToken}`
         },
+        credentials: 'include',
       });
 
       // If the response is not okay, throw an error
