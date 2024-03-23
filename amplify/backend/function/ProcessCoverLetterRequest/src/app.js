@@ -25,7 +25,7 @@ const completion = await openai.chat.completions.create({
     model: "gpt-4-turbo-preview",
     max_tokens: 4096,
 });
-const coverLetterContent = completion.data.choices[0].message.content;
+const coverLetterContent = completion.choices[0];
 
 // DynamoDB operation to store the generated cover letter
 await docClient.send(new PutCommand({
