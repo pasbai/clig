@@ -227,7 +227,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/ProcessCoverLetterRequest-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/ProcessCoverLetterRequest-51592b754b5a506b5070-build.zip",
+          "s3Key": "amplify-builds/ProcessCoverLetterRequest-52766e2b5143534c6e6a-build.zip",
           "env": "clig"
         }
       }
