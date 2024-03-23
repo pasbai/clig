@@ -143,7 +143,8 @@ useEffect(() => {
     setIsLoading(true); // Start loading
     try {
       // Attempt to retrieve the user's ID token for authentication
-      const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+      // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+      const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
 
       // Make the request to retrieve the cover letter
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/retrieve-cover-letter`, {
