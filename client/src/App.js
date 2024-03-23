@@ -145,12 +145,14 @@ useEffect(() => {
       // Attempt to retrieve the user's ID token for authentication
       // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
       const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-
+      const { userId } = decodeJWT(idToken); // Extract the user's ID from the ID token
+      
       // Make the request to retrieve the cover letter
       const response = await fetch(`https://vg8549c91k.execute-api.us-east-1.amazonaws.com/prod/api/retrieve-cover-letter`, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${idToken}`
+          'Authorization': `Bearer ${idToken}`,
+          'X-UserId': userId // Custom header with user's sub
         },
         credentials: 'include',
       });

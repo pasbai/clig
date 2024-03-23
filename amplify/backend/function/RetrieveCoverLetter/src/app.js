@@ -5,7 +5,8 @@ const { unmarshall } = require("@aws-sdk/util-dynamodb");
 const dynamoDBClient = new DynamoDBClient({ region: "us-east-1" });
 
 exports.handler = async (event) => {
-    const userId = event.requestContext.authorizer.claims.sub;
+    
+    const userId = event.headers['X-UserId'];
 
     const params = new QueryCommand({
         TableName: "CoverLetters-clig",
