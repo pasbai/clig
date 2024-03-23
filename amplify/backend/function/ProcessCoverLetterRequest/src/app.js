@@ -1,7 +1,7 @@
 const OpenAI = require('openai')
 const { v4: uuidv4 } = require('uuid');
 const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
-const { DynamoDBDocumentClient } = require("@aws-sdk/lib-dynamodb");
+const { DynamoDBDocumentClient, PutCommand } = require("@aws-sdk/lib-dynamodb");
 
 const dynamoDBClient = new DynamoDBClient({ region: "us-east-1" }); 
 const docClient = DynamoDBDocumentClient.from(dynamoDBClient);
