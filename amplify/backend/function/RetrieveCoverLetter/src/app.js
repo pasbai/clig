@@ -6,10 +6,9 @@ const dynamoDBClient = new DynamoDBClient({ region: process.env.AWS_REGION || "u
 
 exports.handler = async (event) => {
     const userId = event.requestContext.authorizer.claims.sub;
-    const tableName = process.env.TABLE_NAME;
 
     const params = new QueryCommand({
-        TableName: tableName,
+        TableName: "CoverLetters-clig",
         KeyConditionExpression: "userId = :userId",
         ExpressionAttributeValues: { ":userId": userId },
         ScanIndexForward: false, // Ensures the results are returned in descending order by sort key
