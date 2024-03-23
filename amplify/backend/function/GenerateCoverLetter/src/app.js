@@ -10,13 +10,13 @@ exports.handler = async (event) => {
 
     // Asynchronously invoke ProcessCoverLetterRequest Lambda function
     const params = {
-        FunctionName: process.env.FUNCTION_ARN,
+        FunctionName: "arn:aws:lambda:us-east-1:041469882000:function:ProcessCoverLetterRequest-clig",
         InvocationType: 'Event', // Asynchronous invocation
         Payload: payload,
     };
 
     try {
-        await lambda.invoke(params).promise();
+        await lambdaClient.invoke(params);
         return {
             statusCode: 202,
             body: JSON.stringify({ message: "Cover letter generation initiated." })
