@@ -157,12 +157,12 @@ useEffect(() => {
       // If the response is not okay, throw an error
       if (!response.ok) throw new Error('Failed to fetch the cover letter');
 
-      // Parse the response data
-      const data = await response.json();
+      // Parse the response text
+      const coverLetterText = await response.text();
 
-      // If data exists and contains the cover letter content, update state
-      if (data && data.content) {
-        setCoverLetter(data.content); // Update the cover letter state
+      // If coverLetterText exists and contains the cover letter content, update state
+      if (coverLetterText) {
+        setCoverLetter(coverLetterText); // Update the cover letter state
         setIsPolling(false); // Stop polling as the cover letter has been retrieved
       } else {
         // Log or handle the case where no cover letter is found yet
