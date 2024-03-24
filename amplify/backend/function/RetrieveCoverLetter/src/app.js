@@ -27,7 +27,7 @@ exports.handler = async (event) => {
                     "Content-Type": "text/plain",
                     "Access-Control-Allow-Methods": "GET",
                     "Access-Control-Allow-Headers": "Content-Type, Authorization",
-                    "Access-Control-Allow-Origin": "https://www.clig.ai	", 
+                    "Access-Control-Allow-Origin": "https://www.clig.ai", 
                 },  
                 body: "Cover letter not found."
             };
@@ -47,6 +47,12 @@ exports.handler = async (event) => {
         console.error("Error querying DynamoDB:", error);
         return {
             statusCode: 500,
+            headers: {
+                "Content-Type": "text/plain",
+                "Access-Control-Allow-Methods": "GET",
+                "Access-Control-Allow-Headers": "Content-Type, Authorization",
+                "Access-Control-Allow-Origin": "https://www.clig.ai", 
+            },
             body: "Failed to retrieve cover letter.",
         };
     }
