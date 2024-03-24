@@ -122,7 +122,7 @@ const App = () => {
       } else if (response.ok) {
         // Direct response handling
         const result = await response.text();
-        setCoverLetter(coverLetterText);
+        setCoverLetter(coverLetter);
       } else {
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
