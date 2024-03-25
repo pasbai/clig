@@ -62,36 +62,7 @@ const App = () => {
     }
   }
 
-  async function generateCoverLetter(formData) {
-    setIsLoading(true);
-    setError('');
-    setCoverLetter('');
   
-    try {
-      const result = await API.post('cligAPI', '/api/generate-cover-letter', {
-        body: formData,
-        headers: {
-          'Content-Type': 'application/json',
-          // No need to explicitly set the Authorization header if you are using Amazon Cognito with Amplify
-          // and the API module, as it automatically includes the current user's authentication token
-        }
-      });
-  
-      // Assuming your API returns a statusCode in the body. If it's in the response directly, adjust accordingly.
-      if (result.statusCode === 202) {
-        setIsPolling(true);
-      } else {
-        // Handle response directly if not asynchronous (not a common case for 202 status)
-        setCoverLetter(result.body); // Make sure your backend returns the cover letter directly or adjust to match the structure
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      setError('An unexpected error occurred.');
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
   // // Payment and generateCoverLetter
   // const handlePaymentAndGenerateCoverLetter = async (formData) => {
   //   setIsLoading(true);
@@ -166,8 +137,6 @@ const App = () => {
   //   }
   // }
 
-  
-
   // Fetch cover letter GET methof
 //   async function fetchCoverLetter() {
 //     setIsLoading(true); // Start loading to indicate the process has begun
@@ -203,24 +172,69 @@ const App = () => {
 //   }
 // }
 
-async function fetchCoverLetter() {
-  setIsLoading(true);
-  setError('');
-
+// POST Method
+async function generateCoverLetter(formData) {
   try {
-    const result = await API.get('cligAPI', '/api/retrieve-cover-letter', {});
+    const restOperation = post({
+      apiName: 'cligAPI', // Your API name
+      path: '/api/generate-cover-letter',
+      options: {
+        body: formData, // Your formData goes here
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}` 
+        }
+      }
+    });
 
-    // Assuming the result is directly the cover letter text. Adjust based on the actual response structure.
-    setCoverLetter(result);
-    setIsPolling(false);
-  } catch (error) {
-    console.error('Error fetching cover letter:', error);
-    setError('Failed to retrieve the cover letter. Please try again.');
-    setIsPolling(false);
-  } finally {
-    setIsLoading(false);
+    const { body } = await restOperation.response;
+    const response = await body.json();
+
+    // Assuming the structure of your response is known and 'coverLetter' is a key
+    // Adjust based on the actual structure of your response
+    if (response.statusCode === 202) {
+      console.log('Polling started');
+      // Logic for polling if necessary
+    } else {
+      console.log('Cover letter generated:', response.coverLetter);
+      // Handle your cover letter data here
+    }
+  } catch (e) {
+    const errorResponse = await e.response.json(); // Assuming e.response exists and has a .json() method
+    console.log('POST call failed: ', errorResponse);
+    // Handle your error state here
   }
 }
+
+// GET Method
+async function fetchCoverLetter() {
+  try {
+    const restOperation = get({
+      apiName: 'cligAPI', // Your API name
+      path: '/api/retrieve-cover-letter',
+      headers: {
+      'Authorization': `Bearer ${idToken}`
+      }
+    });
+    const response = await restOperation.response;
+    console.log('GET call succeeded: ', response);
+    // Assuming the API directly returns the cover letter text
+    // Adjust how you handle the response according to your application's logic
+  } catch (e) {
+    // Assuming `e` is an instance of ApiError based on the documentation provided
+    if (e.response) {
+      const {
+        statusCode,
+        headers,
+        body
+      } = e.response;
+      console.error(`Received ${statusCode} error response with payload:`, JSON.parse(body));
+    }
+    // Handle other errors or additional logic as needed
+  }
+}
+
+
 
 // Use useEffect for polling
 useEffect(() => {
