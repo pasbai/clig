@@ -85,7 +85,7 @@ const App = () => {
   //       setIsPolling(true);
   //     } else if (response.ok) {
   //       const result = await response.json();
-  //       setCoverLetter(result.coverLetter);
+  //       setCoverLetter(result.coverLetterText);
   //     } else {
   //       throw new Error('Failed to generate the cover letter.');
   //     }
@@ -110,7 +110,7 @@ const App = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`
+          'Authorization': 'Bearer ${idToken}'
         },
         credentials: 'include',
         body: JSON.stringify(formData),
@@ -122,7 +122,7 @@ const App = () => {
       } else if (response.ok) {
         // Direct response handling
         const result = await response.text();
-        setCoverLetter(coverLetter);
+        setCoverLetter(coverLetterText);
       } else {
         const errorResponse = await response.json();
         throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
@@ -136,7 +136,7 @@ const App = () => {
   }
 
 
-  // Fetch cover letter
+  // Fetch cover letter GET methof
   async function fetchCoverLetter() {
     setIsLoading(true); // Start loading to indicate the process has begun
     setError(''); // Reset any previous errors
@@ -149,7 +149,7 @@ const App = () => {
       const response = await fetch(`https://vg8549c91k.execute-api.us-east-1.amazonaws.com/prod/api/retrieve-cover-letter`, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${idToken}`
+          'Authorization': 'Bearer ${idToken}'
         },
         credentials: 'include',
       });
