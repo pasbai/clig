@@ -152,6 +152,39 @@
         }
       }
     },
+    "apicligAPI": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/cligAPI-cloudformation-template.json",
+        "Parameters": {
+          "functionGenerateCoverLetterName": {
+            "Fn::GetAtt": [
+              "functionGenerateCoverLetter",
+              "Outputs.Name"
+            ]
+          },
+          "functionGenerateCoverLetterArn": {
+            "Fn::GetAtt": [
+              "functionGenerateCoverLetter",
+              "Outputs.Arn"
+            ]
+          },
+          "functionRetrieveCoverLetterName": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Name"
+            ]
+          },
+          "functionRetrieveCoverLetterArn": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Arn"
+            ]
+          },
+          "env": "clig"
+        }
+      }
+    },
     "authclig": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {

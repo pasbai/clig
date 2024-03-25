@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "paths": {
+    "/api/generate-cover-letter": {
+      "name": "/api/generate-cover-letter",
+      "lambdaFunction": "GenerateCoverLetter",
+      "permissions": {
+        "setting": "open"
+      }
+    },
+    "/api/retrieve-cover-letter": {
+      "name": "/api/retrieve-cover-letter",
+      "lambdaFunction": "RetrieveCoverLetter",
+      "permissions": {
+        "setting": "open"
+      }
+    }
+  }
+}

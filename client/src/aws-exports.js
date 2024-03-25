@@ -3,6 +3,13 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-1",
+    "aws_cloud_logic_custom": [
+        {
+            "name": "cligAPI",
+            "endpoint": "https://tonwef651d.execute-api.us-east-1.amazonaws.com/clig",
+            "region": "us-east-1"
+        }
+    ],
     "aws_cognito_identity_pool_id": "us-east-1:84c03bd5-1dcc-45d7-befc-26c994cfe104",
     "aws_cognito_region": "us-east-1",
     "aws_user_pools_id": "us-east-1_aSU7bjR8W",
