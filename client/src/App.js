@@ -3,12 +3,13 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
-import { Amplify, API } from 'aws-amplify';
+import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { signUp, signIn, signOut, decodeJWT, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
+import { post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
 
@@ -58,6 +59,36 @@ const App = () => {
       setShowModal(false);
     } catch (error) {
       console.error('Error signing out: ', error);
+    }
+  }
+
+  async function generateCoverLetter(formData) {
+    setIsLoading(true);
+    setError('');
+    setCoverLetter('');
+  
+    try {
+      const result = await API.post('cligAPI', '/api/generate-cover-letter', {
+        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+          // No need to explicitly set the Authorization header if you are using Amazon Cognito with Amplify
+          // and the API module, as it automatically includes the current user's authentication token
+        }
+      });
+  
+      // Assuming your API returns a statusCode in the body. If it's in the response directly, adjust accordingly.
+      if (result.statusCode === 202) {
+        setIsPolling(true);
+      } else {
+        // Handle response directly if not asynchronous (not a common case for 202 status)
+        setCoverLetter(result.body); // Make sure your backend returns the cover letter directly or adjust to match the structure
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setError('An unexpected error occurred.');
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -135,34 +166,6 @@ const App = () => {
   //   }
   // }
 
-  async function generateCoverLetter(formData) {
-    setIsLoading(true);
-    setError('');
-    setCoverLetter('');
-  
-    try {
-      const result = await API.post('cligAPI', '/api/generate-cover-letter', {
-        body: formData,
-        headers: {
-          'Content-Type': 'application/json',
-          
-          // Assuming your authentication mechanism automatically adds the Authorization header
-        }
-      });
-  
-      if (result.statusCode === 202) {
-        setIsPolling(true);
-      } else {
-        // Assuming your endpoint directly returns the cover letter in the response body
-        setCoverLetter(result);
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      setError('An unexpected error occurred.');
-    } finally {
-      setIsLoading(false);
-    }
-  }
   
 
   // Fetch cover letter GET methof
@@ -199,13 +202,15 @@ const App = () => {
 //     setIsLoading(false);
 //   }
 // }
+
 async function fetchCoverLetter() {
   setIsLoading(true);
   setError('');
 
   try {
     const result = await API.get('cligAPI', '/api/retrieve-cover-letter', {});
-    // Assuming the result is directly the cover letter text
+
+    // Assuming the result is directly the cover letter text. Adjust based on the actual response structure.
     setCoverLetter(result);
     setIsPolling(false);
   } catch (error) {
@@ -216,8 +221,6 @@ async function fetchCoverLetter() {
     setIsLoading(false);
   }
 }
-
-
 
 // Use useEffect for polling
 useEffect(() => {
