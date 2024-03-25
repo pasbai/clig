@@ -62,124 +62,20 @@ const App = () => {
     }
   }
 
-  
-  // // Payment and generateCoverLetter
-  // const handlePaymentAndGenerateCoverLetter = async (formData) => {
-  //   setIsLoading(true);
-  //   setError('');
-  //   setCoverLetter('');
-
-  //   try {
-  //     const session = await Auth.currentSession();
-  //     const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-
-  //     const response = await fetch(`${process.env.REACT_APP_API_URL}/generate-cover-letter`, {
-  //       method: 'POST',
-  //       headers: {
-  //         'Content-Type': 'application/json',
-  //         'Authorization': `Bearer ${idToken}`,
-  //       },
-  //       credentials: 'include',
-  //       body: JSON.stringify(formData),
-  //     });
-
-  //     if (response.status === 202) {
-  //       setIsPolling(true);
-  //     } else if (response.ok) {
-  //       const result = await response.json();
-  //       setCoverLetter(result.coverLetterText);
-  //     } else {
-  //       throw new Error('Failed to generate the cover letter.');
-  //     }
-  //   } catch (error) {
-  //     setError(error.message || 'An unexpected error occurred.');
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
-  // generateCoverLetter POST method
-  // async function generateCoverLetter(formData) {
-  //   setIsLoading(true);
-  //   setError('');
-  //   setCoverLetter('');
-
-  //   try {
-  //     // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-  //     const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-
-  //     const response = await fetch(`https://vg8549c91k.execute-api.us-east-1.amazonaws.com/prod/api/generate-cover-letter`, {
-  //       method: 'POST',
-  //       headers: {
-  //         'Content-Type': 'application/json',
-  //         'Authorization': `Bearer ${idToken}`
-  //       },
-  //       credentials: 'include',
-  //       body: JSON.stringify(formData),
-  //     });
-
-  //     if (response.status === 202) {
-  //       // Response indicates request is accepted and being processed, start polling
-  //       setIsPolling(true);
-  //     } else if (response.ok) {
-  //       // Direct response handling
-  //       const result = await response.text();
-  //       setCoverLetter(coverLetterText);
-  //     } else {
-  //       const errorResponse = await response.json();
-  //       throw new Error(errorResponse.message || 'There was an error generating the cover letter.');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error:', error);
-  //     setError(error.message || 'An unexpected error occurred.');
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }
-
-  // Fetch cover letter GET methof
-//   async function fetchCoverLetter() {
-//     setIsLoading(true); // Start loading to indicate the process has begun
-//     setError(''); // Reset any previous errors
-    
-//     try {  
-//     // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-//       const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-
-//       // Make the request to retrieve the cover letter
-//       const response = await fetch(`https://vg8549c91k.execute-api.us-east-1.amazonaws.com/prod/api/retrieve-cover-letter`, {
-//         method: 'GET',
-//         headers: {
-//           'Authorization': `Bearer ${idToken}`
-//         },
-//         credentials: 'include',
-//       });
-
-//       // If the response is not okay, throw an error
-//       if (!response.ok) throw new Error('Failed to fetch the cover letter');
-
-//       // Parse the response text
-//       const coverLetterText = await response.text();
-
-//       setCoverLetter(coverLetterText);
-//     setIsPolling(false); // Assuming you want to stop polling once you get a response
-//   } catch (err) {
-//     console.error('Error fetching cover letter:', err);
-//     setError('Failed to retrieve the cover letter. Please try again.');
-//     setIsPolling(false);
-//   } finally {
-//     setIsLoading(false);
-//   }
-// }
-
 // POST Method
 async function generateCoverLetter(formData) {
+  setIsLoading(true);
+  setError('');
+  setCoverLetter('');
+  
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+
   try {
-    const restOperation = post({
-      apiName: 'cligAPI', // Your API name
+    const response = await post({
+      apiName: 'cligAPI',
       path: '/api/generate-cover-letter',
       options: {
-        body: formData, // Your formData goes here
+        body: formData,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${idToken}` 
@@ -187,54 +83,47 @@ async function generateCoverLetter(formData) {
       }
     });
 
-    const { body } = await restOperation.response;
-    const response = await body.json();
-
-    // Assuming the structure of your response is known and 'coverLetter' is a key
-    // Adjust based on the actual structure of your response
     if (response.statusCode === 202) {
-      console.log('Polling started');
-      // Logic for polling if necessary
+      setIsPolling(true);
     } else {
-      console.log('Cover letter generated:', response.coverLetter);
-      // Handle your cover letter data here
+      setCoverLetter(response.coverLetter);
+      setIsPolling(false);
     }
   } catch (e) {
-    const errorResponse = await e.response.json(); // Assuming e.response exists and has a .json() method
-    console.log('POST call failed: ', errorResponse);
-    // Handle your error state here
+    console.error('POST call failed: ', e);
+    setError('Failed to generate cover letter. Please try again.');
+    setIsPolling(false);
+  } finally {
+    setIsLoading(false);
   }
 }
 
 // GET Method
 async function fetchCoverLetter() {
+  setIsLoading(true);
+  setError('');
+
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+
   try {
-    const restOperation = get({
-      apiName: 'cligAPI', // Your API name
+    const response = await get({
+      apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
       headers: {
-      'Authorization': `Bearer ${idToken}`
+        'Authorization': `Bearer ${idToken}`
       }
     });
-    const response = await restOperation.response;
-    console.log('GET call succeeded: ', response);
-    // Assuming the API directly returns the cover letter text
-    // Adjust how you handle the response according to your application's logic
+
+    setCoverLetter(response);
+    setIsPolling(false);
   } catch (e) {
-    // Assuming `e` is an instance of ApiError based on the documentation provided
-    if (e.response) {
-      const {
-        statusCode,
-        headers,
-        body
-      } = e.response;
-      console.error(`Received ${statusCode} error response with payload:`, JSON.parse(body));
-    }
-    // Handle other errors or additional logic as needed
+    console.error('GET call failed: ', e);
+    setError('Failed to retrieve the cover letter. Please try again.');
+    setIsPolling(false);
+  } finally {
+    setIsLoading(false);
   }
 }
-
-
 
 // Use useEffect for polling
 useEffect(() => {
