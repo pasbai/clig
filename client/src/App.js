@@ -110,7 +110,7 @@ const App = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ${idToken}'
+          'Authorization': `Bearer ${idToken}`
         },
         credentials: 'include',
         body: JSON.stringify(formData),
@@ -149,7 +149,7 @@ const App = () => {
       const response = await fetch(`https://vg8549c91k.execute-api.us-east-1.amazonaws.com/prod/api/retrieve-cover-letter`, {
         method: 'GET',
         headers: {
-          'Authorization': 'Bearer ${idToken}'
+          'Authorization': `Bearer ${idToken}`
         },
         credentials: 'include',
       });
