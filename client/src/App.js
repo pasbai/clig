@@ -76,7 +76,8 @@ useEffect(() => {
 async function generateCoverLetter(formData) {
   setIsLoading(true);
   setError('');
-  
+  setCoverLetter('');
+
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
   try {
@@ -94,10 +95,13 @@ async function generateCoverLetter(formData) {
     
     console.log("API response:", response);
 
-    if (response.statusCode === 202) {
+     // Check if the operation is successfully initiated
+     if (response && response.statusCode === 202) {
       setIsPolling(true);
     } else {
-      setError('Unexpected response status: ' + response.statusCode);
+      // Handle unexpected or missing statusCode
+      const status = response.statusCode || 'No status code';
+      setError(`Unexpected response status: ${status}`);
       setIsPolling(false);
     }
   } catch (e) {
