@@ -93,12 +93,11 @@ async function generateCoverLetter(formData) {
       }
     });
     const response = await restOperation.response;
-    const responseBody = await response.json();
     
-    console.log(responseBody);
+    console.log(response);
 
      // Check if the operation is successfully initiated
-     if (responseBody && responseBody.statusCode === 202) {
+     if (response && response.statusCode === 202) {
       setIsPolling(true);
     } else {
       const status = responseBody.statusCode || 'No status code';
