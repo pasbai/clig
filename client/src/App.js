@@ -128,9 +128,6 @@ async function fetchCoverLetter() {
       }
     });
 
-    console.log("API response:", response);
-    console.log(response); // Log the response to inspect its structure
-    
     // Check if the response includes the coverLetter property
     if (response && response.coverLetter) {
       setCoverLetter(response.coverLetter);
