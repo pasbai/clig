@@ -86,7 +86,7 @@ async function generateCoverLetter(formData) {
     if (response.statusCode === 202) {
       setIsPolling(true);
     } else {
-      setCoverLetter(response.coverLetter);
+      setCoverLetter(response);
       setIsPolling(false);
     }
   } catch (e) {
@@ -117,7 +117,7 @@ async function fetchCoverLetter() {
     
     console.log(response); // Log the response to inspect its structure
 
-    setCoverLetter(response.coverLetter);
+    setCoverLetter(response);
     setIsPolling(false);
   } catch (e) {
     console.error('GET call failed: ', e);
