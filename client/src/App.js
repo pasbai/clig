@@ -102,6 +102,7 @@ async function generateCoverLetter(formData) {
 async function fetchCoverLetter() {
   setIsLoading(true);
   setError('');
+  setCoverLetter('');
 
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
