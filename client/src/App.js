@@ -127,6 +127,7 @@ async function fetchCoverLetter() {
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
       headers: {
+        'Content-Type': 'application/json',
         'Authorization': `Bearer ${idToken}` 
       }
     });
