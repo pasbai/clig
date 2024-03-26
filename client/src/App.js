@@ -34,6 +34,16 @@ const App = () => {
     checkUser();
   }, []);
 
+  // Use useEffect for polling
+useEffect(() => {
+  let interval;
+  if (isPolling) {
+    interval = setInterval(fetchCoverLetter, 5000);
+  }
+  return () => clearInterval(interval); // Cleanup
+}, [isPolling]); // Dependency array
+
+  // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter.
   async function checkUser() {
     try {
       const user = await Auth.currentAuthenticatedUser();
@@ -81,6 +91,8 @@ async function generateCoverLetter(formData) {
         }
       }
     });
+    
+    console.log("API response:", response);
 
     if (response.statusCode === 202) {
       setIsPolling(true);
@@ -132,15 +144,6 @@ async function fetchCoverLetter() {
     setIsLoading(false);
   }
 }
-
-// Use useEffect for polling
-useEffect(() => {
-  let interval;
-  if (isPolling) {
-    interval = setInterval(fetchCoverLetter, 5000);
-  }
-  return () => clearInterval(interval); // Cleanup
-}, [isPolling]); // Dependency array
 
   // Copy cover letter to clipboard maybe convert to function?
   const copyToClipboard = text => {
