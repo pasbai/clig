@@ -92,14 +92,11 @@ async function generateCoverLetter(formData) {
         }
       }
     });
-    
-    // const response = await restOperation.response;
-    // console.log(response);
+  
 // Assuming the response body is in JSON format and includes a statusCode
 const response = await restOperation.response;
+console.log(response);
 
-console.log(response
-  );
 // Check if the operation is successfully initiated
 if (response && response.statusCode === 202) {
   setIsPolling(true);
@@ -116,23 +113,6 @@ setIsPolling(false);
 setIsLoading(false);
 }
 }
-
-//      // Check if the operation is successfully initiated
-//      if (response && response.statusCode === 202) {
-//       setIsPolling(true);
-//     } else {
-//       const status = responseBody.statusCode || 'No status code';
-//       setError(`Unexpected response status: ${status}`);
-//       setIsPolling(false);
-//     }
-//   } catch (error) {
-//     console.error('POST call failed: ', error);
-//     setError('Failed to generate cover letter. Please try again.');
-//     setIsPolling(false);
-//   } finally {
-//     setIsLoading(false);
-//   }
-// }
 
 // GET Method
 async function fetchCoverLetter() {
@@ -152,6 +132,7 @@ async function fetchCoverLetter() {
     });
     
     const response = await restOperation.response;
+    console.log(response);
 
     // Check if the response includes the coverLetter property
     if (response && response.content) {
