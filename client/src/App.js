@@ -127,7 +127,9 @@ async function fetchCoverLetter() {
     const restOperation = await get({
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
+      body: {},
       headers: {
+        'Content-Type': 'application/json',
         'Authorization': `Bearer ${idToken}` 
       }
     });
