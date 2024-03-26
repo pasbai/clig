@@ -95,9 +95,8 @@ async function generateCoverLetter(formData) {
     
     // const response = await restOperation.response;
     // console.log(response);
-    const { body } = await restOperation.response;
 // Assuming the response body is in JSON format and includes a statusCode
-const response = await body.json();
+const response = await restOperation.response;
 
 console.log(response
   );
