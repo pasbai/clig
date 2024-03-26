@@ -114,6 +114,8 @@ async function fetchCoverLetter() {
         'Authorization': `Bearer ${idToken}`
       }
     });
+    
+    console.log(response); // Log the response to inspect its structure
 
     setCoverLetter(response.coverLetter);
     setIsPolling(false);
