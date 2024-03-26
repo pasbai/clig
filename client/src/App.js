@@ -97,8 +97,10 @@ async function generateCoverLetter(formData) {
     // console.log(response);
     const { body } = await restOperation.response;
 // Assuming the response body is in JSON format and includes a statusCode
-// const data = await body.json();
-console.log(body);
+const response = await body.json();
+
+console.log(response
+  );
 // Check if the operation is successfully initiated
 if (response && response.statusCode === 202) {
   setIsPolling(true);
