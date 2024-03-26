@@ -19,12 +19,24 @@ exports.handler = async (event) => {
         console.log("Invocation response:", response);
         return {
             statusCode: 202,
+            headers: {
+                "Access-Control-Allow-Origin": "https://www.clig.ai",
+                "Access-Control-Allow-Headers": "Content-Type,Authorization",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                "Access-Control-Allow-Credentials": "true"
+            },
             body: JSON.stringify({ message: "Cover letter generation initiated." })
         };
     } catch (error) {
         console.error("Error invoking ProcessCoverLetterRequest:", error);
         return {
             statusCode: 500,
+            headers: {
+                "Access-Control-Allow-Origin": "https://www.clig.ai",
+                "Access-Control-Allow-Headers": "Content-Type,Authorization",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                "Access-Control-Allow-Credentials": "true"
+            },
             body: JSON.stringify({ error: "Failed to initiate cover letter generation." })
         };
     }
