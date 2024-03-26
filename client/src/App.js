@@ -92,8 +92,8 @@ async function generateCoverLetter(formData) {
         }
       }
     });
-    const response = await restOperation.response;
     
+    const response = await restOperation.response;
     console.log(response);
 
      // Check if the operation is successfully initiated
