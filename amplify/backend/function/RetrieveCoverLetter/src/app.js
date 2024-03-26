@@ -18,10 +18,10 @@ exports.handler = async (event) => {
 
     try {
         const { Items } = await dynamoDBClient.send(params);
-        const coverLetterText = Items?.length > 0 ? unmarshall(Items[0]).content : null;
+        const coverLetter = Items?.length > 0 ? unmarshall(Items[0]).content : null;
         
         // Check if a cover letter was found
-        if (!coverLetterText) {
+        if (!coverLetter) {
             return { statusCode: 404, 
                 headers: {
                     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
@@ -43,7 +43,7 @@ exports.handler = async (event) => {
                 'Access-Control-Allow-Credentials': 'true',
                 'Content-Type': 'text/plain'
             },
-            body: coverLetterText, // Directly return the cover letter text
+            body: coverLetter, // Directly return the cover letter text
         };
     } catch (error) {
         console.error("Error querying DynamoDB:", error);
