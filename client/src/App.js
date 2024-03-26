@@ -86,7 +86,8 @@ async function generateCoverLetter(formData) {
     if (response.statusCode === 202) {
       setIsPolling(true);
     } else {
-      setCoverLetter(response);
+      const coverLetterText = response.coverLetter; // Adjust based on the actual structure of your response
+      setCoverLetter(coverLetterText);
       setIsPolling(false);
     }
   } catch (e) {
@@ -114,10 +115,11 @@ async function fetchCoverLetter() {
         'Authorization': `Bearer ${idToken}`
       }
     });
-    
-    console.log(response); // Log the response to inspect its structure
 
-    setCoverLetter(response);
+    console.log("API response:", response);
+    const coverLetterText = response.coverLetter; // Adjust based on the actual structure of your response
+    console.log(response); // Log the response to inspect its structure
+    setCoverLetter(coverLetterText);
     setIsPolling(false);
   } catch (e) {
     console.error('GET call failed: ', e);

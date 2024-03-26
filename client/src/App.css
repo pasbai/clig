@@ -52,7 +52,9 @@
   border-radius: 4px;
   max-width: 80%;
   text-align: left;
-  color: var(--secondary-color);
+  color: var(--primary-color);
+  position: relative;
+  z-index: 999;
 }
 
 .header {
