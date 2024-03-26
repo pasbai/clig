@@ -115,7 +115,7 @@ async function fetchCoverLetter() {
       }
     });
 
-    setCoverLetter(response);
+    setCoverLetter(response.coverLetter);
     setIsPolling(false);
   } catch (e) {
     console.error('GET call failed: ', e);
