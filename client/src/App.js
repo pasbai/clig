@@ -121,7 +121,7 @@ async function fetchCoverLetter() {
   setCoverLetter('');
 
   // const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-  console.log(idToken);
+  // console.log(idToken);
 
   try {
     const restOperation = await get({
@@ -130,13 +130,10 @@ async function fetchCoverLetter() {
       body: {},
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${await (async () => {
-          const session = await fetchAuthSession().tokens?.idToken?.toString()
-        })()}`
+        'Authorization': `Bearer ${await fetchAuthSession().tokens?.idToken?.toString()}`
       }
     });
     
-    console.log(idToken);
     const response = await restOperation.response;
     console.log(response);
 
