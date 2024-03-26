@@ -120,7 +120,7 @@ async function fetchCoverLetter() {
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.decodeJWT(idToken)
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
   console.log(idToken);
 
   try {
