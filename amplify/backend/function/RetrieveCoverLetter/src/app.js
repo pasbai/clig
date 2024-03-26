@@ -18,19 +18,19 @@ exports.handler = async (event) => {
 
     try {
         const { Items } = await dynamoDBClient.send(params);
-        const coverLetter = Items?.length > 0 ? unmarshall(Items[0]).content : null;
+        const coverLetterText = Items?.length > 0 ? unmarshall(Items[0]).content : null;
         
         // Check if a cover letter was found
-        if (!coverLetter) {
+        if (!coverLetterText) {
             return { statusCode: 404, 
                 headers: {
                     "Access-Control-Allow-Headers": "Authorization",
                     "Access-Control-Allow-Methods": "OPTIONS,GET",
                     "Access-Control-Allow-Origin": "https://www.clig.ai",
                     "Access-Control-Allow-Credentials": "true",
-                    "Content-Type": "text/plain",
+                    "Content-Type": "application/json",
                 },  
-                body: "Cover letter not found."
+                body: JSON.stringify({ message: "Cover letter not found." })
             };
         }
 
@@ -41,9 +41,9 @@ exports.handler = async (event) => {
                 "Access-Control-Allow-Methods": "OPTIONS,GET",
                 "Access-Control-Allow-Origin": "https://www.clig.ai",
                 "Access-Control-Allow-Credentials": "true",
-                "Content-Type": "text/plain"
+                "Content-Type": "application/json"
             },
-            body: coverLetter, // Directly return the cover letter text
+            body: JSON.stringify({ coverLetter: coverLetterText }) // Wrap the cover letter text in a JSON object
         };
     } catch (error) {
         console.error("Error querying DynamoDB:", error);
@@ -54,9 +54,9 @@ exports.handler = async (event) => {
                 "Access-Control-Allow-Methods": "OPTIONS,GET",
                 "Access-Control-Allow-Origin": "https://www.clig.ai",
                 "Access-Control-Allow-Credentials": "true",
-                "Content-Type": "text/plain",
+                "Content-Type": "application/json",
             },
-            body: "Failed to retrieve cover letter.",
+            body: JSON.stringify({ message: "Failed to retrieve cover letter." }),
         };
     }
 };
