@@ -66,7 +66,6 @@ const App = () => {
 async function generateCoverLetter(formData) {
   setIsLoading(true);
   setError('');
-  setCoverLetter('');
   
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
@@ -83,12 +82,10 @@ async function generateCoverLetter(formData) {
       }
     });
 
-    const coverLetter = response.coverLetter; // Adjust based on the actual structure of your response
-
     if (response.statusCode === 202) {
       setIsPolling(true);
     } else {
-      setCoverLetter(coverLetter);
+      setError('Unexpected response status: ' + response.statusCode);
       setIsPolling(false);
     }
   } catch (e) {
@@ -117,11 +114,15 @@ async function fetchCoverLetter() {
       }
     });
 
-    const coverLetter = response.coverLetter; // Adjust based on the actual structure of your response
-
     console.log("API response:", response);
     console.log(response); // Log the response to inspect its structure
-    setCoverLetter(coverLetter);
+    
+    // Check if the response includes the coverLetter property
+    if (response && response.coverLetter) {
+      setCoverLetter(response.coverLetter);
+    } else {
+      setError('Cover letter not found.');
+    }
     setIsPolling(false);
   } catch (e) {
     console.error('GET call failed: ', e);
