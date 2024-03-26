@@ -120,14 +120,14 @@ async function fetchCoverLetter() {
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.stringify();
+  console.log(idToken);
 
   try {
     const restOperation = await get({
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
       headers: {
-        'Content-Type': 'application/json',
         'Authorization': `Bearer ${idToken}` 
       }
     });
