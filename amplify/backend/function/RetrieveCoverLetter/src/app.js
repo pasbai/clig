@@ -24,8 +24,8 @@ exports.handler = async (event) => {
         if (!coverLetter) {
             return { statusCode: 404, 
                 headers: {
-                    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                    'Access-Control-Allow-Headers': 'Authorization',
+                    'Access-Control-Allow-Methods': 'OPTIONS,GET',
                     'Access-Control-Allow-Origin': 'https://www.clig.ai',
                     'Access-Control-Allow-Credentials': 'true',
                     'Content-Type': 'text/plain',
@@ -37,8 +37,8 @@ exports.handler = async (event) => {
         return {
             statusCode: 200,
             headers: {
-                'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                'Access-Control-Allow-Headers': 'Authorization',
+                'Access-Control-Allow-Methods': 'OPTIONS,GET',
                 'Access-Control-Allow-Origin': 'https://www.clig.ai',
                 'Access-Control-Allow-Credentials': 'true',
                 'Content-Type': 'text/plain'
@@ -50,8 +50,8 @@ exports.handler = async (event) => {
         return {
             statusCode: 500,
             headers: {
-                'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                'Access-Control-Allow-Headers': 'Authorization',
+                'Access-Control-Allow-Methods': 'OPTIONS,GET',
                 'Access-Control-Allow-Origin': 'https://www.clig.ai',
                 'Access-Control-Allow-Credentials': 'true',
                 'Content-Type': 'text/plain',
