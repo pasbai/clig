@@ -53,7 +53,7 @@
   max-width: 80%;
   text-align: left;
   color: var(--primary-color);
-  position: relative;
+  position: fixed;
   z-index: 999;
 }
 
