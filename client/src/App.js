@@ -9,7 +9,7 @@ import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { signUp, signIn, signOut, decodeJWT, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
-import { post, get } from 'aws-amplify/api';
+import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
 
@@ -81,7 +81,7 @@ async function generateCoverLetter(formData) {
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
   try {
-    const response = await post({
+    const restOperation = await post({
       apiName: 'cligAPI',
       path: '/api/generate-cover-letter',
       options: {
@@ -92,18 +92,21 @@ async function generateCoverLetter(formData) {
         }
       }
     });
+    const response = await restOperation.response;
+    const responseBody = await response.json();
     
+    console.log(responseBody);
+
      // Check if the operation is successfully initiated
-     if (response && response.statusCode === 202) {
+     if (responseBody && responseBody.statusCode === 202) {
       setIsPolling(true);
     } else {
-      // Handle unexpected or missing statusCode
-      const status = response.statusCode || 'No status code';
+      const status = responseBody.statusCode || 'No status code';
       setError(`Unexpected response status: ${status}`);
       setIsPolling(false);
     }
-  } catch (e) {
-    console.error('POST call failed: ', e);
+  } catch (error) {
+    console.error('POST call failed: ', error);
     setError('Failed to generate cover letter. Please try again.');
     setIsPolling(false);
   } finally {
@@ -120,27 +123,34 @@ async function fetchCoverLetter() {
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
   try {
-    const response = await get({
+    const restOperation = await get({
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
       headers: {
         'Authorization': `Bearer ${idToken}`
       }
     });
+    
+    const response = await restOperation.response;
 
     // Check if the response includes the coverLetter property
-    if (response && response.coverLetter) {
+    if (response && response.content) {
       setCoverLetter(response.coverLetter);
     } else {
       setError('Cover letter not found.');
     }
-    setIsPolling(false);
-  } catch (e) {
-    console.error('GET call failed: ', e);
-    setError('Failed to retrieve the cover letter. Please try again.');
-    setIsPolling(false);
+  } catch (error) {
+    if (error instanceof ApiError && error.response) {
+      const { statusCode, headers, body } = error.response;
+      console.error(`Received ${statusCode} error response with payload: ${body}`);
+      setError('Failed to retrieve the cover letter. Please try again with correct details.');
+    } else {
+      console.error('GET call failed: ', error);
+      setError('Failed to retrieve the cover letter. Please try again.');
+    }
   } finally {
     setIsLoading(false);
+    setIsPolling(false);
   }
 }
 
