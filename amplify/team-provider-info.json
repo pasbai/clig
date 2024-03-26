@@ -17,7 +17,7 @@
       "function": {
         "GenerateCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/GenerateCoverLetter-616a414871676966374d-build.zip"
+          "s3Key": "amplify-builds/GenerateCoverLetter-4d596370325739374d33-build.zip"
         },
         "ProcessCoverLetterRequest": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
@@ -25,7 +25,7 @@
         },
         "RetrieveCoverLetter": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/RetrieveCoverLetter-62317768734f32325353-build.zip"
+          "s3Key": "amplify-builds/RetrieveCoverLetter-735065556e797a683042-build.zip"
         },
         "cligCustomMessage": {
           "REDIRECTURL": "https://www.clig.ai",
