@@ -93,8 +93,6 @@ async function generateCoverLetter(formData) {
       }
     });
     
-    console.log("API response:", response);
-
      // Check if the operation is successfully initiated
      if (response && response.statusCode === 202) {
       setIsPolling(true);
