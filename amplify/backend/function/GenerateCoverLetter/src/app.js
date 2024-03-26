@@ -22,7 +22,7 @@ exports.handler = async (event) => {
             headers: {
                 "Access-Control-Allow-Origin": "https://www.clig.ai",
                 "Access-Control-Allow-Headers": "Content-Type,Authorization",
-                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                "Access-Control-Allow-Methods": "OPTIONS,POST",
                 "Access-Control-Allow-Credentials": "true"
             },
             body: JSON.stringify({ message: "Cover letter generation initiated." })
@@ -34,7 +34,7 @@ exports.handler = async (event) => {
             headers: {
                 "Access-Control-Allow-Origin": "https://www.clig.ai",
                 "Access-Control-Allow-Headers": "Content-Type,Authorization",
-                "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
+                "Access-Control-Allow-Methods": "OPTIONS,POST",
                 "Access-Control-Allow-Credentials": "true"
             },
             body: JSON.stringify({ error: "Failed to initiate cover letter generation." })
