@@ -1,0 +1,50 @@
+{
+  "Description": "Root Stack for AWS Amplify CLI",
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "env": {
+      "Type": "String"
+    },
+    "AuthRoleArn": {
+      "Type": "String"
+    },
+    "UnauthRoleArn": {
+      "Type": "String"
+    },
+    "authcligUserPoolId": {
+      "Type": "String",
+      "Default": "authcligUserPoolId"
+    },
+    "authcligAppClientID": {
+      "Type": "String",
+      "Default": "authcligAppClientID"
+    },
+    "authcligAppClientIDWeb": {
+      "Type": "String",
+      "Default": "authcligAppClientIDWeb"
+    }
+  },
+  "Conditions": {
+    "ShouldNotCreateEnvResources": {
+      "Fn::Equals": [
+        {
+          "Ref": "env"
+        },
+        "NONE"
+      ]
+    }
+  },
+  "Resources": {
+    "cligGroup": {
+      "Type": "AWS::Cognito::UserPoolGroup",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "authcligUserPoolId"
+        },
+        "Description": "override success",
+        "GroupName": "clig",
+        "Precedence": 1
+      }
+    }
+  }
+}
