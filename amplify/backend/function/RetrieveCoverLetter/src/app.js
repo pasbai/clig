@@ -30,7 +30,7 @@ exports.handler = async (event) => {
                    'Access-Control-Allow-Credentials':'true',
                    // 'Content-Type':'application/json',
                 },  
-                body: JSON.stringify({ message:'Cover letter not found.' })
+                body: JSON.toString({ message:'Cover letter not found.' })
             };
         }
 
@@ -43,7 +43,7 @@ exports.handler = async (event) => {
                'Access-Control-Allow-Credentials':'true',
                // 'Content-Type':'application/json'
             },
-            body: JSON.stringify({ coverLetter: coverLetterText }) // Wrap the cover letter text in a JSON object
+            body: JSON.toString({ coverLetter: coverLetterText }) // Wrap the cover letter text in a JSON object
         };
     } catch (error) {
         console.error('Error querying DynamoDB:', error);
@@ -56,7 +56,7 @@ exports.handler = async (event) => {
                'Access-Control-Allow-Credentials':'true',
                // 'Content-Type':'application/json',
             },
-            body: JSON.stringify({ message:'Failed to retrieve cover letter.' }),
+            body: JSON.toString({ message:'Failed to retrieve cover letter.' }),
         };
     }
 };
