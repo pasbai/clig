@@ -160,8 +160,8 @@ async function fetchCoverLetter() {
 }
 
   // Copy cover letter to clipboard maybe convert to function?
-  const copyToClipboard = text => {
-    navigator.clipboard.writeText(text).then(() => {
+  function copyToClipboard(str) {
+    navigator.clipboard.writeText(str).then(() => {
       setCopySuccess("Cover letter copied to clipboard!");
       setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
     }, err => {
@@ -169,7 +169,7 @@ async function fetchCoverLetter() {
       setCopySuccess("Failed to copy to clipboard.");
       setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
     });
-  };
+  }
 
   // Toggle function for displaying the Privacy Policy modal
   const togglePrivacyPolicy = () => {
@@ -229,6 +229,7 @@ async function fetchCoverLetter() {
         {coverLetter && (
           <div className='cover-letter'>
             <p>{coverLetter}</p>
+            <button onClick={() => setCoverLetter(false)} className="modal-close-button">Close</button>
             <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
