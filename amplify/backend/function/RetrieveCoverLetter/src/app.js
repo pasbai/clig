@@ -28,7 +28,6 @@ exports.handler = async (event) => {
                    'Access-Control-Allow-Methods':'OPTIONS,GET',
                    'Access-Control-Allow-Origin':'https://www.clig.ai',
                    'Access-Control-Allow-Credentials':'true',
-                   // 'Content-Type':'application/json',
                 },  
                 body: JSON.stringify({ message:'Cover letter not found.' })
             };
@@ -41,7 +40,6 @@ exports.handler = async (event) => {
                'Access-Control-Allow-Methods':'OPTIONS,GET',
                'Access-Control-Allow-Origin':'https://www.clig.ai',
                'Access-Control-Allow-Credentials':'true',
-               // 'Content-Type':'application/json'
             },
             body: JSON.stringify({ coverLetter: coverLetterText }) // Wrap the cover letter text in a JSON object
         };
@@ -54,7 +52,6 @@ exports.handler = async (event) => {
                'Access-Control-Allow-Methods':'OPTIONS,GET',
                'Access-Control-Allow-Origin':'https://www.clig.ai',
                'Access-Control-Allow-Credentials':'true',
-               // 'Content-Type':'application/json',
             },
             body: JSON.stringify({ message:'Failed to retrieve cover letter.' }),
         };
