@@ -134,12 +134,12 @@ async function fetchCoverLetter() {
     }
     });
     
-    const responseBody = await restOperation.response.json();
+    const response = await restOperation.response.json();
     console.log("API response:", response.json());
 
 // Check if the response includes the coverLetter property
-    if (responseBody) {
-      setCoverLetter(responseBody);
+    if (response) {
+      setCoverLetter(response);
     } else {
       setError('Cover letter not found.');
     }
