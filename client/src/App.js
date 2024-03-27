@@ -120,22 +120,21 @@ async function fetchCoverLetter() {
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.idToken;
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
   console.log(idToken);
 
   try {
     const restOperation = await get({
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
-      body: {},
       headers: {
-        'Content-Type': 'application/json',
         'Authorization': `Bearer ${idToken}`
       }
     });
     
     const response = await restOperation.response;
     console.log(response);
+    console.log('API Response', response);
 
     // Check if the response includes the coverLetter property
     if (response && response.content) {
@@ -146,7 +145,7 @@ async function fetchCoverLetter() {
   } catch (error) {
     if (error instanceof ApiError && error.response) {
       const { statusCode, headers, body } = error.response;
-      console.error(`Received ${statusCode} error response with payload: ${body}`);
+      console.error(`Received ${statusCode} error response with payload: ${headers}`);
       setError('Failed to retrieve the cover letter. Please try again with correct details.');
     } else {
       console.error('GET call failed: ', error);
