@@ -139,7 +139,7 @@ async function fetchCoverLetter() {
     console.log('API Response', response);
 
     // Check if the response includes the coverLetter property
-    if (response && response.coverLetter) {
+    if (response.coverLetter) {
       setCoverLetter(response.coverLetter);
     } else {
       setError('Cover letter not found.');
