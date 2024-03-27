@@ -43,24 +43,24 @@ useEffect(() => {
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-  // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter.
-  async function checkUser() {
-    try {
-      const user = await Auth.currentAuthenticatedUser();
-      setUser(user);
-    } catch {
-      setUser(null);
-    }
-  }
+  // // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter.
+  // async function checkUser() {
+  //   try {
+  //     const user = await Auth.currentAuthenticatedUser();
+  //     setUser(user);
+  //   } catch {
+  //     setUser(null);
+  //   }
+  // }
 
-  // Current session
-  async function currentSession() {
-    try {
-      const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-    } catch (err) {
-      console.log(err);
-    }
-  }
+  // // Current session
+  // async function currentSession() {
+  //   try {
+  //     const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // }
   // Signout
   async function handleSignOut() {
     try {
