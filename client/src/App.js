@@ -129,20 +129,17 @@ async function fetchCoverLetter() {
       path: '/api/retrieve-cover-letter',
       options: {
       headers: {
-        
         'Authorization': `Bearer ${idToken}`
       }
     }
     });
     
-    // const response = await restOperation.response; // This awaits the Response object from the fetch operation
-    const { body } = await restOperation.response;
-    console.log(body);
-    console.log('API Response', restOperation.response);
+    const response = await restOperation.response;
+    console.log("API response:", response);
 
-    // Check if the response includes the coverLetter property
-    if (body.coverLetter) {
-      setCoverLetter(body.coverLetter);
+// Check if the response includes the coverLetter property
+    if (response.coverLetter) {
+      setCoverLetter(response.coverLetter);
     } else {
       setError('Cover letter not found.');
     }
