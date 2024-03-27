@@ -139,7 +139,7 @@ async function fetchCoverLetter() {
 
 // Check if the response includes the coverLetter property
     if (response) {
-      setCoverLetter(response);
+      setCoverLetter(response.text());
     } else {
       setError('Cover letter not found.');
     }
