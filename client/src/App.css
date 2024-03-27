@@ -48,13 +48,19 @@
   background-color: var(--background-color);
   border: 1px solid #ddd;
   padding: 20px;
-  margin: 20px auto;
+  margin: 0 auto;
   border-radius: 4px;
   max-width: 80%;
   text-align: left;
   color: var(--primary-color);
   position: fixed;
+  top: 50%; /* Center vertically */
+  left: 50%; /* Center horizontally */
+  transform: translate(-50%, -50%); /* Adjust position to truly center based on element's size */
   z-index: 999;
+  overflow: auto;
+  width: auto; /* You might want to set a specific width or max-width */
+  height: auto; /* You might want to set a max-height */
 }
 
 .header {
