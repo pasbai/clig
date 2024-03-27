@@ -228,8 +228,8 @@ async function fetchCoverLetter() {
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
-            <p>{coverLetter}</p>
             <button onClick={() => setCoverLetter(false)} className="modal-close-button">Close</button>
+            <p>{coverLetter}</p>
             <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
