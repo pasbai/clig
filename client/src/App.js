@@ -29,10 +29,10 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
   
-  // Check user log in
-  useEffect(() => {
-    checkUser();
-  }, []);
+  // // Check user log in
+  // useEffect(() => {
+  //   checkUser();
+  // }, []);
 
   // Use useEffect for polling
 useEffect(() => {
