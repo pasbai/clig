@@ -193,11 +193,11 @@ async function fetchCoverLetter() {
                 {({ signOut, user }) => (
                   <>
                     <h1>Welcome, {user.username}</h1>
-                    <button onClick={() => { signOut(); setShowModal(false); }}>Sign Out</button>
+                    <button onClick={() => { signOut(); setShowModal(false); className="App-link" }}>Sign Out</button>
                   </>
                 )}
               </Authenticator>
-              <button onClick={() => setShowModal(false)} className="modal-close-button">Close</button>
+              <button onClick={() => setShowModal(false)} className="App-link">Close</button>
             </Modal>
           )}
 
@@ -228,7 +228,7 @@ async function fetchCoverLetter() {
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
-            <button onClick={() => setCoverLetter(false)} className="modal-close-button">Close</button>
+            <button onClick={() => setCoverLetter(false)} className="App-link">Close</button>
             <p>{coverLetter}</p>
             <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
