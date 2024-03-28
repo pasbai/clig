@@ -17,7 +17,7 @@ import { ApiError, post, get } from 'aws-amplify/api';
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const [user, setUser] = useUser();
+  const { user, setUser } = useUser();  
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
