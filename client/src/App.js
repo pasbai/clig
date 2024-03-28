@@ -10,6 +10,7 @@ import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { fetchAuthSession } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
+import AmazonPayButton from './AmazonPayButton'; // Import the AmazonPayButton component
 
 Amplify.configure(amplifyconfig);
 
@@ -23,16 +24,46 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
+//   const [showAmazonPay, setShowAmazonPay] = useState(false); // State to control Amazon Pay button display
+//   const [payload, setPayload] = useState(''); // Placeholder for payload
+//   const [signature, setSignature] = useState(''); // Placeholder for signature
+
+// // Show (Amazon pay) modal when clicking Generate Cover Letter
+// const generateCoverLetter = async () => {
+//   if (!user) {
+//       setShowModal(true);
+//       return;
+//   }
+
+// // Logic to fetch payload and signature from backend
+// const fetchPayloadAndSignature = async () => {
+//   try {
+//       const response = await fetch('/api/amazon-pay-payload');
+//       if (!response.ok) {
+//           throw new Error('Network response was not ok');
+//       }
+//       const data = await response.json();
+//       return data;
+//   } catch (error) {
+//       console.error("Error fetching payload and signature:", error);
+//   }
+// };
+
+// const data = await fetchPayloadAndSignature();
+//     if (data) {
+//         // Assuming you have state setters for payload and signature
+//         setPayload(data.payload);
+//         setSignature(data.signature);
+//         setShowAmazonPay(true);
+//     } else {
+//         console.error('Failed to fetch payload and signature for Amazon Pay');
+//     }
+// };
 
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
-  
-  // // Check user log in
-  // useEffect(() => {
-  //   checkUser();
-  // }, []);
 
   // Use useEffect for polling
 useEffect(() => {
@@ -43,24 +74,6 @@ useEffect(() => {
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-  // // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter
-  // async function checkUser() {
-  //   try {
-  //     const user = await Auth.currentAuthenticatedUser();
-  //     setUser(user);
-  //   } catch {
-  //     setUser(null);
-  //   }
-  // }
-
-  // // Current session
-  // async function currentSession() {
-  //   try {
-  //     const { accessToken, idToken } = (await fetchAuthSession()).tokens ?? {};
-  //   } catch (err) {
-  //     console.log(err);
-  //   }
-  // }
   // Signout
   async function handleSignOut() {
     try {
