@@ -238,13 +238,19 @@ async function fetchCoverLetter() {
         {showModal &&(
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
-                {({ signOut, user }) => (
-                  <>
-                    <h1>Welcome, {user.username}</h1>
-                    <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
-                  </>
-                )}
-              </Authenticator>
+              {({ signOut, user }) => {
+        // Assume setUser from your context here triggers upon successful login
+        if (user) {
+          window.location.reload();
+        }
+        return (
+          <>
+            <h1>Welcome, {user?.username}</h1>
+            <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
+          </>
+        );
+      }}
+    </Authenticator>
               <button onClick={() => setShowModal(false)} className="button">Close</button>
             </Modal>
           )}
