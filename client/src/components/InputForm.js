@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../App.css';
 
-const InputForm = ({ onSubmit }) => {
+const InputForm = ({ onSubmit, isUserLoggedIn }) => {
   const [cvText, setCvText] = useState('');
   const [jobDesc, setJobDesc] = useState('');
 
@@ -32,9 +32,13 @@ return (
         required
       />
     </div>
-    <button type="submit" className="button">Generate Cover Letter</button>
+      {isUserLoggedIn ? (
+        <button type="submit" className="button">Generate Cover Letter</button>
+      ) : (
+        <p>Please log in to generate a cover letter.</p>
+      )}
   </form>
-);
+  );
 };
 
 export default InputForm;

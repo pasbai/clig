@@ -28,6 +28,24 @@ const App = () => {
 //   const [payload, setPayload] = useState(''); // Placeholder for payload
 //   const [signature, setSignature] = useState(''); // Placeholder for signature
 
+// Check if user is logged in
+useEffect(() => {
+  const checkUser = async () => {
+    try {
+      const session = await fetchAuthSession();
+      const user = { idToken: session.tokens?.idToken?.toString() };
+      if (user.idToken) {
+        setUser(user);
+      }
+    } catch (error) {
+      console.error('Error fetching auth session:', error);
+      setUser(null);
+    }
+  };
+
+  checkUser();
+}, []);
+
 // // Show (Amazon pay) modal when clicking Generate Cover Letter
 // const generateCoverLetter = async () => {
 //   if (!user) {
@@ -87,17 +105,25 @@ useEffect(() => {
 
 // POST Method
 async function generateCoverLetter(formData) {
+  if (!user) {
+    setShowModal(true);
+    return; // Exit early if not logged in
+  }
+
   setIsLoading(true);
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-
+  const idToken = user.idToken.toString(); // Check if toString() is needed here!!!
+  
   if (!idToken) {
-    throw new Error('No ID token, user not authenticated.'); // Throw error if no token found
+    setShowModal(true);
+    setError("User is not authenticated.");
+    setIsLoading(false);
+    return; // Exit the function early
   }
 
-  // If autheticated proceed
+  // If authenticated proceed
   try {
     const restOperation = await post({
       apiName: 'cligAPI',
@@ -119,20 +145,15 @@ console.log(response);
 if (response && response.statusCode === 202) {
   setIsPolling(true);
 } else {
-  const status = response.statusCode || 'No status code';
-  setError(`Unexpected response status: ${status}`);
-  setIsPolling(false);
+setError('Failed to generate cover letter. Please try again.');
+setIsPolling(false);
 }
 } catch (error) {
-console.error('POST call failed: ', error);
-if (error.message === 'No ID token, user not authenticated.') {
-  setShowModal(true);
-} else {
-setError('Failed to generate cover letter. Please try again.');
-}
-setIsPolling(false);
+  console.error('POST call failed: ', error);
+  setError('Failed to generate cover letter. Please try again.');
+  setIsPolling(false);
 } finally {
-setIsLoading(false);
+  setIsLoading(false);
 }
 }
 
@@ -243,7 +264,7 @@ async function fetchCoverLetter() {
     </div>
 
       <Routes>
-        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} />} />
+        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!!user} />} />
       </Routes>
 
         {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
