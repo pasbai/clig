@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './App.css';
+import '../App.css';
 
 const InputForm = ({ onSubmit }) => {
   const [cvText, setCvText] = useState('');
