@@ -282,8 +282,10 @@ async function fetchCoverLetter() {
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
-            <button onClick={() => setCoverLetter(false)} className="button">Close</button>
-            <p>{coverLetter}</p>
+            <button onClick={() => setCoverLetter('')} className="button">Close</button>
+            {coverLetter.split("\n\n").map((paragraph, index) => (
+            <p key={index} style={{ whiteSpace: 'pre-wrap' }}>{paragraph}</p>
+            ))}
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
