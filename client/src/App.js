@@ -4,6 +4,7 @@ import './App.css';
 import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
+// import { Hub } from 'aws-amplify/utils';
 import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
@@ -45,6 +46,28 @@ useEffect(() => {
 
   checkUser();
 }, []);
+
+// // Hub for authentication events (sign-in, sign-out, etc.)
+// // Use the useAuthState hook to subscribe to authentication state changes
+// const { user, authState } = useAuthState(auth); 
+
+// useEffect(() => {
+//   const unsubscribe = authState.subscribe(state => {
+//     switch(state) {
+//       case 'signedIn':
+//         console.log('User signed in');
+//         checkUser();
+//         break;
+
+//       case 'signedOut': 
+//         console.log('User signed out');
+//         setUser(null);
+//         break;
+//     }
+//   });
+
+//   return () => unsubscribe();
+// }, [authState]);
 
 // // Show (Amazon pay) modal when clicking Generate Cover Letter
 // const generateCoverLetter = async () => {
@@ -264,7 +287,7 @@ async function fetchCoverLetter() {
     </div>
 
       <Routes>
-        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!!user} />} />
+        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!user} />} />
       </Routes>
 
         {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
