@@ -209,7 +209,7 @@ async function fetchCoverLetter() {
           )}
         </header>
 
-        {showModal &&(
+        {!user && showModal &&(
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
                 {({ signOut, user }) => (
