@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
+import { useUser } from './UserContext';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 // import { Hub } from 'aws-amplify/utils';
@@ -16,7 +17,7 @@ import { ApiError, post, get } from 'aws-amplify/api';
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useUser();
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -28,24 +29,6 @@ const App = () => {
 //   const [showAmazonPay, setShowAmazonPay] = useState(false); // State to control Amazon Pay button display
 //   const [payload, setPayload] = useState(''); // Placeholder for payload
 //   const [signature, setSignature] = useState(''); // Placeholder for signature
-
-// Check if user is logged in
-useEffect(() => {
-  const checkUser = async () => {
-    try {
-      const session = await fetchAuthSession();
-      const user = { idToken: session.tokens?.idToken?.toString() };
-      if (user.idToken) {
-        setUser(user);
-      }
-    } catch (error) {
-      console.error('Error fetching auth session:', error);
-      setUser(null);
-    }
-  };
-
-  checkUser();
-}, []);
 
 // // Hub for authentication events (sign-in, sign-out, etc.)
 // // Use the useAuthState hook to subscribe to authentication state changes

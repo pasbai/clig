@@ -1,8 +1,10 @@
 import React from 'react';
+import ReactDOM from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { UserProvider } from './UserContext';
 
 // Find the root element in your HTML
 const container = document.getElementById('root');
@@ -11,10 +13,13 @@ const container = document.getElementById('root');
 const root = createRoot(container);
 
 // Render your App component to the DOM
-root.render(
+ReactDOM.render(
   <React.StrictMode>
+        <UserProvider>
     <App />
-  </React.StrictMode>
+    </UserProvider>
+  </React.StrictMode>,
+    document.getElementById('root')
 );
 
 // If you want to start measuring performance in your app, pass a function
