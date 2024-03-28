@@ -17,7 +17,7 @@ import { ApiError, post, get } from 'aws-amplify/api';
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const { user, setUser } = useUser();  
+  const { user, setUser } = useContext(UserContext);
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -99,15 +99,14 @@ useEffect(() => {
 }, [isPolling]); // Dependency array
 
   // Signout
-  async function handleSignOut() {
+  const handleSignOut = async () => {
     try {
-      await Auth.signOut();
+      await signOut();
       setUser(null);
-      setShowModal(false);
     } catch (error) {
       console.error('Error signing out: ', error);
     }
-  }
+  };
 
 // POST Method
 async function generateCoverLetter(formData) {
@@ -236,7 +235,7 @@ async function fetchCoverLetter() {
           )}
         </header>
 
-        {!user && showModal &&(
+        {showModal &&(
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
                 {({ signOut, user }) => (
