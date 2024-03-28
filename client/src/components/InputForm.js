@@ -35,7 +35,7 @@ return (
       {isUserLoggedIn ? (
         <button type="submit" className="button">Generate Cover Letter</button>
       ) : (
-        <p>Please log in to generate a cover letter.</p>
+        <p>Please Register or log in to generate a cover letter.</p>
       )}
   </form>
   );
