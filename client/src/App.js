@@ -10,7 +10,7 @@ import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { fetchAuthSession } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
-import AmazonPayButton from './AmazonPayButton'; // Import the AmazonPayButton component
+// import AmazonPayButton from './AmazonPayButton';
 
 Amplify.configure(amplifyconfig);
 
