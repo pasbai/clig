@@ -37,7 +37,6 @@ useEffect(() => {
       const user = { idToken: session.tokens?.idToken?.toString() };
       if (user.idToken) {
         setUser(user);
-        window.location.reload();
       }
     } catch (error) {
       console.error('Error fetching auth session:', error);
