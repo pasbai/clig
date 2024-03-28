@@ -187,9 +187,9 @@ async function fetchCoverLetter() {
           <div className="App">
             <header className="header">
             {user ? (
-            <button onClick={handleSignOut} className="registerButton">Sign Out</button>
+            <button onClick={handleSignOut} className="Button">Sign Out</button>
           ) : (
-            <button onClick={() => setShowModal(true)} className="registerButton">Login / Register</button>
+            <button onClick={() => setShowModal(true)} className="Button">Login / Register</button>
           )}
         </header>
 
