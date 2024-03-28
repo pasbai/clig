@@ -5,10 +5,10 @@ import InputForm from './components/InputForm';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
-import { Authenticator, withAuthenticator } from '@aws-amplify/ui-react';
+import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { signUp, signIn, signOut, decodeJWT, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
+import { fetchAuthSession } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
@@ -43,7 +43,7 @@ useEffect(() => {
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-  // // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter.
+  // // Check user log in, if not logged in, redirect to login page. If logged in, fetch cover letter
   // async function checkUser() {
   //   try {
   //     const user = await Auth.currentAuthenticatedUser();
@@ -74,6 +74,12 @@ useEffect(() => {
 
 // POST Method
 async function generateCoverLetter(formData) {
+  if (!user) {
+    setShowModal(true); // Show login/register modal if user is not logged in
+    setIsLoading(false); // Stop loading as we're showing the modal instead
+    return; // Exit the function early
+  }
+  
   setIsLoading(true);
   setError('');
   setCoverLetter('');
@@ -93,7 +99,7 @@ async function generateCoverLetter(formData) {
       }
     });
   
-// Assuming the response body is in JSON format and includes a statusCode
+// Body is in JSON format and includes a statusCode
 const response = await restOperation.response;
 console.log(response);
 
@@ -101,7 +107,7 @@ console.log(response);
 if (response && response.statusCode === 202) {
   setIsPolling(true);
 } else {
-  const status = data.statusCode || 'No status code';
+  const status = response.statusCode || 'No status code';
   setError(`Unexpected response status: ${status}`);
   setIsPolling(false);
 }
@@ -159,7 +165,7 @@ async function fetchCoverLetter() {
   }
 }
 
-  // Copy cover letter to clipboard maybe convert to function?
+  // Copy cover letter to clipboard
   function copyToClipboard(str) {
     navigator.clipboard.writeText(str).then(() => {
       setCopySuccess("Cover letter copied to clipboard!");
@@ -193,11 +199,11 @@ async function fetchCoverLetter() {
                 {({ signOut, user }) => (
                   <>
                     <h1>Welcome, {user.username}</h1>
-                    <button onClick={() => { signOut(); setShowModal(false); className="App-link" }}>Sign Out</button>
+                    <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
                   </>
                 )}
               </Authenticator>
-              <button onClick={() => setShowModal(false)} className="App-link">Close</button>
+              <button onClick={() => setShowModal(false)} className="button">Close</button>
             </Modal>
           )}
 
@@ -210,7 +216,7 @@ async function fetchCoverLetter() {
       <p>1. Copy your CV and the job description. </p>
       <p>2. Paste them into the respective fields on clig.ai.</p>
       <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of USD/EUR/CHF 5</strong>.</p>
-      <button onClick={toggleDescription} className="App-link read-more-button">
+      <button onClick={toggleDescription} className="button">
         {isExpanded ? 'Read Less' : 'Read More'}
       </button>
       {isExpanded && (
@@ -228,9 +234,9 @@ async function fetchCoverLetter() {
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
-            <button onClick={() => setCoverLetter(false)} className="App-link">Close</button>
+            <button onClick={() => setCoverLetter(false)} className="button">Close</button>
             <p>{coverLetter}</p>
-            <button onClick={() => copyToClipboard(coverLetter)} className="App-link">Copy to Clipboard</button>
+            <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
