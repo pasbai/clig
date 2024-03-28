@@ -28,6 +28,22 @@ const App = () => {
 //   const [payload, setPayload] = useState(''); // Placeholder for payload
 //   const [signature, setSignature] = useState(''); // Placeholder for signature
 
+useEffect(() => {
+  checkUser(); // Call this function when the component mounts
+}, []);
+
+const checkUser = async () => {
+  try {
+    await Auth.currentAuthenticatedUser().then(user => {
+      setUser(user); // If user is authenticated, set the user state
+    }).catch(() => {
+      setUser(null); // If no authenticated user, set user to null
+    });
+  } catch (error) {
+    console.error('Error checking user authentication status: ', error);
+  }
+};
+
 // // Show (Amazon pay) modal when clicking Generate Cover Letter
 // const generateCoverLetter = async () => {
 //   if (!user) {
@@ -206,7 +222,7 @@ async function fetchCoverLetter() {
           )}
         </header>
 
-          {showModal && (
+        {showModal && !user && (
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
                 {({ signOut, user }) => (
