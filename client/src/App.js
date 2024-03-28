@@ -93,6 +93,11 @@ async function generateCoverLetter(formData) {
 
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
 
+  if (!idToken) {
+    throw new Error('No ID token, user not authenticated.'); // Throw error if no token found
+  }
+
+  // If autheticated proceed
   try {
     const restOperation = await post({
       apiName: 'cligAPI',
@@ -120,7 +125,11 @@ if (response && response.statusCode === 202) {
 }
 } catch (error) {
 console.error('POST call failed: ', error);
+if (error.message === 'No ID token, user not authenticated.') {
+  setShowModal(true);
+} else {
 setError('Failed to generate cover letter. Please try again.');
+}
 setIsPolling(false);
 } finally {
 setIsLoading(false);
