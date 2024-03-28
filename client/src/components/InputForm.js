@@ -32,7 +32,7 @@ return (
         required
       />
     </div>
-    <button type="submit" className="generate-button">Generate Cover Letter</button>
+    <button type="submit" className="button">Generate Cover Letter</button>
   </form>
 );
 };
