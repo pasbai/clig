@@ -287,7 +287,7 @@ async function fetchCoverLetter() {
     </div>
 
       <Routes>
-        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!user} />} />
+        <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!!user} />} />
       </Routes>
 
         {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
