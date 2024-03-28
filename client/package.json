@@ -5,6 +5,7 @@
   "private": true,
   "proxy": "https://api.clig.ai",
   "dependencies": {
+    "@amazonpay/amazon-pay-api-sdk-nodejs": "^2.3.1",
     "@aws-amplify/auth": "^6.0.20",
     "@aws-amplify/ui-react": "^6.1.6",
     "@svgr/webpack": "^8.1.0",
