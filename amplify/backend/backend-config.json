@@ -50,6 +50,28 @@
     }
   },
   "function": {
+    "AmazonPayloadSignature": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "ApiName",
+            "ApiId"
+          ],
+          "category": "api",
+          "resourceName": "cligAPI"
+        },
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "clig"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
     "GenerateCoverLetter": {
       "build": true,
       "providerPlugin": "awscloudformation",
@@ -72,6 +94,38 @@
     }
   },
   "parameters": {
+    "AMPLIFY_function_AmazonPayloadSignature_publicKeyId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
+    "AMPLIFY_function_AmazonPayloadSignature_region": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
+    "AMPLIFY_function_AmazonPayloadSignature_sandbox": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
+    "AMPLIFY_function_AmazonPayloadSignature_storeId": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
     "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
       "usedBy": [
         {

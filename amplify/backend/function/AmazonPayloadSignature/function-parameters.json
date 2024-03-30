@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "api": {
+      "cligAPI": [
+        "create",
+        "read",
+        "update"
+      ]
+    },
+    "auth": {
+      "clig": [
+        "create",
+        "read",
+        "update"
+      ]
+    }
+  },
+  "lambdaLayers": [],
+  "environmentVariableList": [
+    {
+      "cloudFormationParameterName": "publicKeyId",
+      "environmentVariableName": "publicKeyId"
+    },
+    {
+      "cloudFormationParameterName": "region",
+      "environmentVariableName": "region"
+    },
+    {
+      "cloudFormationParameterName": "sandbox",
+      "environmentVariableName": "sandbox"
+    },
+    {
+      "cloudFormationParameterName": "storeId",
+      "environmentVariableName": "storeId"
+    }
+  ],
+  "secretNames": []
+}

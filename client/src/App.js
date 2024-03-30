@@ -12,7 +12,6 @@ import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { fetchAuthSession } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
-// import AmazonPayButton from './AmazonPayButton';
 
 Amplify.configure(amplifyconfig);
 
@@ -26,70 +25,13 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
-//   const [showAmazonPay, setShowAmazonPay] = useState(false); // State to control Amazon Pay button display
-//   const [payload, setPayload] = useState(''); // Placeholder for payload
-//   const [signature, setSignature] = useState(''); // Placeholder for signature
-
-// // Hub for authentication events (sign-in, sign-out, etc.)
-// // Use the useAuthState hook to subscribe to authentication state changes
-// const { user, authState } = useAuthState(auth); 
-
-// useEffect(() => {
-//   const unsubscribe = authState.subscribe(state => {
-//     switch(state) {
-//       case 'signedIn':
-//         console.log('User signed in');
-//         checkUser();
-//         break;
-
-//       case 'signedOut': 
-//         console.log('User signed out');
-//         setUser(null);
-//         break;
-//     }
-//   });
-
-//   return () => unsubscribe();
-// }, [authState]);
-
-// // Show (Amazon pay) modal when clicking Generate Cover Letter
-// const generateCoverLetter = async () => {
-//   if (!user) {
-//       setShowModal(true);
-//       return;
-//   }
-
-// // Logic to fetch payload and signature from backend
-// const fetchPayloadAndSignature = async () => {
-//   try {
-//       const response = await fetch('/api/amazon-pay-payload');
-//       if (!response.ok) {
-//           throw new Error('Network response was not ok');
-//       }
-//       const data = await response.json();
-//       return data;
-//   } catch (error) {
-//       console.error("Error fetching payload and signature:", error);
-//   }
-// };
-
-// const data = await fetchPayloadAndSignature();
-//     if (data) {
-//         // Assuming you have state setters for payload and signature
-//         setPayload(data.payload);
-//         setSignature(data.signature);
-//         setShowAmazonPay(true);
-//     } else {
-//         console.error('Failed to fetch payload and signature for Amazon Pay');
-//     }
-// };
 
   // Toggle expanded description
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
 
-  // Use useEffect for polling
+  // useEffect for polling
 useEffect(() => {
   let interval;
   if (isPolling) {
@@ -97,6 +39,48 @@ useEffect(() => {
   }
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
+
+// useEffect for Amazon pay button
+useEffect(() => {
+  if (user && user.idToken) {
+
+  const script = document.createElement('script');
+  script.src = 'https://static-eu.payments-amazon.com/checkout.js';
+  script.async = true;
+  script.onload = async () => {
+    fetchAmazonPaySignature().then(({ payload, signature }) => {
+      try {
+        window.amazon.Pay.renderButton('#AmazonPayButton', {
+        merchantId: process.env.merchantId,
+        publicKeyId: process.env.publicKeyId,
+        ledgerCurrency: 'EUR',             
+        checkoutLanguage: 'en_GB',
+        productType: 'PayOnly', // Since we are not shipping anything, PayOnly is used
+        placement: 'Home', // Adjust based on where the button is placed in your app
+        buttonColor: 'Gold',
+        createCheckoutSessionConfig: {                     
+          payload: payload, // String generated from your backend
+          signature: signature, // Signature generated from your backend
+          algorithm: 'AMZN-PAY-RSASSA-PSS-V2'
+        }
+      });
+    } catch (error) {
+      console.error('Error fetching Amazon Pay signature:', error);
+      // Handle error (e.g., display an error message)
+    }
+  }).catch(error => {
+    console.error('Error fetching Amazon Pay signature:', error);
+    // Handle fetch error
+  });
+};
+document.body.appendChild(script);
+
+return () => document.body.removeChild(script);
+} else {
+console.log('User not authenticated. Please log in to use Amazon Pay.');
+setError("Please log in or register to proceed with Amazon Pay.");
+}
+}, [user]); // Dependency on user state to re-run effect if user state changes
 
   // Signout
   const handleSignOut = async () => {
@@ -107,6 +91,40 @@ useEffect(() => {
       console.error('Error signing out: ', error);
     }
   };
+
+
+  // GET Method Amazon Pay
+async function fetchAmazonPaySignature() {
+  setIsLoading(true);
+  setError('');
+
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
+  console.log(idToken);
+
+  try {
+    const restOperation = await get({
+      apiName: 'cligAPI',
+      path: '/api/amazon-payload-signature',
+      options: {
+        body: payload, signature,
+
+      headers: {
+        'Authorization': `Bearer ${idToken}`
+      }
+    }
+    });
+    
+    const { body } = await restOperation.response;
+    const payload = await body.payload;
+    const signature = await body.signature;
+
+    console.log('GET call succeeded: ', response);
+
+// Error
+} catch (e) {
+  console.log('GET call failed: ', JSON.parse(e.response.body));
+}
+}
 
 // POST Method
 async function generateCoverLetter(formData) {
@@ -120,7 +138,8 @@ async function generateCoverLetter(formData) {
   setCoverLetter('');
 
   const idToken = user.idToken.toString(); // Check if toString() is needed here!!!
-  
+  console.log(idToken);
+
   if (!idToken) {
     setShowModal(true);
     setError("User is not authenticated.");
@@ -162,14 +181,13 @@ setIsPolling(false);
 }
 }
 
-// GET Method
+// GET Method retrieveCoverLetter
 async function fetchCoverLetter() {
   setIsLoading(true);
   setError('');
   setCoverLetter('');
 
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-  console.log(idToken);
 
   try {
     const restOperation = await get({
@@ -290,7 +308,11 @@ async function fetchCoverLetter() {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
-
+        {user ? (
+          <AmazonPayButton payload={payload} signature={signature} />
+        ) : (
+          <div className="error">Please Register or Login</div>
+        )}
         <footer className="footer">
           <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
         </footer>
