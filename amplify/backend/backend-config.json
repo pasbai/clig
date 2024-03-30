@@ -94,6 +94,14 @@
     }
   },
   "parameters": {
+    "AMPLIFY_function_AmazonPayloadSignature_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
     "AMPLIFY_function_AmazonPayloadSignature_publicKeyId": {
       "usedBy": [
         {
@@ -103,6 +111,14 @@
       ]
     },
     "AMPLIFY_function_AmazonPayloadSignature_region": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "AmazonPayloadSignature"
+        }
+      ]
+    },
+    "AMPLIFY_function_AmazonPayloadSignature_s3Key": {
       "usedBy": [
         {
           "category": "function",
