@@ -309,7 +309,7 @@ async function fetchCoverLetter() {
           </div>
         )}
         {user ? (
-          <AmazonPayButton payload={payload} signature={signature} />
+          <div id="AmazonPayButton" payload={payload} signature={signature} />
         ) : (
           <div className="error">Please Register or Login</div>
         )}
