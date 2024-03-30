@@ -101,6 +101,13 @@ async function fetchAmazonPaySignature() {
   const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
   console.log(idToken);
 
+  if (!idToken) {
+    setShowModal(true);
+    setError("User is not authenticated.");
+    setIsLoading(false);
+    return; // Exit the function early
+  }
+
   try {
     const restOperation = await get({
       apiName: 'cligAPI',
