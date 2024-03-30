@@ -40,7 +40,7 @@ useEffect(() => {
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-// useEffect for Amazon pay button
+// useEffect for Amazon Pay Button
 useEffect(() => {
   if (user && user.idToken) {
 
@@ -126,7 +126,7 @@ async function fetchAmazonPaySignature() {
 }
 }
 
-// POST Method
+// POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
   if (!user) {
     setShowModal(true);
@@ -181,7 +181,7 @@ setIsPolling(false);
 }
 }
 
-// GET Method retrieveCoverLetter
+// GET Method Retrieve Cover Letter
 async function fetchCoverLetter() {
   setIsLoading(true);
   setError('');
