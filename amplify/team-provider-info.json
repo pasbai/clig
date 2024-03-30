@@ -35,12 +35,12 @@
           "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip"
         },
         "AmazonPayloadSignature": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/AmazonPayloadSignature-336c6e5774733038626b-build.zip",
           "publicKeyId": "SANDBOX-AHJFKERWB4XBYC7RSX3X3IGC",
           "region": "eu",
           "sandbox": "true",
-          "storeId": "amzn1.application-oa2-client.34d4c7ad3033465baec0b0b0a2faea49",
-          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/AmazonPayloadSignature-336c6e5774733038626b-build.zip"
+          "storeId": "amzn1.application-oa2-client.34d4c7ad3033465baec0b0b0a2faea49"
         }
       },
       "storage": {

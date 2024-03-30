@@ -14,13 +14,6 @@
       "permissions": {
         "setting": "open"
       }
-    },
-    "/api/amazon-payload-signature": {
-      "name": "/api/amazon-payload-signature",
-      "lambdaFunction": "AmazonPayloadSignature",
-      "permissions": {
-        "setting": "open"
-      }
     }
   }
 }
