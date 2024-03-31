@@ -10,7 +10,7 @@ import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { fetchAuthSession } from 'aws-amplify/auth';
+import { fetchAuthSession, signIn, signOut } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
@@ -82,15 +82,15 @@ useEffect(() => {
 // }
 // }, [user]); // Dependency on user state to re-run effect if user state changes
 
-  // // Signout
-  // const handleSignOut = async () => {
-  //   try {
-  //     await signOut();
-  //     setUser(null);
-  //   } catch (error) {
-  //     console.error('Error signing out: ', error);
-  //   }
-  // };
+  // Signout
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      setUser(null);
+    } catch (error) {
+      console.error('Error signing out: ', error);
+    }
+  };
 
 
 //   // GET Method Amazon Pay
