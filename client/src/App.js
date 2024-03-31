@@ -309,15 +309,14 @@ async function fetchCoverLetter() {
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
             <h2>Your Cover Letter:</h2>
-            <p>{coverLetter.split('\n\n').map((paragraph, index) => (
-                  <React.Fragment key={index}>
-                    {paragraph}
-                    <br /><br />
-                  </React.Fragment>
-                ))}
-            </p>
+            {coverLetter.split('\n\n').map((paragraph, index) => (
+              // Wrap each paragraph in a <p> tag
+              <p key={index} style={{ whiteSpace: 'pre-wrap' }}>
+                {paragraph}
+              </p>
+            ))}
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
-            {copySuccess && <p className="loading">{copySuccess}</p>} {/* Display copy success message */}
+            {copySuccess && <p className="loading">{copySuccess}</p>}
           </div>
         )}
         {/* {user ? (
