@@ -317,7 +317,7 @@ async function fetchCoverLetter() {
                 ))}
             </p>
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
-            {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
+            {copySuccess && <p className="loading">{copySuccess}</p>} {/* Display copy success message */}
           </div>
         )}
         {/* {user ? (
