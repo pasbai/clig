@@ -284,7 +284,7 @@ async function fetchCoverLetter() {
         <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
       </div>
 
-<div className="description">
+    <div className="description">
       <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
       <p>1. Copy your CV and the job description. </p>
       <p>2. Paste them into the respective fields on clig.ai.</p>
@@ -337,17 +337,17 @@ async function fetchCoverLetter() {
           <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
         </footer>
 
-        {showPrivacyPolicy && (
-          <Modal onClose={() => setShowPrivacyPolicy(false)}>
-            <div>
-              <PrivacyPolicy />
-              <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
-            </div>
-          </Modal>
-        )}
-      </div>
-    </Router>
-  );
-};
+          {showPrivacyPolicy && (
+            <Modal onClose={() => setShowPrivacyPolicy(false)}>
+              <div>
+                <PrivacyPolicy />
+                <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
+              </div>
+            </Modal>
+          )}
+        </div>
+      </Router>
+    );
+  };
 
 export default App;
