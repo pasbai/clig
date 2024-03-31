@@ -58,7 +58,7 @@
   transform: translate(-50%, -50%); /* Adjust position to truly center based on element's size */
   z-index: 999;
   overflow: scroll;
-  white-space: pre-wrap;
+  white-space: pre-line;
 }
 
 .header {
