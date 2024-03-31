@@ -82,15 +82,15 @@ useEffect(() => {
 // }
 // }, [user]); // Dependency on user state to re-run effect if user state changes
 
-  // Signout
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-      setUser(null);
-    } catch (error) {
-      console.error('Error signing out: ', error);
-    }
-  };
+  // // Signout
+  // const handleSignOut = async () => {
+  //   try {
+  //     await signOut();
+  //     setUser(null);
+  //   } catch (error) {
+  //     console.error('Error signing out: ', error);
+  //   }
+  // };
 
 
 //   // GET Method Amazon Pay
@@ -308,9 +308,6 @@ async function fetchCoverLetter() {
         {coverLetter && (
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
-            {coverLetter.split("\n\n").map((paragraph, index) => (
-            <p key={index} style={{ whiteSpace: 'pre-wrap' }}>{paragraph}</p>
-            ))}
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
