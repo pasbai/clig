@@ -309,7 +309,7 @@ async function fetchCoverLetter() {
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
             <h2>Your Cover Letter:</h2>
-            <textarea>{coverLetter.replace('\n\n', '<br>' )}</textarea>
+            <p>{coverLetter.replace('\n\n', '<br>' )}</p>
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
