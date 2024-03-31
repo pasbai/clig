@@ -305,6 +305,8 @@ async function fetchCoverLetter() {
 
         {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
+      {showModal &&(
+      <Modal onClose={() => setShowModal(false)}>
         {coverLetter && (
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
@@ -326,8 +328,8 @@ async function fetchCoverLetter() {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
           </div>
         )}
-
-
+        </Modal>
+        )}
         {/* {user ? (
           <div id="AmazonPayButton" payload={payload} signature={signature} />
         ) : (
