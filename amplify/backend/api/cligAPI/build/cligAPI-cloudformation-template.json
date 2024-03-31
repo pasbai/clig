@@ -206,7 +206,7 @@
                       "responseParameters": {
                         "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
                         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
                       }
                     }
                   },
@@ -301,7 +301,7 @@
                       "responseParameters": {
                         "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
                         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
                       }
                     }
                   },
@@ -396,7 +396,7 @@
                       "responseParameters": {
                         "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
                         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
                       }
                     }
                   },
@@ -491,7 +491,7 @@
                       "responseParameters": {
                         "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
                         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
                       }
                     }
                   },
@@ -604,7 +604,7 @@
           "Ref": "cligAPI"
         },
         "ResponseParameters": {
-          "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+          "gatewayresponse.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
           "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
           "gatewayresponse.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
           "gatewayresponse.header.Access-Control-Expose-Headers": "'Date,X-Amzn-ErrorType'"
@@ -619,7 +619,7 @@
           "Ref": "cligAPI"
         },
         "ResponseParameters": {
-          "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+          "gatewayresponse.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
           "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
           "gatewayresponse.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
           "gatewayresponse.header.Access-Control-Expose-Headers": "'Date,X-Amzn-ErrorType'"
