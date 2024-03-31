@@ -303,7 +303,7 @@ async function fetchCoverLetter() {
         <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!!user} />} />
       </Routes>
 
-        {isLoading && <div className="loading">Loading...this make take a minute or two</div>}
+        {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
         {coverLetter && (
           <div className='cover-letter'>
@@ -315,8 +315,8 @@ async function fetchCoverLetter() {
                 <div key={index} style={{ marginBottom: '1em' }}>
                   {paragraph.split('\n').map((line, lineIndex) => (
                     // Using span with display block to effectively create line breaks within a paragraph
-                    <span key={lineIndex} style={{ display: 'block' }}>
-                      {line}
+                    <span key={lineIndex} style={{ display: 'block', margin: '0 0 0.5em 0' }}>
+                    {line}
                     </span>
                   ))}
                 </div>
@@ -326,6 +326,7 @@ async function fetchCoverLetter() {
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
           </div>
         )}
+
 
         {/* {user ? (
           <div id="AmazonPayButton" payload={payload} signature={signature} />
