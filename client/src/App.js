@@ -309,16 +309,24 @@ async function fetchCoverLetter() {
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
             <h2>Your Cover Letter:</h2>
-            {coverLetter.split('\n\n').map((paragraph, index) => (
-              // Wrap each paragraph in a <p> tag
-              <p key={index} style={{ whiteSpace: 'pre-wrap' }}>
-                {paragraph}
-              </p>
-            ))}
+            <div>
+              {coverLetter.split('\n\n').map((paragraph, index) => (
+                // Using a div here to wrap each paragraph; React.Fragment is not necessary.
+                <div key={index} style={{ marginBottom: '1em' }}>
+                  {paragraph.split('\n').map((line, lineIndex) => (
+                    // Using span with display block to effectively create line breaks within a paragraph
+                    <span key={lineIndex} style={{ display: 'block' }}>
+                      {line}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
-            {copySuccess && <p className="loading">{copySuccess}</p>}
+            {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
           </div>
         )}
+
         {/* {user ? (
           <div id="AmazonPayButton" payload={payload} signature={signature} />
         ) : (
