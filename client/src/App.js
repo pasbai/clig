@@ -35,7 +35,7 @@ const App = () => {
 useEffect(() => {
   let interval;
   if (isPolling) {
-    interval = setInterval(fetchCoverLetter, 5000);
+    interval = setInterval(fetchCoverLetter, 1000);
   }
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
@@ -309,7 +309,13 @@ async function fetchCoverLetter() {
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
             <h2>Your Cover Letter:</h2>
-            <p>{coverLetter.replace('\n\n', '<br>' )}</p>
+            <p>{coverLetter.split('\n\n').map((paragraph, index) => (
+                  <React.Fragment key={index}>
+                    {paragraph}
+                    <br /><br />
+                  </React.Fragment>
+                ))}
+            </p>
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>} {/* Display copy success message */}
           </div>
