@@ -34,7 +34,10 @@
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
           "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip"
         },
-        "CreateAmazonPayCharge": {}
+        "CreateAmazonPayCharge": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/CreateAmazonPayCharge-3774466f354b33556876-build.zip"
+        }
       },
       "storage": {
         "CoverLetters": {}

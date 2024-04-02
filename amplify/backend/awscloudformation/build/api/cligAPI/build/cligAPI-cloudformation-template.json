@@ -2,6 +2,14 @@
   "Description": "API Gateway Resource for AWS Amplify CLI",
   "AWSTemplateFormatVersion": "2010-09-09",
   "Parameters": {
+    "functionRetrieveCoverLetterName": {
+      "Type": "String",
+      "Default": "functionRetrieveCoverLetterName"
+    },
+    "functionRetrieveCoverLetterArn": {
+      "Type": "String",
+      "Default": "functionRetrieveCoverLetterArn"
+    },
     "functionGenerateCoverLetterName": {
       "Type": "String",
       "Default": "functionGenerateCoverLetterName"
@@ -10,13 +18,13 @@
       "Type": "String",
       "Default": "functionGenerateCoverLetterArn"
     },
-    "functionRetrieveCoverLetterName": {
+    "functionCreateAmazonPayChargeName": {
       "Type": "String",
-      "Default": "functionRetrieveCoverLetterName"
+      "Default": "functionCreateAmazonPayChargeName"
     },
-    "functionRetrieveCoverLetterArn": {
+    "functionCreateAmazonPayChargeArn": {
       "Type": "String",
-      "Default": "functionRetrieveCoverLetterArn"
+      "Default": "functionCreateAmazonPayChargeArn"
     },
     "env": {
       "Type": "String"
@@ -73,6 +81,36 @@
     }
   },
   "Resources": {
+    "functionRetrieveCoverLetterPermissioncligAPI": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "functionRetrieveCoverLetterName"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:aws:execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "cligAPI"
+              },
+              "/*/*/*"
+            ]
+          ]
+        }
+      }
+    },
     "functionGenerateCoverLetterPermissioncligAPI": {
       "Type": "AWS::Lambda::Permission",
       "Properties": {
@@ -103,12 +141,12 @@
         }
       }
     },
-    "functionRetrieveCoverLetterPermissioncligAPI": {
+    "functionCreateAmazonPayChargePermissioncligAPI": {
       "Type": "AWS::Lambda::Permission",
       "Properties": {
         "Action": "lambda:InvokeFunction",
         "FunctionName": {
-          "Ref": "functionRetrieveCoverLetterName"
+          "Ref": "functionCreateAmazonPayChargeName"
         },
         "Principal": "apigateway.amazonaws.com",
         "SourceArn": {
@@ -175,6 +213,196 @@
             "https"
           ],
           "paths": {
+            "/api/retrieve-cover-letter": {
+              "options": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "headers": {
+                      "Access-Control-Allow-Origin": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Methods": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Headers": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200",
+                      "responseParameters": {
+                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
+                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                      }
+                    }
+                  },
+                  "requestTemplates": {
+                    "application/json": "{\"statusCode\": 200}"
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "type": "mock"
+                }
+              },
+              "x-amazon-apigateway-any-method": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "parameters": [
+                  {
+                    "in": "body",
+                    "name": "RequestSchema",
+                    "required": false,
+                    "schema": {
+                      "$ref": "#/definitions/RequestSchema"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "schema": {
+                      "$ref": "#/definitions/ResponseSchema"
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200"
+                    }
+                  },
+                  "uri": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:aws:apigateway:",
+                        {
+                          "Ref": "AWS::Region"
+                        },
+                        ":lambda:path/2015-03-31/functions/",
+                        {
+                          "Ref": "functionRetrieveCoverLetterArn"
+                        },
+                        "/invocations"
+                      ]
+                    ]
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "httpMethod": "POST",
+                  "type": "aws_proxy"
+                }
+              }
+            },
+            "/api/retrieve-cover-letter/{proxy+}": {
+              "options": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "headers": {
+                      "Access-Control-Allow-Origin": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Methods": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Headers": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200",
+                      "responseParameters": {
+                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
+                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                        "method.response.header.Access-Control-Allow-Origin": "'*'"
+                      }
+                    }
+                  },
+                  "requestTemplates": {
+                    "application/json": "{\"statusCode\": 200}"
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "type": "mock"
+                }
+              },
+              "x-amazon-apigateway-any-method": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "parameters": [
+                  {
+                    "in": "body",
+                    "name": "RequestSchema",
+                    "required": false,
+                    "schema": {
+                      "$ref": "#/definitions/RequestSchema"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "schema": {
+                      "$ref": "#/definitions/ResponseSchema"
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200"
+                    }
+                  },
+                  "uri": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:aws:apigateway:",
+                        {
+                          "Ref": "AWS::Region"
+                        },
+                        ":lambda:path/2015-03-31/functions/",
+                        {
+                          "Ref": "functionRetrieveCoverLetterArn"
+                        },
+                        "/invocations"
+                      ]
+                    ]
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "httpMethod": "POST",
+                  "type": "aws_proxy"
+                }
+              }
+            },
             "/api/generate-cover-letter": {
               "options": {
                 "consumes": [
@@ -365,7 +593,7 @@
                 }
               }
             },
-            "/api/retrieve-cover-letter": {
+            "/api/amazon-pay": {
               "options": {
                 "consumes": [
                   "application/json"
@@ -448,7 +676,7 @@
                         },
                         ":lambda:path/2015-03-31/functions/",
                         {
-                          "Ref": "functionRetrieveCoverLetterArn"
+                          "Ref": "functionCreateAmazonPayChargeArn"
                         },
                         "/invocations"
                       ]
@@ -460,7 +688,7 @@
                 }
               }
             },
-            "/api/retrieve-cover-letter/{proxy+}": {
+            "/api/amazon-pay/{proxy+}": {
               "options": {
                 "consumes": [
                   "application/json"
@@ -543,7 +771,7 @@
                         },
                         ":lambda:path/2015-03-31/functions/",
                         {
-                          "Ref": "functionRetrieveCoverLetterArn"
+                          "Ref": "functionCreateAmazonPayChargeArn"
                         },
                         "/invocations"
                       ]
@@ -596,7 +824,7 @@
         "Name": "cligAPI"
       }
     },
-    "cligAPIDefault4XXResponse229317ac": {
+    "cligAPIDefault4XXResponse44b18e28": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -611,7 +839,7 @@
         }
       }
     },
-    "cligAPIDefault5XXResponse229317ac": {
+    "cligAPIDefault5XXResponse44b18e28": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -626,7 +854,7 @@
         }
       }
     },
-    "DeploymentAPIGWcligAPI095fa241": {
+    "DeploymentAPIGWcligAPI14bc5c40": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -644,8 +872,8 @@
         }
       },
       "DependsOn": [
-        "cligAPIDefault4XXResponse229317ac",
-        "cligAPIDefault5XXResponse229317ac"
+        "cligAPIDefault4XXResponse44b18e28",
+        "cligAPIDefault5XXResponse44b18e28"
       ]
     }
   }

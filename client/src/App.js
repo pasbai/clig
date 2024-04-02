@@ -50,22 +50,33 @@ useEffect(() => {
     }
   };
 
-  // Amazon POST payment
-    fetch('https://tonwef651d.execute-api.region.amazonaws.com/prod/payments', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json',
-        // Add any custom headers your API requires
-    },
-    body: JSON.stringify({
-      payload: payload,
-      signature: signature,
-        // Your request payload
-    })
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+  // Amazon GET payment
+  const handleFetchAmazonPayData = async () => {
+    setIsLoading(true);
+    setError('');
+
+  const idToken = user.idToken.toString(); // Check if toString() is needed here!!!
+  
+  try {
+  const restOperation = get({
+    apiName: 'cligAPI',
+    path: '/api/amazon-pay',
+    options: {
+      headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`
+        }
+      }
+  });
+
+        const response = await restOperation.response;
+        console.log('GET call succeeded: ', response);
+        const responseJson = await body.json(); // If the response body is in JSON format
+
+      } catch (e) {
+        console.log('GET call failed: ', JSON.parse(e.response.body));
+      }
+    };  
 
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
@@ -100,7 +111,7 @@ async function generateCoverLetter(formData) {
           'Authorization': `Bearer ${idToken}` 
         }
       }
-    });
+  });
   
 // Body is in JSON format and includes a statusCode
 const response = await restOperation.response;
@@ -222,7 +233,7 @@ async function fetchCoverLetter() {
       <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
       <p>1. Copy your CV and the job description. </p>
       <p>2. Paste them into the respective fields on clig.ai.</p>
-      <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of USD/EUR/CHF 5</strong>.</p>
+      <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of EUR 5</strong>.</p>
       <button onClick={toggleDescription} className="button">
         {isExpanded ? 'Read Less' : 'Read More'}
       </button>

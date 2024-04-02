@@ -157,6 +157,18 @@
       "Properties": {
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/api/cligAPI-cloudformation-template.json",
         "Parameters": {
+          "functionRetrieveCoverLetterName": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Name"
+            ]
+          },
+          "functionRetrieveCoverLetterArn": {
+            "Fn::GetAtt": [
+              "functionRetrieveCoverLetter",
+              "Outputs.Arn"
+            ]
+          },
           "functionGenerateCoverLetterName": {
             "Fn::GetAtt": [
               "functionGenerateCoverLetter",
@@ -169,15 +181,15 @@
               "Outputs.Arn"
             ]
           },
-          "functionRetrieveCoverLetterName": {
+          "functionCreateAmazonPayChargeName": {
             "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
+              "functionCreateAmazonPayCharge",
               "Outputs.Name"
             ]
           },
-          "functionRetrieveCoverLetterArn": {
+          "functionCreateAmazonPayChargeArn": {
             "Fn::GetAtt": [
-              "functionRetrieveCoverLetter",
+              "functionCreateAmazonPayCharge",
               "Outputs.Arn"
             ]
           },
@@ -243,35 +255,13 @@
         }
       }
     },
-    "functionAmazonPayloadSignature": {
+    "functionCreateAmazonPayCharge": {
       "Type": "AWS::CloudFormation::Stack",
       "Properties": {
-        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/AmazonPayloadSignature-cloudformation-template.json",
+        "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/CreateAmazonPayCharge-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/AmazonPayloadSignature-336c6e5774733038626b-build.zip",
-          "publicKeyId": "SANDBOX-AHJFKERWB4XBYC7RSX3X3IGC",
-          "region": "eu",
-          "sandbox": "true",
-          "storeId": "amzn1.application-oa2-client.34d4c7ad3033465baec0b0b0a2faea49",
-          "apicligAPIApiName": {
-            "Fn::GetAtt": [
-              "apicligAPI",
-              "Outputs.ApiName"
-            ]
-          },
-          "apicligAPIApiId": {
-            "Fn::GetAtt": [
-              "apicligAPI",
-              "Outputs.ApiId"
-            ]
-          },
-          "authcligUserPoolId": {
-            "Fn::GetAtt": [
-              "authclig",
-              "Outputs.UserPoolId"
-            ]
-          },
+          "s3Key": "amplify-builds/CreateAmazonPayCharge-3774466f354b33556876-build.zip",
           "env": "clig"
         }
       }

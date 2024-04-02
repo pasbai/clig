@@ -85,6 +85,22 @@
     }
   },
   "parameters": {
+    "AMPLIFY_function_CreateAmazonPayCharge_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "CreateAmazonPayCharge"
+        }
+      ]
+    },
+    "AMPLIFY_function_CreateAmazonPayCharge_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "CreateAmazonPayCharge"
+        }
+      ]
+    },
     "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
       "usedBy": [
         {
