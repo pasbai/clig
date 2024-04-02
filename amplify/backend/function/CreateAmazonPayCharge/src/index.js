@@ -4,7 +4,7 @@
  * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
  */
 
-const { Client } = require('@amazonpay/amazon-pay-api-sdk-nodejs');
+const Client = require('@amazonpay/amazon-pay-api-sdk-nodejs');
 
 export async function handler(event) {
     // Amazon Pay configuration
