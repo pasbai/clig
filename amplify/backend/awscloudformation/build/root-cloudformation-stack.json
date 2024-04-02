@@ -261,7 +261,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/CreateAmazonPayCharge-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/CreateAmazonPayCharge-7539434e59624b444f49-build.zip",
+          "s3Key": "amplify-builds/CreateAmazonPayCharge-654a687938775a436977-build.zip",
           "env": "clig"
         }
       }

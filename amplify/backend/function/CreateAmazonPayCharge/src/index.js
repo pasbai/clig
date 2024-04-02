@@ -19,7 +19,7 @@ exports.handler = async (event) => {
     // Payload for Amazon Pay
     const payload = {
         webCheckoutDetails: {
-            checkoutResultReturnUrl: "https://www.clig.ai",
+            checkoutResultReturnUrl: 'https://www.clig.ai',
             checkoutMode: 'ProcessOrder'
         },
         paymentDetails: {
@@ -40,14 +40,14 @@ exports.handler = async (event) => {
     return {
         statusCode: 200,
         headers: {
-            "Access-Control-Allow-Origin": "https://www.clig.ai", // Adjust based on your CORS policy
-            "Access-Control-Allow-Headers": "Content-Type",
-            "Access-Control-Allow-Methods": "GET", // Adjust if other HTTP methods are used
-            "Content-Type": "application/json"
+            'Access-Control-Allow-Origin': 'https://www.clig.ai', // Adjust based on your CORS policy
+            'Access-Control-Allow-Headers': 'Content-Type',
+            'Access-Control-Allow-Methods': 'GET', // Adjust if other HTTP methods are used
+            'Content-Type': 'application/json'
         },
         body:
         {
-            message: "Amazon Pay payload and signature generated successfully.",
+            message: 'Amazon Pay payload and signature generated successfully.',
             payload: payload,
             signature: signature,
         },
