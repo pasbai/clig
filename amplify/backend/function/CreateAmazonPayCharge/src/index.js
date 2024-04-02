@@ -3,10 +3,7 @@
 /**
  * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
  */
-const { LambdaClient } = require("@aws-sdk/client-lambda");
 const Client = require('@amazonpay/amazon-pay-api-sdk-nodejs');
-
-const lambdaClient = new LambdaClient({ region: "us-east-1" });
 
 exports.handler = async (event) => {
     // Amazon Pay configuration
