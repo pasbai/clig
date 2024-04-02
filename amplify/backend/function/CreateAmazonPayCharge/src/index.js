@@ -43,7 +43,7 @@ export async function handler(event) {
         headers: {
             "Access-Control-Allow-Origin": "https://www.clig.ai", // Adjust based on your CORS policy
             "Access-Control-Allow-Headers": "Content-Type",
-            "Access-Control-Allow-Methods": "POST", // Adjust if other HTTP methods are used
+            "Access-Control-Allow-Methods": "GET", // Adjust if other HTTP methods are used
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
