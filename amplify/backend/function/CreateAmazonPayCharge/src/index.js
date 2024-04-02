@@ -29,7 +29,7 @@ export async function handler(event) {
                 amount: "5",
                 currencyCode: "EUR"
                 },
-            softDescriptor: 'Clig.ai: Cover Letter Charge',
+            softDescriptor: 'clig.ai: Cover Letter Charge',
             },
         storeId: 'amzn1.application-oa2-client.34d4c7ad3033465baec0b0b0a2faea49', // Make sure this is your actual store ID
     };

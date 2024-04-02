@@ -61,8 +61,6 @@ useEffect(() => {
   const handleFetchAmazonPayData = async () => {
     setIsLoading(true);
     setError('');
-
-  const idToken = user.idToken.toString(); // Check if toString() is needed here!!!
   
   try {
   const restOperation = get({
@@ -71,14 +69,12 @@ useEffect(() => {
     options: {
       headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${idToken}`
         }
       }
   });
 
         const response = await restOperation.response;
         console.log('GET call succeeded: ', response);
-        const responseJson = await body.json(); // If the response body is in JSON format
 
       } catch (e) {
         console.log('GET call failed: ', JSON.parse(e.response.body));
