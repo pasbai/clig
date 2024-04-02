@@ -49,6 +49,13 @@ useEffect(() => {
       console.error('Error signing out: ', error);
     }
   };
+  
+  // Render button on log in
+  useEffect(() => {
+    if (user) { // Ensure user object is not null, indicating a successful login
+      handleFetchAmazonPayData();
+    }
+  }, [user]); // Depend on the user state
 
   // Amazon GET payment
   const handleFetchAmazonPayData = async () => {

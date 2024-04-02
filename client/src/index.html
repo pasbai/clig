@@ -19,7 +19,7 @@
   <div id="AmazonPayButton"></div>
   <script src="https://static-eu.payments-amazon.com/checkout.js"></script>
   <script type="text/javascript">
-    fetch('/api/amazon-pay')
+    fetch('https://tonwef651d.execute-api.us-east-1.amazonaws.com/clig/api/amazon-pay')
       .then(response => response.json())
       .then(data => {
         amazon.Pay.renderButton('#AmazonPayButton', {
