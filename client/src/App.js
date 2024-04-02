@@ -50,6 +50,23 @@ useEffect(() => {
     }
   };
 
+  // Amazon POST payment
+    fetch('https://tonwef651d.execute-api.region.amazonaws.com/prod/payments', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        // Add any custom headers your API requires
+    },
+    body: JSON.stringify({
+      payload: payload,
+      signature: signature,
+        // Your request payload
+    })
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error('Error:', error));
+
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
   if (!user) {

@@ -1,6 +1,13 @@
 {
   "version": 1,
   "paths": {
+    "/api/retrieve-cover-letter": {
+      "name": "/api/retrieve-cover-letter",
+      "lambdaFunction": "RetrieveCoverLetter",
+      "permissions": {
+        "setting": "open"
+      }
+    },
     "/api/generate-cover-letter": {
       "name": "/api/generate-cover-letter",
       "lambdaFunction": "GenerateCoverLetter",
@@ -8,9 +15,9 @@
         "setting": "open"
       }
     },
-    "/api/retrieve-cover-letter": {
-      "name": "/api/retrieve-cover-letter",
-      "lambdaFunction": "RetrieveCoverLetter",
+    "/api/amazon-pay": {
+      "name": "/api/amazon-pay",
+      "lambdaFunction": "CreateAmazonPayCharge",
       "permissions": {
         "setting": "open"
       }

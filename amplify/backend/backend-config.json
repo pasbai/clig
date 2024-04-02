@@ -8,6 +8,14 @@
             "Arn"
           ],
           "category": "function",
+          "resourceName": "RetrieveCoverLetter"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
           "resourceName": "GenerateCoverLetter"
         },
         {
@@ -16,7 +24,7 @@
             "Arn"
           ],
           "category": "function",
-          "resourceName": "RetrieveCoverLetter"
+          "resourceName": "CreateAmazonPayCharge"
         }
       ],
       "providerPlugin": "awscloudformation",
@@ -50,6 +58,11 @@
     }
   },
   "function": {
+    "CreateAmazonPayCharge": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
     "GenerateCoverLetter": {
       "build": true,
       "providerPlugin": "awscloudformation",
