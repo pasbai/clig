@@ -15,7 +15,7 @@ export async function handler(event) {
         algorithm: 'AMZN-PAY-RSASSA-PSS-V2' 
     };
     // Initialize Amazon Pay client
-    const testPayClient = new new Client.AmazonPayClient(config);
+    const testPayClient = new Client.AmazonPayClient(config);
 
     // Payload for Amazon Pay
     const payload = {
