@@ -9,7 +9,7 @@ exports.handler = async (event) => {
     // Amazon Pay configuration
     const config = {
         publicKeyId: 'SANDBOX-AHBB7FO7L65I26QRYR2XFN7A',
-        privateKey: process.env.OPENAI_API_KEY,
+        privateKey: process.env.PRIVATE_KEY,
         region: 'eu',
         algorithm: 'AMZN-PAY-RSASSA-PSS-V2' 
     };
