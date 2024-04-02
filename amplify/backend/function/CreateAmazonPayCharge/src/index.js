@@ -45,10 +45,11 @@ exports.handler = async (event) => {
             "Access-Control-Allow-Methods": "GET", // Adjust if other HTTP methods are used
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({
+        body:
+        {
             message: "Amazon Pay payload and signature generated successfully.",
             payload: payload,
             signature: signature,
-        }),
+        },
     };
 }
