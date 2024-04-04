@@ -236,7 +236,7 @@ async function fetchCoverLetter() {
       <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
       <p>1. Copy your CV and the job description. </p>
       <p>2. Paste them into the respective fields on clig.ai.</p>
-      <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of EUR 5</strong>.</p>
+      <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of 5 CHF</strong>.</p>
       <button onClick={toggleDescription} className="button">
         {isExpanded ? 'Read Less' : 'Read More'}
       </button>

@@ -16,30 +16,14 @@
 <body>
   <noscript>You need to enable JavaScript to run this app.</noscript>
   <div id="root"></div>
-  <!-- <div id="AmazonPayButton"></div>
-  <script src="https://static-eu.payments-amazon.com/checkout.js"></script>
-  <script type="text/javascript">
-    fetch('https://tonwef651d.execute-api.us-east-1.amazonaws.com/clig/api/amazon-pay')
-      .then(response => response.json())
-      .then(data => {
-        amazon.Pay.renderButton('#AmazonPayButton', {
-          merchantId: 'A3IHUZMAFCLWWW',
-          publicKeyId: 'SANDBOX-AHBB7FO7L65I26QRYR2XFN7A',
-          ledgerCurrency: 'EUR',
-          checkoutLanguage: 'en_GB',
-          productType: 'PayOnly',
-          placement: 'Home',
-          buttonColor: 'Gold',
-          createCheckoutSessionConfig: {                     
-                payloadJSON: payload,
-                signature: signature,
-                algorithm : 'AMZN-PAY-RSASSA-PSS-V2'
-            }   
-        });
-      })
-      .catch(err => {
-        console.error('Error fetching data:', err);
-      });
-  </script> -->
+  <script async
+  src="https://js.stripe.com/v3/buy-button.js">
+</script>
+
+<stripe-buy-button
+  buy-button-id="buy_btn_1P1lcdP4Dzwe5SxYAZ8yf9wW"
+  publishable-key="pk_live_51P1lNLP4Dzwe5SxYlzD58RLAMT0xnTn4J8nvIJSHFsWWJECv1S8gX5FiB4dziGfS8wcEBoTBkvVVfooCxvcqJq1z001T4MWJ7N"
+>
+</stripe-buy-button>
 </body>
 </html>
