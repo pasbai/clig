@@ -49,37 +49,6 @@ useEffect(() => {
       console.error('Error signing out: ', error);
     }
   };
-  
-  // // Render button on log in
-  // useEffect(() => {
-  //   if (user) { // Ensure user object is not null, indicating a successful login
-  //     handleFetchAmazonPayData();
-  //   }
-  // }, [user]); // Depend on the user state
-
-  // // Amazon GET payment
-  // const handleFetchAmazonPayData = async () => {
-  //   setIsLoading(true);
-  //   setError('');
-  
-  // try {
-  // const restOperation = get({
-  //   apiName: 'cligAPI',
-  //   path: '/api/amazon-pay',
-  //   options: {
-  //     headers: {
-  //         'Content-Type': 'application/json',
-  //       }
-  //     }
-  // });
-
-  //       const response = await restOperation.response;
-  //       console.log('GET call succeeded: ', response);
-
-  //     } catch (e) {
-  //       console.log('GET call failed: ', JSON.parse(e.response.body));
-  //     }
-  //   };  
 
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
