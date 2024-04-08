@@ -166,6 +166,14 @@ async function fetchCoverLetter() {
     setShowPrivacyPolicy(!showPrivacyPolicy);
   };
 
+// Convert /n/n to actual line break in html
+const formattedCoverLetter = str.split('\n\n').map((paragraph, index) => (
+  <React.Fragment key={index}>
+    {paragraph}
+    <br /><br />
+  </React.Fragment>
+));
+
   return (
         <Router>
           <div className="App">
@@ -226,20 +234,8 @@ async function fetchCoverLetter() {
         {coverLetter && (
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
-            <h2>Your Cover Letter:</h2>
-            <div>
-              {coverLetter.split('\n\n').map((paragraph, index) => (
-                // Using a div here to wrap each paragraph; React.Fragment is not necessary.
-                <div key={index} style={{ marginBottom: '1em' }}>
-                  {paragraph.split('\n').map((line, lineIndex) => (
-                    // Using span with display block to effectively create line breaks within a paragraph
-                    <span key={lineIndex} style={{ display: 'block', margin: '0 0 0.5em 0' }}>
-                    {line}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
+            <h2>Your Cover Letter: </h2>
+            <div>{formattedCoverLetter}</div>
             <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
           </div>
