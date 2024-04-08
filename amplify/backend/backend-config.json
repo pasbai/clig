@@ -63,6 +63,11 @@
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     },
+    "CreateStripePaymentLink": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
     "GenerateCoverLetter": {
       "build": true,
       "providerPlugin": "awscloudformation",
