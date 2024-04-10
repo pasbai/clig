@@ -133,6 +133,22 @@
         }
       ]
     },
+    "AMPLIFY_function_StripePaymentLink_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "StripePaymentLink"
+        }
+      ]
+    },
+    "AMPLIFY_function_StripePaymentLink_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "StripePaymentLink"
+        }
+      ]
+    },
     "AMPLIFY_function_cligCustomMessage_EMAILMESSAGE": {
       "usedBy": [
         {

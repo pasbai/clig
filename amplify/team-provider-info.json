@@ -34,7 +34,10 @@
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
           "s3Key": "amplify-builds/cligCustomMessage-624b7039477277767354-build.zip"
         },
-        "StripePaymentLink": {}
+        "StripePaymentLink": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/StripePaymentLink-6e41676457714f775972-build.zip"
+        }
       },
       "storage": {
         "CoverLetters": {}
