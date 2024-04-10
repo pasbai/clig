@@ -17,6 +17,14 @@
           ],
           "category": "function",
           "resourceName": "GenerateCoverLetter"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "StripePaymentLink"
         }
       ],
       "providerPlugin": "awscloudformation",
@@ -61,6 +69,11 @@
       "service": "Lambda"
     },
     "RetrieveCoverLetter": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "StripePaymentLink": {
       "build": true,
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
