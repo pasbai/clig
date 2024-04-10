@@ -50,11 +50,6 @@
     }
   },
   "function": {
-    "CreateAmazonPayCharge": {
-      "build": true,
-      "providerPlugin": "awscloudformation",
-      "service": "Lambda"
-    },
     "GenerateCoverLetter": {
       "build": true,
       "providerPlugin": "awscloudformation",
@@ -77,30 +72,6 @@
     }
   },
   "parameters": {
-    "AMPLIFY_function_CreateAmazonPayCharge_deploymentBucketName": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "CreateAmazonPayCharge"
-        }
-      ]
-    },
-    "AMPLIFY_function_CreateAmazonPayCharge_privateKey": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "CreateAmazonPayCharge"
-        }
-      ]
-    },
-    "AMPLIFY_function_CreateAmazonPayCharge_s3Key": {
-      "usedBy": [
-        {
-          "category": "function",
-          "resourceName": "CreateAmazonPayCharge"
-        }
-      ]
-    },
     "AMPLIFY_function_GenerateCoverLetter_deploymentBucketName": {
       "usedBy": [
         {
