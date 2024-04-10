@@ -167,7 +167,7 @@ async function fetchCoverLetter() {
   };
 
 // Convert /n/n to actual line break in html
-const formattedCoverLetter = str.split('\n\n').map((paragraph, index) => (
+const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) => (
   <React.Fragment key={index}>
     {paragraph}
     <br /><br />
