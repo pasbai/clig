@@ -9,7 +9,7 @@ const stripe = require('stripe')('pk_live_51P1lNLP4Dzwe5SxYlzD58RLAMT0xnTn4J8nvI
 
 exports.handler = async (event) => {
   try {
-    const userIdToken = event.queryStringParameters.idToken;
+    const userId = event.requestContext.authorizer.claims.sub;
     const paymentLink = await stripe.paymentLinks.create({
       line_items: [{price: 'YOUR_PRICE_ID', quantity: 1}],
       metadata: {userIdToken},
