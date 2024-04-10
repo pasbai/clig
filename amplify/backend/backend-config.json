@@ -17,14 +17,6 @@
           ],
           "category": "function",
           "resourceName": "GenerateCoverLetter"
-        },
-        {
-          "attributes": [
-            "Name",
-            "Arn"
-          ],
-          "category": "function",
-          "resourceName": "CreateAmazonPayCharge"
         }
       ],
       "providerPlugin": "awscloudformation",

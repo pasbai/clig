@@ -14,13 +14,6 @@
       "permissions": {
         "setting": "open"
       }
-    },
-    "/api/amazon-pay": {
-      "name": "/api/amazon-pay",
-      "lambdaFunction": "CreateAmazonPayCharge",
-      "permissions": {
-        "setting": "open"
-      }
     }
   }
 }
