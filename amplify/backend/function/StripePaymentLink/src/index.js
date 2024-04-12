@@ -15,7 +15,7 @@ exports.handler = async (event) => {
           success_url: 'https://www.clig.ai',
           line_items: [
             {
-              price: 'price_1P4ezXP4Dzwe5SxYV2gZNhJb',
+              price: 'price_1P4fN4P4Dzwe5SxYOIFdcrk7',
               quantity: 1,
               description: description,
               metadata: { userId },
