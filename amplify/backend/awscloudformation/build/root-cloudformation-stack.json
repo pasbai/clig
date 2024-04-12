@@ -310,7 +310,8 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/StripePaymentLink-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/StripePaymentLink-6e41676457714f775972-build.zip",
+          "s3Key": "amplify-builds/StripePaymentLink-4b4644774e7436517271-build.zip",
+          "secretsPathAmplifyAppId": "d2o9iss0agfyuo",
           "env": "clig"
         }
       }

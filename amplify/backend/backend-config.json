@@ -149,6 +149,14 @@
         }
       ]
     },
+    "AMPLIFY_function_StripePaymentLink_stripeSecretKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "StripePaymentLink"
+        }
+      ]
+    },
     "AMPLIFY_function_cligCustomMessage_EMAILMESSAGE": {
       "usedBy": [
         {
