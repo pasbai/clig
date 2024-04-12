@@ -18,13 +18,13 @@
       "Type": "String",
       "Default": "functionGenerateCoverLetterArn"
     },
-    "functionCreateAmazonPayChargeName": {
+    "functionStripePaymentLinkName": {
       "Type": "String",
-      "Default": "functionCreateAmazonPayChargeName"
+      "Default": "functionStripePaymentLinkName"
     },
-    "functionCreateAmazonPayChargeArn": {
+    "functionStripePaymentLinkArn": {
       "Type": "String",
-      "Default": "functionCreateAmazonPayChargeArn"
+      "Default": "functionStripePaymentLinkArn"
     },
     "env": {
       "Type": "String"
@@ -141,12 +141,12 @@
         }
       }
     },
-    "functionCreateAmazonPayChargePermissioncligAPI": {
+    "functionStripePaymentLinkPermissioncligAPI": {
       "Type": "AWS::Lambda::Permission",
       "Properties": {
         "Action": "lambda:InvokeFunction",
         "FunctionName": {
-          "Ref": "functionCreateAmazonPayChargeName"
+          "Ref": "functionStripePaymentLinkName"
         },
         "Principal": "apigateway.amazonaws.com",
         "SourceArn": {
@@ -593,7 +593,7 @@
                 }
               }
             },
-            "/api/amazon-pay": {
+            "/api/create-stripe-payment-link": {
               "options": {
                 "consumes": [
                   "application/json"
@@ -676,7 +676,7 @@
                         },
                         ":lambda:path/2015-03-31/functions/",
                         {
-                          "Ref": "functionCreateAmazonPayChargeArn"
+                          "Ref": "functionStripePaymentLinkArn"
                         },
                         "/invocations"
                       ]
@@ -688,7 +688,7 @@
                 }
               }
             },
-            "/api/amazon-pay/{proxy+}": {
+            "/api/create-stripe-payment-link/{proxy+}": {
               "options": {
                 "consumes": [
                   "application/json"
@@ -771,7 +771,7 @@
                         },
                         ":lambda:path/2015-03-31/functions/",
                         {
-                          "Ref": "functionCreateAmazonPayChargeArn"
+                          "Ref": "functionStripePaymentLinkArn"
                         },
                         "/invocations"
                       ]
@@ -824,7 +824,7 @@
         "Name": "cligAPI"
       }
     },
-    "cligAPIDefault4XXResponse4ed4506f": {
+    "cligAPIDefault4XXResponsee80f8023": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -839,7 +839,7 @@
         }
       }
     },
-    "cligAPIDefault5XXResponse4ed4506f": {
+    "cligAPIDefault5XXResponsee80f8023": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -854,7 +854,7 @@
         }
       }
     },
-    "DeploymentAPIGWcligAPIc01fa4d1": {
+    "DeploymentAPIGWcligAPI5d4bb7a5": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -872,8 +872,8 @@
         }
       },
       "DependsOn": [
-        "cligAPIDefault4XXResponse4ed4506f",
-        "cligAPIDefault5XXResponse4ed4506f"
+        "cligAPIDefault4XXResponsee80f8023",
+        "cligAPIDefault5XXResponsee80f8023"
       ]
     }
   }
