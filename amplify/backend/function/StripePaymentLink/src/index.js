@@ -17,7 +17,7 @@ Parameters will be of the form { Name: 'secretName', Value: 'secretValue', ... }
 /**
  * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
  */
-
+const aws = require('aws-sdk');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 exports.handler = async (event) => {
