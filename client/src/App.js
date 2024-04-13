@@ -50,6 +50,31 @@ useEffect(() => {
     }
   };
 
+  // Stripe checkout
+  const handleCheckout = async () => {
+    setIsLoading(true);
+    setError('');
+
+  try {
+    const restOperation = await post({
+      apiName: 'cligAPI',
+      path: '/api/create-stripe-payment-link',
+      });
+      
+      const response = await restOperation.json();
+      const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
+      await stripe.redirectToCheckout({ sessionId: response.sessionId });
+      
+    } catch (error) {
+      console.error('Failed to initiate payment:', error);
+      setError('Failed to initiate payment. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+
+
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
   if (!user) {
@@ -61,7 +86,7 @@ async function generateCoverLetter(formData) {
   setError('');
   setCoverLetter('');
 
-  const idToken = user.idToken.toString(); // Check if toString() is needed here!!!
+  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
   console.log(idToken);
 
   if (!idToken) {
@@ -189,7 +214,6 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
             <Modal onClose={() => setShowModal(false)}>
               <Authenticator>
               {({ signOut, user }) => {
-        // Assume setUser from your context here triggers upon successful login
         if (user) {
           window.location.reload();
         }
@@ -231,12 +255,14 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
         {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
         
+        <button onClick={handleCheckout}>Generate Cover Letter</button>
+
         {coverLetter && (
           <div className='cover-letter'>
             <button onClick={() => setCoverLetter('')} className="button">Close</button>
             <h2>Your Cover Letter: </h2>
             <div>{formattedCoverLetter}</div>
-            <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
+            <button onClick={() => copyToClipboard(formattedCoverLetter)} className="button">Copy to Clipboard</button>
             {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
           </div>
         )}

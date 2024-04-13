@@ -78,6 +78,11 @@
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     },
+    "UpdatePaid": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
     "cligCustomMessage": {
       "build": true,
       "providerPlugin": "awscloudformation",

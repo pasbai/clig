@@ -18,16 +18,17 @@ exports.handler = async (event) => {
 
     try {
         const session = await stripe.checkout.sessions.create({
-          success_url: 'https://www.clig.ai',
+          success_url: `https://www.clig.ai?session_id=${session.id}`, // Use template string for correct interpolation
+          cancel_url: 'https://www.clig.ai',
+          payment_method_types: ['card'],
           line_items: [
             {
               price: 'price_1P4fN4P4Dzwe5SxYOIFdcrk7',
               quantity: 1,
-              description: description,
-              metadata: { userId },
             },
           ],
           mode: 'payment',
+          metadata: { userId },
         });
 
         return {
