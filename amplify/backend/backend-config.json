@@ -25,6 +25,14 @@
           ],
           "category": "function",
           "resourceName": "StripePaymentLink"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "UpdatePaid"
         }
       ],
       "providerPlugin": "awscloudformation",

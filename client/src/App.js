@@ -25,6 +25,7 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
+  const [hasPaid, setHasPaid] = useState(false);
 
   // Toggle expanded description
   const toggleDescription = () => {
@@ -49,6 +50,24 @@ useEffect(() => {
       console.error('Error signing out: ', error);
     }
   };
+
+
+  // Poll for payment status
+const checkPaymentStatus = async () => {
+  try {
+    const response = await get({
+      apiName: 'cligAPI',
+      path: '/api/check-payment-status',
+    });
+    const { hasPaid } = await response.json();
+    setHasPaid(hasPaid);
+    if (hasPaid) {
+      clearInterval(paymentStatusInterval);
+    }
+  } catch (error) {
+    console.error('Error checking payment status:', error);
+  }
+};
 
   // Stripe checkout
   const handleCheckout = async () => {
@@ -255,7 +274,8 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
         {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
         
-        <button onClick={handleCheckout}>Generate Cover Letter</button>
+        {!hasPaid && <button onClick={handleCheckout}>Pay for Cover Letter</button>}
+        {hasPaid && <button onClick={handleCheckout}>Generate Cover Letter</button>}
 
         {coverLetter && (
           <div className='cover-letter'>

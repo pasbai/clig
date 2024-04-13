@@ -21,6 +21,13 @@
       "permissions": {
         "setting": "open"
       }
+    },
+    "/api/stripe-webhooks": {
+      "name": "/api/stripe-webhooks",
+      "lambdaFunction": "UpdatePaid",
+      "permissions": {
+        "setting": "open"
+      }
     }
   }
 }

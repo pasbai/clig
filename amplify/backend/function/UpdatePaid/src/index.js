@@ -18,7 +18,7 @@ exports.handler = async (event) => {
                 await updateUserPaidStatus(userId, 'true');
                 return { statusCode: 200, body: 'Payment successful and Cognito updated' };
 
-            case 'payment_intent.failed':
+            case 'payment_intent.payment.failed':
             case 'charge.failed':
             case 'checkout.session.async_payment_failed':
                 // Handle failed payments
