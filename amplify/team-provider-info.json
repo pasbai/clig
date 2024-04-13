@@ -36,10 +36,13 @@
         },
         "StripePaymentLink": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/StripePaymentLink-736662534554744b3472-build.zip",
+          "s3Key": "amplify-builds/StripePaymentLink-2b3150554b4244506a4a-build.zip",
           "stripeSecretKey": "sk_test_51P1lNLP4Dzwe5SxYiHFoj6rucpxF7Ztybsm6XJlYylFxIQtMF6gHnebzruiH58SPhMtBrI3VlDOXsLXDfl6e9F9w00vRbDsh9X"
         },
-        "UpdatePaid": {}
+        "UpdatePaid": {
+          "deploymentBucketName": "amplify-clig-clig-194358-deployment",
+          "s3Key": "amplify-builds/UpdatePaid-6d755157696657684778-build.zip"
+        }
       },
       "storage": {
         "CoverLetters": {}

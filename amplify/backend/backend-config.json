@@ -162,6 +162,22 @@
         }
       ]
     },
+    "AMPLIFY_function_UpdatePaid_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "UpdatePaid"
+        }
+      ]
+    },
+    "AMPLIFY_function_UpdatePaid_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "UpdatePaid"
+        }
+      ]
+    },
     "AMPLIFY_function_cligCustomMessage_EMAILMESSAGE": {
       "usedBy": [
         {
