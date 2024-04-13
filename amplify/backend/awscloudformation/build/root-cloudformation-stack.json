@@ -193,6 +193,18 @@
               "Outputs.Arn"
             ]
           },
+          "functionUpdatePaidName": {
+            "Fn::GetAtt": [
+              "functionUpdatePaid",
+              "Outputs.Name"
+            ]
+          },
+          "functionUpdatePaidArn": {
+            "Fn::GetAtt": [
+              "functionUpdatePaid",
+              "Outputs.Arn"
+            ]
+          },
           "env": "clig"
         }
       }
@@ -306,7 +318,7 @@
         "TemplateURL": "https://s3.amazonaws.com/amplify-clig-clig-194358-deployment/amplify-cfn-templates/function/UpdatePaid-cloudformation-template.json",
         "Parameters": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/UpdatePaid-6d755157696657684778-build.zip",
+          "s3Key": "amplify-builds/UpdatePaid-4a78626b796c527a7768-build.zip",
           "env": "clig"
         }
       }
