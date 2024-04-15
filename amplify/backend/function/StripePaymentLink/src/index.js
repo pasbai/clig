@@ -13,12 +13,12 @@ const aws = require('aws-sdk');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 exports.handler = async (event) => {
-    const { amount, description } = JSON.parse(event.body);
+    const { amount, description } = JSON.parse(event.body); // check this
     const userId = event.requestContext.authorizer.claims.sub;
 
     try {
         const session = await stripe.checkout.sessions.create({
-          success_url: `https://www.clig.ai?session_id=${session.id}`, // Use template string for correct interpolation
+          success_url: `https://www.clig.ai/payment-success?session_id=${session.id}`, // Correctly interpolate session ID
           cancel_url: 'https://www.clig.ai',
           payment_method_types: ['card'],
           line_items: [

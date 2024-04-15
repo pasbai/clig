@@ -1,17 +1,17 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import InputForm from './components/InputForm';
 import { useUser } from './UserContext';
 import Modal from './components/Modal';
 import { Amplify } from 'aws-amplify';
-// import { Hub } from 'aws-amplify/utils';
 import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { fetchAuthSession, signIn, signOut } from 'aws-amplify/auth';
+import { fetchAuthSession, signOut } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
+import * as Auth from 'aws-amplify/auth';
 
 Amplify.configure(amplifyconfig);
 
@@ -32,6 +32,52 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
 
+// // Configure the Cognito user pool
+// const poolData = {
+//   UserPoolId: process.env.COGNITO_USER_POOL_ID,
+//   ClientId: process.env.COGNITO_CLIENT_ID
+// };
+
+// const userPool = new CognitoUserPool(poolData);
+
+// // Get the current user
+// const currentUser = userPool.getCurrentUser();
+
+// if(currentUser) {
+
+//   // Call fetch to get authentication data
+//   currentUser.fetchAuthenticationDetails(details => {
+
+//     // Get the custom attribute from the details
+//     const paid = details.userAttributes.find(attr => attr.Name == 'custom:paid').Value;
+
+//     if(paid === 'true' || paid === 'false') {
+//       console.log('Paid attribute:', paid);
+//     }
+
+//   });
+
+// }
+
+// Directly fetch user attributes from Cognito
+const fetchUserAttributes = async () => {
+  if (!user) return;
+
+  try {
+    const currentUser = await Auth.currentAuthenticatedUser();
+    const hasPaid = currentUser.attributes['custom:paid'] === 'true';
+    setHasPaid(hasPaid);
+  } catch (error) {
+    console.error('Error fetching user attributes:', error);
+    setError('Unable to fetch user attributes.');
+  }
+};
+
+useEffect(() => {
+  fetchUserAttributes();
+}, [user]);
+
+
   // useEffect for polling
 useEffect(() => {
   let interval;
@@ -51,23 +97,12 @@ useEffect(() => {
     }
   };
 
-
-  // Poll for payment status
-const checkPaymentStatus = async () => {
-  try {
-    const response = await get({
-      apiName: 'cligAPI',
-      path: '/api/check-payment-status',
-    });
-    const { hasPaid } = await response.json();
-    setHasPaid(hasPaid);
-    if (hasPaid) {
-      clearInterval(paymentStatusInterval);
-    }
-  } catch (error) {
-    console.error('Error checking payment status:', error);
+// Call this function when user state changes  
+useEffect(() => {
+  if (user) {
+    fetchUserAttributes(); 
   }
-};
+}, [user]);
 
   // Stripe checkout
   const handleCheckout = async () => {
@@ -79,11 +114,12 @@ const checkPaymentStatus = async () => {
       apiName: 'cligAPI',
       path: '/api/create-stripe-payment-link',
       });
-      
-      const response = await restOperation.json();
+
+      const sessionId = await restOperation.sessionId.json();
       const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
       await stripe.redirectToCheckout({ sessionId: response.sessionId });
-      
+      // try this if above doesn't work await stripe.redirectToCheckout({ sessionId });
+
     } catch (error) {
       console.error('Failed to initiate payment:', error);
       setError('Failed to initiate payment. Please try again.');
@@ -91,8 +127,6 @@ const checkPaymentStatus = async () => {
       setIsLoading(false);
     }
   };
-
-
 
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
@@ -147,7 +181,7 @@ setIsPolling(false);
 } finally {
   setIsLoading(false);
 }
-}
+};
 
 // GET Method Retrieve Cover Letter
 async function fetchCoverLetter() {
@@ -191,7 +225,7 @@ async function fetchCoverLetter() {
     setIsLoading(false);
     setIsPolling(false);
   }
-}
+}};
 
   // Copy cover letter to clipboard
   function copyToClipboard(str) {
@@ -210,12 +244,9 @@ async function fetchCoverLetter() {
     setShowPrivacyPolicy(!showPrivacyPolicy);
   };
 
-// Convert /n/n to actual line break in html
+// Convert line breaks in cover letter text for display
 const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) => (
-  <React.Fragment key={index}>
-    {paragraph}
-    <br /><br />
-  </React.Fragment>
+  <React.Fragment key={index}>{paragraph}<br /><br /></React.Fragment>
 ));
 
   return (
@@ -274,8 +305,8 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
         {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
         {error && <div className='error'>{error}</div>}
         
-        {!hasPaid && <button onClick={handleCheckout}>Pay for Cover Letter</button>}
-        {hasPaid && <button onClick={handleCheckout}>Generate Cover Letter</button>}
+        {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
+        {hasPaid && <button onClick={handleCheckout} className="button">Generate Cover Letter</button>}
 
         {coverLetter && (
           <div className='cover-letter'>
@@ -302,6 +333,5 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
         </div>
       </Router>
     );
-  };
 
 export default App;

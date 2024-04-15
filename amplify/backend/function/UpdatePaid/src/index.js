@@ -3,6 +3,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const cognito = new aws.CognitoIdentityServiceProvider();
 
 exports.handler = async (event) => {
+    const userId = event.requestContext.authorizer.claims.sub; // Ensure this is passed correctly
     const sig = event.headers['Stripe-Signature'];
 
     try {
@@ -20,7 +21,7 @@ exports.handler = async (event) => {
 
             case 'payment_intent.payment.failed':
             case 'charge.failed':
-            case 'checkout.session.async_payment_failed':
+            case 'checkout.session.expired':
                 // Handle failed payments
                 await updateUserPaidStatus(userId, 'false');
                 return { statusCode: 200, body: 'Payment failed and Cognito updated' };
