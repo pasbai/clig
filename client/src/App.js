@@ -4,14 +4,13 @@ import './App.css';
 import InputForm from './components/InputForm';
 import { useUser } from './UserContext';
 import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
+import { Amplify, Auth } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
-import PrivacyPolicy from './components/PrivacyPolicy';
+import PrivacyPolicy from '.components/PrivacyPolicy';
 import { fetchAuthSession, signOut } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
-import * as Auth from 'aws-amplify/auth';
 
 Amplify.configure(amplifyconfig);
 
@@ -32,34 +31,7 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
 
-// // Configure the Cognito user pool
-// const poolData = {
-//   UserPoolId: process.env.COGNITO_USER_POOL_ID,
-//   ClientId: process.env.COGNITO_CLIENT_ID
-// };
-
-// const userPool = new CognitoUserPool(poolData);
-
-// // Get the current user
-// const currentUser = userPool.getCurrentUser();
-
-// if(currentUser) {
-
-//   // Call fetch to get authentication data
-//   currentUser.fetchAuthenticationDetails(details => {
-
-//     // Get the custom attribute from the details
-//     const paid = details.userAttributes.find(attr => attr.Name == 'custom:paid').Value;
-
-//     if(paid === 'true' || paid === 'false') {
-//       console.log('Paid attribute:', paid);
-//     }
-
-//   });
-
-// }
-
-// Directly fetch user attributes from Cognito
+// Directly fetch user attributes from Cognito recheck to properlu update state 
 const fetchUserAttributes = async () => {
   if (!user) return;
 
@@ -76,7 +48,6 @@ const fetchUserAttributes = async () => {
 useEffect(() => {
   fetchUserAttributes();
 }, [user]);
-
 
   // useEffect for polling
 useEffect(() => {
@@ -249,89 +220,88 @@ const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) =>
   <React.Fragment key={index}>{paragraph}<br /><br /></React.Fragment>
 ));
 
-  return (
-        <Router>
-          <div className="App">
-            <header className="header">
-            {user ? (
-            <button onClick={handleSignOut} className="button">Sign Out</button>
-          ) : (
-            <button onClick={() => setShowModal(true)} className="button">Login / Register</button>
-          )}
-        </header>
+return (
+  <Router>
+    <div className="App">
+      <header className="header">
+        {user ? (
+          <button onClick={handleSignOut} className="button" aria-label="Sign out of your account">Sign Out</button>
+        ) : (
+          <button onClick={() => setShowModal(true)} className="button" aria-label="Open login or registration modal">Login / Register</button>
+        )}
+      </header>
 
-        {showModal &&(
-            <Modal onClose={() => setShowModal(false)}>
-              <Authenticator>
-              {({ signOut, user }) => {
-        if (user) {
-          window.location.reload();
-        }
-        return (
-          <>
-            <h1>Welcome, {user?.username}</h1>
-            <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
-          </>
-        );
-      }}
-    </Authenticator>
-              <button onClick={() => setShowModal(false)} className="button">Close</button>
-            </Modal>
-          )}
+      {showModal && (
+        <Modal onClose={() => setShowModal(false)}>
+          <Authenticator>
+            {({ signOut, user }) => {
+              if (user) {
+                window.location.reload();
+              }
+              return (
+                <>
+                  <h1>Welcome, {user?.username}</h1>
+                  <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
+                </>
+              );
+            }}
+          </Authenticator>
+          <button onClick={() => setShowModal(false)} className="button">Close</button>
+        </Modal>
+      )}
 
-          <div style={{ textAlign: 'center' }}>
+      <div style={{ textAlign: 'center' }}>
         <img src={`${process.env.PUBLIC_URL}/icons/icon-512x512.png`} className="App-logo" alt="CLIG Logo" />
       </div>
 
-    <div className="description">
-      <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
-      <p>1. Copy your CV and the job description. </p>
-      <p>2. Paste them into the respective fields on clig.ai.</p>
-      <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of 5 CHF</strong>.</p>
-      <button onClick={toggleDescription} className="button">
-        {isExpanded ? 'Read Less' : 'Read More'}
-      </button>
-      {isExpanded && (
-        <div className="full-description">
-          <p>Our AI delves deep into your documents, highlighting your qualifications and aligning your strengths with job requirements. It crafts a personalized draft by integrating crucial keywords and reflecting your unique story. With clig.ai, transform your job application process and ensure your cover letter captures the essence of who you are, making you a memorable candidate. Embrace the future of job applications with clig.ai and focus on what's important: landing your dream job.</p>
-        </div>
-      )}
-    </div>
+      <div className="description">
+        <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
+        <p>1. Copy your CV and the job description. </p>
+        <p>2. Paste them into the respective fields on clig.ai.</p>
+        <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of 5 CHF</strong>.</p>
+        <button onClick={toggleDescription} className="button">{isExpanded ? 'Read Less' : 'Read More'}</button>
+        {isExpanded && (
+          <div className="full-description">
+            <p>Our AI delves deep into your documents, highlighting your qualifications and aligning your strengths with job requirements. It crafts a personalized draft by integrating crucial keywords and reflecting your unique story. With clig.ai, transform your job application process and ensure your cover letter captures the essence of who you are, making you a memorable candidate. Embrace the future of job applications with clig.ai and focus on what's important: landing your dream job.</p>
+          </div>
+        )}
+      </div>
 
       <Routes>
         <Route path="/" element={<InputForm onSubmit={generateCoverLetter} isUserLoggedIn={!!user} />} />
       </Routes>
 
-        {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
-        {error && <div className='error'>{error}</div>}
-        
-        {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
-        {hasPaid && <button onClick={handleCheckout} className="button">Generate Cover Letter</button>}
+      {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
+      {error && <div className='error'>{error}</div>}
+      
+      {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
+      {hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
 
-        {coverLetter && (
-          <div className='cover-letter'>
-            <button onClick={() => setCoverLetter('')} className="button">Close</button>
-            <h2>Your Cover Letter: </h2>
-            <div>{formattedCoverLetter}</div>
-            <button onClick={() => copyToClipboard(formattedCoverLetter)} className="button">Copy to Clipboard</button>
-            {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
-          </div>
-        )}
-        
-        <footer className="footer">
-          <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
-        </footer>
-
-          {showPrivacyPolicy && (
-            <Modal onClose={() => setShowPrivacyPolicy(false)}>
-              <div>
-                <PrivacyPolicy />
-                <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
-              </div>
-            </Modal>
-          )}
+      {coverLetter && (
+        <div className='cover-letter'>
+          <button onClick={() => setCoverLetter('')} className="button">Close</button>
+          <h2>Your Cover Letter: </h2>
+          <div>{formattedCoverLetter}</div>
+          <button onClick={() => copyToClipboard(formattedCoverLetter)} className="button">Copy to Clipboard</button>
+          {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
         </div>
-      </Router>
-    );
+      )}
+      
+      <footer className="footer">
+        <a href="#!" onClick={togglePrivacyPolicy}>Privacy Policy</a>
+      </footer>
+
+      {showPrivacyPolicy && (
+        <Modal onClose={() => setShowPrivacyPolicy(false)}>
+          <div>
+            <PrivacyPolicy />
+            <button onClick={() => setShowPrivacyPolicy(false)} className="privacy-policy-close-button">Close</button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  </Router>
+);
+
 
 export default App;
