@@ -3,9 +3,8 @@
   "version": "1.0",
   "license": "SEE LICENSE IN LICENSE.txt",
   "private": true,
-  "proxy": "https://api.clig.ai",
+  "proxy": "https://www.clig.ai",
   "dependencies": {
-    "@amazonpay/amazon-pay-api-sdk-nodejs": "^2.3.1",
     "@aws-amplify/auth": "^6.0.20",
     "@aws-amplify/ui-react": "^6.1.6",
     "@svgr/webpack": "^8.1.0",

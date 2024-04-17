@@ -3,14 +3,13 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const cognito = new aws.CognitoIdentityServiceProvider();
 
 exports.handler = async (event) => {
-    const userId = event.requestContext.authorizer.claims.sub; // Ensure this is passed correctly
     const sig = event.headers['Stripe-Signature'];
 
     try {
         // Verify the webhook signature
         const stripeEvent = stripe.webhooks.constructEvent(event.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
         const session = stripeEvent.data.object;
-        const userId = session.metadata.userId;
+        const userId = session.metadata.userId; // Assuming this is the correct userId to use
 
         // Update Cognito based on the event type
         switch (stripeEvent.type) {

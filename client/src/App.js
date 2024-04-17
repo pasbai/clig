@@ -86,11 +86,11 @@ useEffect(() => {
       path: '/api/create-stripe-payment-link',
       });
 
-      const sessionId = await restOperation.sessionId.json();
+      const result = await restOperation.response; // Awaiting the response from the REST operation
+      const responseJson = await result.json(); // Assuming API responds with JSON
       const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
-      await stripe.redirectToCheckout({ sessionId: response.sessionId });
-      // try this if above doesn't work await stripe.redirectToCheckout({ sessionId });
-
+      await stripe.redirectToCheckout({ sessionId: responseJson.sessionId }); // Use sessionId from response
+  
     } catch (error) {
       console.error('Failed to initiate payment:', error);
       setError('Failed to initiate payment. Please try again.');
@@ -98,6 +98,7 @@ useEffect(() => {
       setIsLoading(false);
     }
   };
+
 
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
@@ -302,6 +303,5 @@ return (
     </div>
   </Router>
 );
-
 
 export default App;

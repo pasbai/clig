@@ -1,24 +1,13 @@
-/* Amplify Params - DO NOT EDIT
-	API_CLIGAPI_APIID
-	API_CLIGAPI_APINAME
-	AUTH_CLIG_USERPOOLID
-	ENV
-	REGION
-Amplify Params - DO NOT EDIT */
-
-/**
- * @type {import('@types/aws-lambda').APIGatewayProxyHandler}
- */
 const aws = require('aws-sdk');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 exports.handler = async (event) => {
-    const { amount, description } = JSON.parse(event.body); // check this
+    const { amount, description } = JSON.parse(event.body); // Make sure to handle the parsing safely
     const userId = event.requestContext.authorizer.claims.sub;
 
     try {
         const session = await stripe.checkout.sessions.create({
-          success_url: `https://www.clig.ai/payment-success?session_id=${session.id}`, // Correctly interpolate session ID
+          success_url: `https://www.clig.ai/payment-success?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: 'https://www.clig.ai',
           payment_method_types: ['card'],
           line_items: [
@@ -36,6 +25,7 @@ exports.handler = async (event) => {
             body: JSON.stringify({ sessionId: session.id }),
         };
     } catch (err) {
+        console.error('Error creating Stripe checkout session:', err);
         return {
             statusCode: 500,
             body: JSON.stringify({ error: err.message }),
