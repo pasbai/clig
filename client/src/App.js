@@ -31,23 +31,23 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
 
-// Directly fetch user attributes from Cognito recheck to properlu update state 
-const fetchUserAttributes = async () => {
-  if (!user) return;
+// // Directly fetch user attributes from Cognito recheck to properlu update state 
+// const fetchUserAttributes = async () => {
+//   if (!user) return;
 
-  try {
-    const currentUser = await fetchAuthSession.currentAuthenticatedUser();
-    const hasPaid = currentUser.attributes['custom:paid'] === 'true';
-    setHasPaid(hasPaid);
-  } catch (error) {
-    console.error('Error fetching user attributes:', error);
-    setError('Unable to fetch user attributes.');
-  }
-};
+//   try {
+//     const currentUser = await fetchAuthSession.currentAuthenticatedUser();
+//     const hasPaid = currentUser.attributes['custom:paid'] === 'true';
+//     setHasPaid(hasPaid);
+//   } catch (error) {
+//     console.error('Error fetching user attributes:', error);
+//     setError('Unable to fetch user attributes.');
+//   }
+// };
 
-useEffect(() => {
-  fetchUserAttributes();
-}, [user]);
+// useEffect(() => {
+//   fetchUserAttributes();
+// }, [user]);
 
   // useEffect for polling
 useEffect(() => {
@@ -75,30 +75,29 @@ useEffect(() => {
   }
 }, [user]);
 
-  // Stripe checkout
-  const handleCheckout = async () => {
-    setIsLoading(true);
-    setError('');
+  // // Stripe checkout
+  // const handleCheckout = async () => {
+  //   setIsLoading(true);
+  //   setError('');
 
-  try {
-    const restOperation = await post({
-      apiName: 'cligAPI',
-      path: '/api/create-stripe-payment-link',
-      });
+  // try {
+  //   const restOperation = await post({
+  //     apiName: 'cligAPI',
+  //     path: '/api/create-stripe-payment-link',
+  //     });
 
-      const result = await restOperation.response; // Awaiting the response from the REST operation
-      const responseJson = await result.json(); // Assuming API responds with JSON
-      const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
-      await stripe.redirectToCheckout({ sessionId: responseJson.sessionId }); // Use sessionId from response
+  //     const result = await restOperation.response; // Awaiting the response from the REST operation
+  //     const responseJson = await result.json(); // Assuming API responds with JSON
+  //     const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
+  //     await stripe.redirectToCheckout({ sessionId: responseJson.sessionId }); // Use sessionId from response
   
-    } catch (error) {
-      console.error('Failed to initiate payment:', error);
-      setError('Failed to initiate payment. Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  //   } catch (error) {
+  //     console.error('Failed to initiate payment:', error);
+  //     setError('Failed to initiate payment. Please try again.');
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
@@ -275,7 +274,7 @@ return (
       {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
       {error && <div className='error'>{error}</div>}
       
-      {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
+      {/* !hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>*/ }
       {hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
 
       {coverLetter && (
