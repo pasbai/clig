@@ -4,12 +4,12 @@ import './App.css';
 import InputForm from './components/InputForm';
 import { useUser } from './UserContext';
 import Modal from './components/Modal';
-import { Amplify, Auth } from 'aws-amplify';
+import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { fetchAuthSession, signOut } from 'aws-amplify/auth';
+import { Auth, fetchAuthSession, signOut } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
