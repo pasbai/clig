@@ -9,7 +9,7 @@ import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { Auth, fetchAuthSession, signOut } from 'aws-amplify/auth';
+import { fetchAuthSession, signOut } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
