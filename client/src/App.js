@@ -36,7 +36,7 @@ const fetchUserAttributes = async () => {
   if (!user) return;
 
   try {
-    const currentUser = await Auth.currentAuthenticatedUser();
+    const currentUser = await fetchAuthSession.currentAuthenticatedUser();
     const hasPaid = currentUser.attributes['custom:paid'] === 'true';
     setHasPaid(hasPaid);
   } catch (error) {
