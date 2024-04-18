@@ -156,7 +156,7 @@ setIsPolling(false);
 };
 
 // GET Method Retrieve Cover Letter
-const fetchCoverLetter = useCallback(async () => {
+const fetchCoverLetter = async () => {
   setIsLoading(true);
   setError('');
   setCoverLetter('');
@@ -197,7 +197,7 @@ const fetchCoverLetter = useCallback(async () => {
     setIsLoading(false);
     setIsPolling(false);
   }
-}, [fetchAuthSession, setIsLoading, setError, setCoverLetter]); // Include dependent functions and state setters in dependencies
+} // callback review [fetchAuthSession, setIsLoading, setError, setCoverLetter]; // Include dependent functions and state setters in dependencies
 
   // Copy cover letter to clipboard
   function copyToClipboard(str) {
