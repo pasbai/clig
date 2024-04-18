@@ -68,12 +68,12 @@ useEffect(() => {
     }
   };
 
-// Call this function when user state changes  
-useEffect(() => {
-  if (user) {
-    fetchUserAttributes(); 
-  }
-}, [user]);
+// // Call this function when user state changes  
+// useEffect(() => {
+//   if (user) {
+//     fetchUserAttributes(); 
+//   }
+// }, [user]);
 
   // // Stripe checkout
   // const handleCheckout = async () => {
