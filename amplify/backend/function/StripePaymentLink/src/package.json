@@ -5,6 +5,7 @@
   "main": "index.js",
   "license": "SEE LICENSE IN LICENSE.txt",
   "dependencies": {
+    "aws-sdk": "^2.1602.0",
     "stripe": "^14.25.0"
   },
   "devDependencies": {
