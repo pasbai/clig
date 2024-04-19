@@ -8,11 +8,14 @@ exports.handler = async (event) => {
     try {
         const stripeEvent = stripe.webhooks.constructEvent(event.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
         const userId = event.requestContext.authorizer.claims.sub;
+        let newStatus = 'false';  // Default to false unless the specific event to set true is encountered
 
-        // Determine the new status based on the event type
-        const newStatus = stripeEvent.type === 'checkout.session.completed' ? 'true' : 'false';
+        // Handle successful payment
+        if (stripeEvent.type === 'checkout.session.completed') {
+            newStatus = 'true';
+        }
 
-        // Update Cognito based on the event type
+        // Update Cognito with the new status
         await cognito.adminUpdateUserAttributes({
             UserPoolId: process.env.COGNITO_USER_POOL_ID,
             Username: userId,
@@ -23,6 +26,7 @@ exports.handler = async (event) => {
         }).promise();
 
         return { statusCode: 200, body: `Payment status updated to ${newStatus}` };
+
     } catch (err) {
         console.error(`Error processing webhook: ${err.message}`);
         return { statusCode: 400, body: `Webhook Error: ${err.message}` };
