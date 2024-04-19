@@ -6,42 +6,25 @@ exports.handler = async (event) => {
     const sig = event.headers['Stripe-Signature'];
 
     try {
-        // Verify the webhook signature
         const stripeEvent = stripe.webhooks.constructEvent(event.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
-        const session = stripeEvent.data.object;
-        const userId = session.metadata.userId; // Assuming this is the correct userId to use
+        const userId = stripeEvent.data.object.metadata.userId; // Ensure this metadata field is being set correctly during payment initiation
+
+        // Determine the new status based on the event type
+        const newStatus = stripeEvent.type === 'checkout.session.completed' ? 'true' : 'false';
 
         // Update Cognito based on the event type
-        switch (stripeEvent.type) {
-            case 'checkout.session.completed':
-                // Handle successful checkout
-                await updateUserPaidStatus(userId, 'true');
-                return { statusCode: 200, body: 'Payment successful and Cognito updated' };
+        await cognito.adminUpdateUserAttributes({
+            UserPoolId: process.env.COGNITO_USER_POOL_ID,
+            Username: userId,
+            UserAttributes: [{
+                Name: 'custom:paid',
+                Value: newStatus
+            }]
+        }).promise();
 
-            case 'payment_intent.payment.failed':
-            case 'charge.failed':
-            case 'checkout.session.expired':
-                // Handle failed payments
-                await updateUserPaidStatus(userId, 'false');
-                return { statusCode: 200, body: 'Payment failed and Cognito updated' };
-
-            default:
-                return { statusCode: 400, body: 'Unhandled event type' };
-        }
+        return { statusCode: 200, body: `Payment status updated to ${newStatus}` };
     } catch (err) {
         console.error(`Error processing webhook: ${err.message}`);
         return { statusCode: 400, body: `Webhook Error: ${err.message}` };
     }
 };
-
-async function updateUserPaidStatus(userId, status) {
-    // Update the user's 'paid' status in Cognito
-    await cognito.adminUpdateUserAttributes({
-        UserPoolId: process.env.COGNITO_USER_POOL_ID,
-        Username: userId,
-        UserAttributes: [{
-            Name: 'custom:paid',
-            Value: status
-        }]
-    }).promise();
-}
