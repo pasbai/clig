@@ -7,7 +7,7 @@ exports.handler = async (event) => {
 
     try {
         const stripeEvent = stripe.webhooks.constructEvent(event.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
-        const userId = stripeEvent.data.object.metadata.userId; // Ensure this metadata field is being set correctly during payment initiation
+        const userId = event.requestContext.authorizer.claims.sub;
 
         // Determine the new status based on the event type
         const newStatus = stripeEvent.type === 'checkout.session.completed' ? 'true' : 'false';
