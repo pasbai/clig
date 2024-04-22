@@ -2,6 +2,14 @@
   "Description": "API Gateway Resource for AWS Amplify CLI",
   "AWSTemplateFormatVersion": "2010-09-09",
   "Parameters": {
+    "functionRetrieveCoverLetterName": {
+      "Type": "String",
+      "Default": "functionRetrieveCoverLetterName"
+    },
+    "functionRetrieveCoverLetterArn": {
+      "Type": "String",
+      "Default": "functionRetrieveCoverLetterArn"
+    },
     "functionGenerateCoverLetterName": {
       "Type": "String",
       "Default": "functionGenerateCoverLetterName"
@@ -25,14 +33,6 @@
     "functionUpdatePaidArn": {
       "Type": "String",
       "Default": "functionUpdatePaidArn"
-    },
-    "functionRetrieveCoverLetterName": {
-      "Type": "String",
-      "Default": "functionRetrieveCoverLetterName"
-    },
-    "functionRetrieveCoverLetterArn": {
-      "Type": "String",
-      "Default": "functionRetrieveCoverLetterArn"
     },
     "env": {
       "Type": "String"
@@ -89,6 +89,36 @@
     }
   },
   "Resources": {
+    "functionRetrieveCoverLetterPermissioncligAPI": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "functionRetrieveCoverLetterName"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:aws:execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "cligAPI"
+              },
+              "/*/*/*"
+            ]
+          ]
+        }
+      }
+    },
     "functionGenerateCoverLetterPermissioncligAPI": {
       "Type": "AWS::Lambda::Permission",
       "Properties": {
@@ -179,36 +209,6 @@
         }
       }
     },
-    "functionRetrieveCoverLetterPermissioncligAPI": {
-      "Type": "AWS::Lambda::Permission",
-      "Properties": {
-        "Action": "lambda:InvokeFunction",
-        "FunctionName": {
-          "Ref": "functionRetrieveCoverLetterName"
-        },
-        "Principal": "apigateway.amazonaws.com",
-        "SourceArn": {
-          "Fn::Join": [
-            "",
-            [
-              "arn:aws:execute-api:",
-              {
-                "Ref": "AWS::Region"
-              },
-              ":",
-              {
-                "Ref": "AWS::AccountId"
-              },
-              ":",
-              {
-                "Ref": "cligAPI"
-              },
-              "/*/*/*"
-            ]
-          ]
-        }
-      }
-    },
     "cligAPI": {
       "Type": "AWS::ApiGateway::RestApi",
       "Properties": {
@@ -251,6 +251,196 @@
             "https"
           ],
           "paths": {
+            "/api/retrieve-cover-letter": {
+              "options": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "headers": {
+                      "Access-Control-Allow-Origin": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Methods": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Headers": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200",
+                      "responseParameters": {
+                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
+                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
+                      }
+                    }
+                  },
+                  "requestTemplates": {
+                    "application/json": "{\"statusCode\": 200}"
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "type": "mock"
+                }
+              },
+              "x-amazon-apigateway-any-method": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "parameters": [
+                  {
+                    "in": "body",
+                    "name": "RequestSchema",
+                    "required": false,
+                    "schema": {
+                      "$ref": "#/definitions/RequestSchema"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "schema": {
+                      "$ref": "#/definitions/ResponseSchema"
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200"
+                    }
+                  },
+                  "uri": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:aws:apigateway:",
+                        {
+                          "Ref": "AWS::Region"
+                        },
+                        ":lambda:path/2015-03-31/functions/",
+                        {
+                          "Ref": "functionRetrieveCoverLetterArn"
+                        },
+                        "/invocations"
+                      ]
+                    ]
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "httpMethod": "POST",
+                  "type": "aws_proxy"
+                }
+              }
+            },
+            "/api/retrieve-cover-letter/{proxy+}": {
+              "options": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "headers": {
+                      "Access-Control-Allow-Origin": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Methods": {
+                        "type": "string"
+                      },
+                      "Access-Control-Allow-Headers": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200",
+                      "responseParameters": {
+                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
+                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
+                      }
+                    }
+                  },
+                  "requestTemplates": {
+                    "application/json": "{\"statusCode\": 200}"
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "type": "mock"
+                }
+              },
+              "x-amazon-apigateway-any-method": {
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ],
+                "parameters": [
+                  {
+                    "in": "body",
+                    "name": "RequestSchema",
+                    "required": false,
+                    "schema": {
+                      "$ref": "#/definitions/RequestSchema"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "200 response",
+                    "schema": {
+                      "$ref": "#/definitions/ResponseSchema"
+                    }
+                  }
+                },
+                "x-amazon-apigateway-integration": {
+                  "responses": {
+                    "default": {
+                      "statusCode": "200"
+                    }
+                  },
+                  "uri": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:aws:apigateway:",
+                        {
+                          "Ref": "AWS::Region"
+                        },
+                        ":lambda:path/2015-03-31/functions/",
+                        {
+                          "Ref": "functionRetrieveCoverLetterArn"
+                        },
+                        "/invocations"
+                      ]
+                    ]
+                  },
+                  "passthroughBehavior": "when_no_match",
+                  "httpMethod": "POST",
+                  "type": "aws_proxy"
+                }
+              }
+            },
             "/api/generate-cover-letter": {
               "options": {
                 "consumes": [
@@ -320,29 +510,8 @@
                 },
                 "x-amazon-apigateway-integration": {
                   "responses": {
-                    "202": {
-                      "statusCode": "202",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
-                        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
-                        "method.response.header.Access-Control-Allow-Credentials": "'true'"
-                      },
-                      "responseTemplates": {
-                        "application/json": "{\"message\":\"Cover letter generation initiated.\"}"
-                      }
-                    },
-                    "500": {
-                      "statusCode": "500",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
-                        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
-                        "method.response.header.Access-Control-Allow-Credentials": "'true'"
-                      },
-                      "responseTemplates": {
-                        "application/json": "{\"error\":\"Failed to initiate cover letter generation.\"}"
-                      }
+                    "default": {
+                      "statusCode": "200"
                     }
                   },
                   "uri": {
@@ -841,226 +1010,6 @@
                   "type": "aws_proxy"
                 }
               }
-            },
-            "/api/retrieve-cover-letter": {
-              "options": {
-                "consumes": [
-                  "application/json"
-                ],
-                "produces": [
-                  "application/json"
-                ],
-                "responses": {
-                  "200": {
-                    "description": "200 response",
-                    "headers": {
-                      "Access-Control-Allow-Origin": {
-                        "type": "string"
-                      },
-                      "Access-Control-Allow-Methods": {
-                        "type": "string"
-                      },
-                      "Access-Control-Allow-Headers": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "x-amazon-apigateway-integration": {
-                  "responses": {
-                    "default": {
-                      "statusCode": "200",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
-                      }
-                    }
-                  },
-                  "requestTemplates": {
-                    "application/json": "{\"statusCode\": 200}"
-                  },
-                  "passthroughBehavior": "when_no_match",
-                  "type": "mock"
-                }
-              },
-              "x-amazon-apigateway-any-method": {
-                "consumes": [
-                  "application/json"
-                ],
-                "produces": [
-                  "application/json"
-                ],
-                "parameters": [
-                  {
-                    "in": "body",
-                    "name": "RequestSchema",
-                    "required": false,
-                    "schema": {
-                      "$ref": "#/definitions/RequestSchema"
-                    }
-                  }
-                ],
-                "responses": {
-                  "200": {
-                    "description": "200 response",
-                    "schema": {
-                      "$ref": "#/definitions/ResponseSchema"
-                    }
-                  }
-                },
-                "x-amazon-apigateway-integration": {
-                  "responses": {
-                    "200": {
-                      "statusCode": "200",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-                        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-                        "method.response.header.Access-Control-Allow-Credentials": "'true'"
-                      }
-                    },
-                    "404": {
-                      "statusCode": "404",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-                        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-                        "method.response.header.Access-Control-Allow-Credentials": "'true'"
-                      },
-                      "responseTemplates": {
-                        "application/json": "{\"message\":\"Cover letter not found.\"}"
-                      }
-                    },
-                    "500": {
-                      "statusCode": "500",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-                        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-                        "method.response.header.Access-Control-Allow-Credentials": "'true'"
-                      },
-                      "responseTemplates": {
-                        "application/json": "{\"message\":\"Failed to retrieve cover letter.\"}"
-                      }
-                    }
-                  },
-                  "uri": {
-                    "Fn::Join": [
-                      "",
-                      [
-                        "arn:aws:apigateway:",
-                        {
-                          "Ref": "AWS::Region"
-                        },
-                        ":lambda:path/2015-03-31/functions/",
-                        {
-                          "Ref": "functionRetrieveCoverLetterArn"
-                        },
-                        "/invocations"
-                      ]
-                    ]
-                  },
-                  "passthroughBehavior": "when_no_match",
-                  "httpMethod": "POST",
-                  "type": "aws_proxy"
-                }
-              }
-            },
-            "/api/retrieve-cover-letter/{proxy+}": {
-              "options": {
-                "consumes": [
-                  "application/json"
-                ],
-                "produces": [
-                  "application/json"
-                ],
-                "responses": {
-                  "200": {
-                    "description": "200 response",
-                    "headers": {
-                      "Access-Control-Allow-Origin": {
-                        "type": "string"
-                      },
-                      "Access-Control-Allow-Methods": {
-                        "type": "string"
-                      },
-                      "Access-Control-Allow-Headers": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "x-amazon-apigateway-integration": {
-                  "responses": {
-                    "default": {
-                      "statusCode": "200",
-                      "responseParameters": {
-                        "method.response.header.Access-Control-Allow-Methods": "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'",
-                        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
-                        "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'"
-                      }
-                    }
-                  },
-                  "requestTemplates": {
-                    "application/json": "{\"statusCode\": 200}"
-                  },
-                  "passthroughBehavior": "when_no_match",
-                  "type": "mock"
-                }
-              },
-              "x-amazon-apigateway-any-method": {
-                "consumes": [
-                  "application/json"
-                ],
-                "produces": [
-                  "application/json"
-                ],
-                "parameters": [
-                  {
-                    "in": "body",
-                    "name": "RequestSchema",
-                    "required": false,
-                    "schema": {
-                      "$ref": "#/definitions/RequestSchema"
-                    }
-                  }
-                ],
-                "responses": {
-                  "200": {
-                    "description": "200 response",
-                    "schema": {
-                      "$ref": "#/definitions/ResponseSchema"
-                    }
-                  }
-                },
-                "x-amazon-apigateway-integration": {
-                  "responses": {
-                    "default": {
-                      "statusCode": "200"
-                    }
-                  },
-                  "uri": {
-                    "Fn::Join": [
-                      "",
-                      [
-                        "arn:aws:apigateway:",
-                        {
-                          "Ref": "AWS::Region"
-                        },
-                        ":lambda:path/2015-03-31/functions/",
-                        {
-                          "Ref": "functionRetrieveCoverLetterArn"
-                        },
-                        "/invocations"
-                      ]
-                    ]
-                  },
-                  "passthroughBehavior": "when_no_match",
-                  "httpMethod": "POST",
-                  "type": "aws_proxy"
-                }
-              }
             }
           },
           "securityDefinitions": {
@@ -1103,7 +1052,7 @@
         "Name": "cligAPI"
       }
     },
-    "cligAPIDefault4XXResponse9c28015c": {
+    "cligAPIDefault4XXResponse33d09aa6": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -1118,7 +1067,7 @@
         }
       }
     },
-    "cligAPIDefault5XXResponse9c28015c": {
+    "cligAPIDefault5XXResponse33d09aa6": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -1133,7 +1082,7 @@
         }
       }
     },
-    "DeploymentAPIGWcligAPIfdc07b7f": {
+    "DeploymentAPIGWcligAPI524c1eb0": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -1151,8 +1100,8 @@
         }
       },
       "DependsOn": [
-        "cligAPIDefault4XXResponse9c28015c",
-        "cligAPIDefault5XXResponse9c28015c"
+        "cligAPIDefault4XXResponse33d09aa6",
+        "cligAPIDefault5XXResponse33d09aa6"
       ]
     }
   }
