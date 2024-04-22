@@ -1,85 +1,106 @@
 import { AmplifyApiRestResourceStackTemplate } from '@aws-amplify/cli-extensibility-helper';
 
 export function override(resources: AmplifyApiRestResourceStackTemplate) {
+  // Common authorizer configuration for Cognito User Pools
+  const userPoolArn = { 'Fn::GetAtt': ['authResourceName', 'Outputs.UserPoolArn'] };
+
+  resources.restApi.addPropertyOverride("Body.securityDefinitions", {
+    CognitoUserPool: {
+      type: "apiKey",
+      name: "Authorization",
+      in: "header",
+      "x-amazon-apigateway-authtype": "cognito_user_pools",
+      "x-amazon-apigateway-authorizer": {
+        type: "cognito_user_pools",
+        providerARNs: [userPoolArn],
+      },
+    },
+  });
+
   Object.keys(resources.restApi.body.paths).forEach(path => {
+    // Ensure OPTIONS method CORS setup is only applied if options method exists
     if (resources.restApi.body.paths[path].options) {
       resources.restApi.body.paths[path].options['x-amazon-apigateway-integration'].responses.default.responseParameters['method.response.header.Access-Control-Allow-Origin'] = "'https://www.clig.ai'";
     }
 
-    // Settings for /api/retrieve-cover-letter - GET method
-    if (path === '/api/retrieve-cover-letter') {
-      const method = resources.restApi.body.paths[path]["get"];  // Adjusted to specify GET method explicitly
+    // Configure specific methods if they exist
+    ['get', 'post'].forEach(method => {
+      if (resources.restApi.body.paths[path][method]) {
+        const methodConfig = resources.restApi.body.paths[path][method];
+        
+        // Apply authorizer
+        methodConfig.security = [{ CognitoUserPool: [] }];
 
-      method['x-amazon-apigateway-integration'].responses = {
-        "404": {
-          statusCode: "404",
-          responseParameters: {
-            "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-            "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-            "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-            "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"message\":\"Cover letter not found.\"}"
-          }
-        },
-        "200": {
-          statusCode: "200",
-          responseParameters: {
-            "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-            "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-            "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-            "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"coverLetter\":\"${coverLetterText}\"}" // Ensure `coverLetterText` is properly defined in your application logic
-          }
-        },
-        "500": {
-          statusCode: "500",
-          responseParameters: {
-            "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-            "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
-            "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
-            "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"message\":\"Failed to retrieve cover letter.\"}"
-          }
+        // Define method response settings based on method type
+        let statusCodeSettings = {};
+        if (method === 'get') {
+          statusCodeSettings = {
+            "404": {
+              statusCode: "404",
+              responseParameters: {
+                "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
+                "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
+                "method.response.header.Access-Control-Allow-Credentials": "'true'"
+              },
+              responseTemplates: {
+                "application/json": "{\"message\":\"Cover letter not found.\"}"
+              }
+            },
+            "200": {
+              statusCode: "200",
+              responseParameters: {
+                "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
+                "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
+                "method.response.header.Access-Control-Allow-Credentials": "'true'"
+              }
+            },
+            "500": {
+              statusCode: "500",
+              responseParameters: {
+                "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
+                "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
+                "method.response.header.Access-Control-Allow-Credentials": "'true'"
+              },
+              responseTemplates: {
+                "application/json": "{\"message\":\"Failed to retrieve cover letter.\"}"
+              }
+            }
+          };
+        } else if (method === 'post') {
+          statusCodeSettings = {
+            "202": {
+              statusCode: "202",
+              responseParameters: {
+                "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
+                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
+                "method.response.header.Access-Control-Allow-Credentials": "'true'"
+              },
+              responseTemplates: {
+                "application/json": "{\"message\":\"Cover letter generation initiated.\"}"
+              }
+            },
+            "500": {
+              statusCode: "500",
+              responseParameters: {
+                "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
+                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
+                "method.response.header.Access-Control-Allow-Credentials": "'true'"
+              },
+              responseTemplates: {
+                "application/json": "{\"error\":\"Failed to initiate cover letter generation.\"}"
+              }
+            }
+          };
         }
-      };
-    }
 
-    // Settings for /api/generate-cover-letter - POST method
-    if (path === '/api/generate-cover-letter') {
-      const method = resources.restApi.body.paths[path]["post"];  // Adjusted to specify POST method explicitly
-
-      method['x-amazon-apigateway-integration'].responses = {
-        "202": {
-          statusCode: "202",
-          responseParameters: {
-            "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-            "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
-            "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
-            "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"message\":\"Cover letter generation initiated.\"}"
-          }
-        },
-        "500": {
-          statusCode: "500",
-          responseParameters: {
-            "method.response.header.Access-Control-Allow-Origin": "'https://www.clig.ai'",
-            "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
-            "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,POST'",
-            "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"error\":\"Failed to initiate cover letter generation.\"}"
-          }
-        }
-      };
-    }
+        // Apply status code settings to the method
+        methodConfig['x-amazon-apigateway-integration'].responses = statusCodeSettings;
+      }
+    });
   });
 }
