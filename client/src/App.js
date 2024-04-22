@@ -267,8 +267,8 @@ return (
       {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
       {error && <div className='error'>{error}</div>}
       
-      {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
-      {hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
+      {user && !hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
+      {user && hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
 
       {coverLetter && (
         <div className='cover-letter'>
