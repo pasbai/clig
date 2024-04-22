@@ -1,21 +1,6 @@
 import { AmplifyApiRestResourceStackTemplate } from '@aws-amplify/cli-extensibility-helper';
 
 export function override(resources: AmplifyApiRestResourceStackTemplate) {
-  // Common authorizer configuration for Cognito User Pools
-  const userPoolArn = { 'Fn::GetAtt': ['cognito-idp:us-east-1:041469882000:userpool/us-east-1_aSU7bjR8W', 'Outputs.UserPoolArn'] };
-
-  resources.restApi.addPropertyOverride("Body.securityDefinitions", {
-    CognitoUserPool: {
-      type: "apiKey",
-      name: "Authorization",
-      in: "header",
-      "x-amazon-apigateway-authtype": "cognito_user_pools",
-      "x-amazon-apigateway-authorizer": {
-        type: "cognito_user_pools",
-        providerARNs: [userPoolArn],
-      },
-    },
-  });
 
   Object.keys(resources.restApi.body.paths).forEach(path => {
     // Ensure OPTIONS method CORS setup is only applied if options method exists
