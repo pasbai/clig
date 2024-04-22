@@ -327,6 +327,9 @@
                         "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
                         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
                         "method.response.header.Access-Control-Allow-Credentials": "'true'"
+                      },
+                      "responseTemplates": {
+                        "application/json": "{\"coverLetter\":\"${coverLetterText}\"}"
                       }
                     },
                     "404": {
@@ -1103,7 +1106,7 @@
         "Name": "cligAPI"
       }
     },
-    "cligAPIDefault4XXResponse17415986": {
+    "cligAPIDefault4XXResponse374f2ac9": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_4XX",
@@ -1118,7 +1121,7 @@
         }
       }
     },
-    "cligAPIDefault5XXResponse17415986": {
+    "cligAPIDefault5XXResponse374f2ac9": {
       "Type": "AWS::ApiGateway::GatewayResponse",
       "Properties": {
         "ResponseType": "DEFAULT_5XX",
@@ -1133,7 +1136,7 @@
         }
       }
     },
-    "DeploymentAPIGWcligAPIdf38af7a": {
+    "DeploymentAPIGWcligAPI4b747cfb": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -1151,8 +1154,8 @@
         }
       },
       "DependsOn": [
-        "cligAPIDefault4XXResponse17415986",
-        "cligAPIDefault5XXResponse17415986"
+        "cligAPIDefault4XXResponse374f2ac9",
+        "cligAPIDefault5XXResponse374f2ac9"
       ]
     }
   }
