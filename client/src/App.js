@@ -53,7 +53,7 @@ useEffect(() => {
 useEffect(() => {
   let interval;
   if (isPolling) {
-    interval = setInterval(fetchCoverLetter, 1000);
+    interval = setInterval(fetchCoverLetter, 5000);
   }
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
