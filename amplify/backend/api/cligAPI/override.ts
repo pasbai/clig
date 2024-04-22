@@ -3,11 +3,14 @@ import { AmplifyApiRestResourceStackTemplate } from '@aws-amplify/cli-extensibil
 export function override(resources: AmplifyApiRestResourceStackTemplate) {
   Object.keys(resources.restApi.body.paths).forEach(path => {
     if (resources.restApi.body.paths[path].options) {
+      // Set CORS for all OPTIONS methods
       resources.restApi.body.paths[path].options['x-amazon-apigateway-integration'].responses.default.responseParameters['method.response.header.Access-Control-Allow-Origin'] = "'https://www.clig.ai'";
     }
 
+    // Specific settings for /api/retrieve-cover-letter
     if (path === '/api/retrieve-cover-letter') {
       const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+
       method['x-amazon-apigateway-integration'].responses = {
         "404": {
           statusCode: "404",
@@ -28,9 +31,6 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
             "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
             "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
             "method.response.header.Access-Control-Allow-Credentials": "'true'"
-          },
-          responseTemplates: {
-            "application/json": "{\"coverLetter\":\"${coverLetterText}\"}"
           }
         },
         "500": {
@@ -48,8 +48,10 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
       };
     }
 
+    // Specific settings for /api/generate-cover-letter
     if (path === '/api/generate-cover-letter') {
       const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+
       method['x-amazon-apigateway-integration'].responses = {
         "202": {
           statusCode: "202",
