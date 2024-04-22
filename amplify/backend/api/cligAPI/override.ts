@@ -9,7 +9,7 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
 
     // Specific settings for /api/retrieve-cover-letter
     if (path === '/api/retrieve-cover-letter') {
-      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-get-method"];
 
       method['x-amazon-apigateway-integration'].responses = {
         "404": {
@@ -50,7 +50,7 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
 
     // Specific settings for /api/generate-cover-letter
     if (path === '/api/generate-cover-letter') {
-      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-post-method"];
 
       method['x-amazon-apigateway-integration'].responses = {
         "202": {
