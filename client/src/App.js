@@ -15,7 +15,7 @@ import { ApiError, post, get } from 'aws-amplify/api';
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const { user, setUser } = useUser();
+  const [user, setUser] = useState(null);
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -30,6 +30,24 @@ const App = () => {
   const toggleDescription = () => {
     setIsExpanded(!isExpanded);
   };
+  
+  // Check user session
+  useEffect(() => {
+    const checkUserSession = async () => {
+      try {
+        const session = await fetchAuthSession();
+        if (session) {
+          setUser(session.idToken);
+          setHasPaid(session.idToken.payload['custom:paid'] === 'true'); // Assuming 'custom:paid' is a custom attribute
+        }
+      } catch (error) {
+        console.error('Error fetching auth session:', error);
+        setUser(null);
+      }
+    };
+
+    checkUserSession();
+  }, []);
 
 // Directly fetch user attributes from Cognito recheck to properly update state 
 const handleFetchUserAttributes = async () => {
@@ -63,8 +81,10 @@ useEffect(() => {
     try {
       await signOut();
       setUser(null);
+      setHasPaid(false);
     } catch (error) {
-      console.error('Error signing out: ', error);
+      console.error('Error signing out:', error);
+      setError('Failed to sign out. Please try again.');
     }
   };
 
@@ -227,17 +247,10 @@ return (
       {showModal && (
         <Modal onClose={() => setShowModal(false)}>
           <Authenticator>
-            {({ signOut, user }) => {
-              if (user) {
-                window.location.reload();
-              }
-              return (
                 <>
                   <h1>Welcome, {user?.username}</h1>
                   <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
                 </>
-              );
-            }}
           </Authenticator>
           <button onClick={() => setShowModal(false)} className="button">Close</button>
         </Modal>
