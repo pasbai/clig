@@ -41,7 +41,7 @@
         },
         "UpdatePaid": {
           "deploymentBucketName": "amplify-clig-clig-194358-deployment",
-          "s3Key": "amplify-builds/UpdatePaid-6a32636850484e71676a-build.zip"
+          "s3Key": "amplify-builds/UpdatePaid-4c797535753931524e74-build.zip"
         }
       },
       "storage": {

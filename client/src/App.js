@@ -9,7 +9,7 @@ import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
+import { getCurrentUser, fetchAuthSession, signUp, signOut, fetchUserAttributes } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
@@ -58,7 +58,7 @@ useEffect(() => {
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-  // Signout
+// Signout
   const handleSignOut = async () => {
     try {
       await signOut();
