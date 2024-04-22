@@ -3,13 +3,12 @@ import { AmplifyApiRestResourceStackTemplate } from '@aws-amplify/cli-extensibil
 export function override(resources: AmplifyApiRestResourceStackTemplate) {
   Object.keys(resources.restApi.body.paths).forEach(path => {
     if (resources.restApi.body.paths[path].options) {
-      // Set CORS for all OPTIONS methods
       resources.restApi.body.paths[path].options['x-amazon-apigateway-integration'].responses.default.responseParameters['method.response.header.Access-Control-Allow-Origin'] = "'https://www.clig.ai'";
     }
 
-    // Specific settings for /api/retrieve-cover-letter
+    // Settings for /api/retrieve-cover-letter - GET method
     if (path === '/api/retrieve-cover-letter') {
-      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+      const method = resources.restApi.body.paths[path]["get"];  // Adjusted to specify GET method explicitly
 
       method['x-amazon-apigateway-integration'].responses = {
         "404": {
@@ -31,6 +30,9 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
             "method.response.header.Access-Control-Allow-Headers": "'Authorization'",
             "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'",
             "method.response.header.Access-Control-Allow-Credentials": "'true'"
+          },
+          responseTemplates: {
+            "application/json": "{\"coverLetter\":\"${coverLetterText}\"}" // Ensure `coverLetterText` is properly defined in your application logic
           }
         },
         "500": {
@@ -48,9 +50,9 @@ export function override(resources: AmplifyApiRestResourceStackTemplate) {
       };
     }
 
-    // Specific settings for /api/generate-cover-letter
+    // Settings for /api/generate-cover-letter - POST method
     if (path === '/api/generate-cover-letter') {
-      const method = resources.restApi.body.paths[path]["x-amazon-apigateway-any-method"];
+      const method = resources.restApi.body.paths[path]["post"];  // Adjusted to specify POST method explicitly
 
       method['x-amazon-apigateway-integration'].responses = {
         "202": {

@@ -1,13 +1,6 @@
 {
   "version": 1,
   "paths": {
-    "/api/retrieve-cover-letter": {
-      "name": "/api/retrieve-cover-letter",
-      "lambdaFunction": "RetrieveCoverLetter",
-      "permissions": {
-        "setting": "open"
-      }
-    },
     "/api/generate-cover-letter": {
       "name": "/api/generate-cover-letter",
       "lambdaFunction": "GenerateCoverLetter",
@@ -25,6 +18,13 @@
     "/api/stripe-webhooks": {
       "name": "/api/stripe-webhooks",
       "lambdaFunction": "UpdatePaid",
+      "permissions": {
+        "setting": "open"
+      }
+    },
+    "/api/retrieve-cover-letter": {
+      "name": "/api/retrieve-cover-letter",
+      "lambdaFunction": "RetrieveCoverLetter",
       "permissions": {
         "setting": "open"
       }

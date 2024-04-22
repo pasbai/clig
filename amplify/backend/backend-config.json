@@ -8,14 +8,6 @@
             "Arn"
           ],
           "category": "function",
-          "resourceName": "RetrieveCoverLetter"
-        },
-        {
-          "attributes": [
-            "Name",
-            "Arn"
-          ],
-          "category": "function",
           "resourceName": "GenerateCoverLetter"
         },
         {
@@ -33,6 +25,14 @@
           ],
           "category": "function",
           "resourceName": "UpdatePaid"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "RetrieveCoverLetter"
         }
       ],
       "providerPlugin": "awscloudformation",
