@@ -8,14 +8,14 @@ import Modal from './components/Modal';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
-import { getCurrentUser, fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
+import { getCurrentUser, fetchAuthSession, signOut, fetchUserAttributes,decodeJWT } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
-import jwt_decode from 'jwt-decode';
+import { useUserSession } from './useUserSession';
 
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const [user, setUser] = useState(null);
+  const [ user, hasPaid ] = useUserSession();
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -24,7 +24,7 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
-  const [hasPaid, setHasPaid] = useState(false);
+  // const [hasPaid, setHasPaid] = useState(false);
 
   // Toggle expanded description
   const toggleDescription = () => setIsExpanded(!isExpanded);
