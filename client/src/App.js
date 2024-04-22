@@ -10,6 +10,7 @@ import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
 import { getCurrentUser, fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
+import jwt_decode from 'jwt-decode';
 
 Amplify.configure(amplifyconfig);
 
@@ -33,18 +34,25 @@ const App = () => {
     const checkUserSession = async () => {
       try {
         const session = await fetchAuthSession();
-        if (session) {
-          setUser(session.idToken);
-          setHasPaid(session.idToken.payload['custom:paid'] === 'true'); // Assuming 'custom:paid' is a custom attribute
+        if (session && session.tokens && session.tokens.idToken) {
+          const idToken = session.tokens.idToken.toString();
+          const decoded = jwt_decode(idToken); // Decode the JWT
+          const userEmail = decoded.email; // Assuming 'email' is included in the token
+          setUser(userEmail); // Setting the user to be the email
+          const hasPaid = decoded['custom:paid'] === 'true'; // Checking a custom attribute, if necessary
+          setHasPaid(hasPaid);
+        } else {
+          setUser(null);
         }
       } catch (error) {
         console.error('Error fetching auth session:', error);
         setUser(null);
       }
     };
-
+  
     checkUserSession();
   }, []);
+  
 
 // Directly fetch user attributes from Cognito recheck to properly update state 
 const handleFetchUserAttributes = async () => {
