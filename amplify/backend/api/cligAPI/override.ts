@@ -2,7 +2,7 @@ import { AmplifyApiRestResourceStackTemplate } from '@aws-amplify/cli-extensibil
 
 export function override(resources: AmplifyApiRestResourceStackTemplate) {
   // Common authorizer configuration for Cognito User Pools
-  const userPoolArn = { 'Fn::GetAtt': ['clig4bff3a30', 'Outputs.UserPoolArn'] };
+  const userPoolArn = { 'Fn::GetAtt': ['cligarn:aws:cognito-idp:us-east-1:041469882000:userpool/us-east-1_aSU7bjR8W', 'Outputs.UserPoolArn'] };
 
   resources.restApi.addPropertyOverride("Body.securityDefinitions", {
     CognitoUserPool: {
