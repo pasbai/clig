@@ -1,21 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import './App.css';
-import InputForm from './components/InputForm';
-import { useUser } from './UserContext';
-import Modal from './components/Modal';
-import { Amplify } from 'aws-amplify';
-import amplifyconfig from './amplifyconfiguration.json';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
+import './App.css';
+import InputForm from './components/InputForm';
+import Modal from './components/Modal';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import { getCurrentUser, fetchAuthSession, signUp, signOut, fetchUserAttributes } from 'aws-amplify/auth';
+import { Amplify } from 'aws-amplify';
+import amplifyconfig from './amplifyconfiguration.json';
+import { getCurrentUser, fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
 
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const { user, setUser } = useUser();
+  const [user, setUser] = useState(null);
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -27,10 +26,26 @@ const App = () => {
   const [hasPaid, setHasPaid] = useState(false);
 
   // Toggle expanded description
-  const toggleDescription = () => {
-    setIsExpanded(!isExpanded);
-  };
+  const toggleDescription = () => setIsExpanded(!isExpanded);
   
+  // Check user session
+  useEffect(() => {
+    const checkUserSession = async () => {
+      try {
+        const session = await fetchAuthSession();
+        if (session) {
+          setUser(session.idToken);
+          setHasPaid(session.idToken.payload['custom:paid'] === 'true'); // Assuming 'custom:paid' is a custom attribute
+        }
+      } catch (error) {
+        console.error('Error fetching auth session:', error);
+        setUser(null);
+      }
+    };
+
+    checkUserSession();
+  }, []);
+
 // Directly fetch user attributes from Cognito recheck to properly update state 
 const handleFetchUserAttributes = async () => {
   if (!user) return;
