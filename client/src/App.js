@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Authenticator } from '@aws-amplify/ui-react';
-import '@aws-amplify/ui-react/styles.css';
 import './App.css';
 import InputForm from './components/InputForm';
+import { useUser } from './UserContext';
 import Modal from './components/Modal';
-import PrivacyPolicy from './components/PrivacyPolicy';
 import { Amplify } from 'aws-amplify';
 import amplifyconfig from './amplifyconfiguration.json';
-import { getCurrentUser, fetchAuthSession, signOut, fetchUserAttributes,decodeJWT } from 'aws-amplify/auth';
+import { Authenticator } from '@aws-amplify/ui-react';
+import '@aws-amplify/ui-react/styles.css';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import { fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
-import { useUserSession } from './useUserSession';
 
 Amplify.configure(amplifyconfig);
 
 const App = () => {
-  const [ user, hasPaid ] = useUserSession();
+  const { user, setUser } = useUser();
   const [coverLetter, setCoverLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -24,35 +24,12 @@ const App = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
-  // const [hasPaid, setHasPaid] = useState(false);
+  const [hasPaid, setHasPaid] = useState(false);
 
   // Toggle expanded description
-  const toggleDescription = () => setIsExpanded(!isExpanded);
-  
-  // Check user session
-  useEffect(() => {
-    const checkUserSession = async () => {
-      try {
-        const session = await fetchAuthSession();
-        if (session && session.tokens && session.tokens.idToken) {
-          const idToken = session.tokens.idToken.toString();
-          const decoded = jwt_decode(idToken); // Decode the JWT
-          const userEmail = decoded.email; // Assuming 'email' is included in the token
-          setUser(userEmail); // Setting the user to be the email
-          const hasPaid = decoded['custom:paid'] === 'true'; // Checking a custom attribute, if necessary
-          setHasPaid(hasPaid);
-        } else {
-          setUser(null);
-        }
-      } catch (error) {
-        console.error('Error fetching auth session:', error);
-        setUser(null);
-      }
-    };
-  
-    checkUserSession();
-  }, []);
-  
+  const toggleDescription = () => {
+    setIsExpanded(!isExpanded);
+  };
 
 // Directly fetch user attributes from Cognito recheck to properly update state 
 const handleFetchUserAttributes = async () => {
@@ -76,20 +53,18 @@ useEffect(() => {
 useEffect(() => {
   let interval;
   if (isPolling) {
-    interval = setInterval(fetchCoverLetter, 5000);
+    interval = setInterval(fetchCoverLetter, 1000);
   }
   return () => clearInterval(interval); // Cleanup
 }, [isPolling]); // Dependency array
 
-// Signout
+  // Signout
   const handleSignOut = async () => {
     try {
       await signOut();
       setUser(null);
-      setHasPaid(false);
     } catch (error) {
-      console.error('Error signing out:', error);
-      setError('Failed to sign out. Please try again.');
+      console.error('Error signing out: ', error);
     }
   };
 
@@ -252,10 +227,17 @@ return (
       {showModal && (
         <Modal onClose={() => setShowModal(false)}>
           <Authenticator>
+            {({ signOut, user }) => {
+              if (user) {
+                window.location.reload();
+              }
+              return (
                 <>
                   <h1>Welcome, {user?.username}</h1>
                   <button onClick={() => { signOut(); setShowModal(false); }} className="button">Sign Out</button>
                 </>
+              );
+            }}
           </Authenticator>
           <button onClick={() => setShowModal(false)} className="button">Close</button>
         </Modal>
@@ -285,8 +267,8 @@ return (
       {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
       {error && <div className='error'>{error}</div>}
       
-      {user && !hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button>}
-      {user && hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
+      {!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button> }
+      {hasPaid && <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
 
       {coverLetter && (
         <div className='cover-letter'>
