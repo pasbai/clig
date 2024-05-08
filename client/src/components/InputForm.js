@@ -32,11 +32,6 @@ return (
         required
       />
     </div>
-      {isUserLoggedIn ? (
-        <button type="submit" className="button">Generate Cover Letter</button>
-      ) : (
-        <p>Please Register or log in to generate a cover letter.</p>
-      )}
   </form>
   );
 };

@@ -271,8 +271,12 @@ return (
       <StripeButton />
 
       {/*!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button> */}
-      {/*hasPaid && */<button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
-
+      {isUserLoggedIn ? (
+        <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>
+            ) : (
+        <p>Please Register or log in to generate a cover letter.</p>
+      )}
+      
       {coverLetter && (
         <div className='cover-letter'>
           <button onClick={() => setCoverLetter('')} className="button">Close</button>
