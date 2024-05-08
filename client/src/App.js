@@ -11,6 +11,7 @@ import '@aws-amplify/ui-react/styles.css';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { fetchAuthSession, signOut, fetchUserAttributes } from 'aws-amplify/auth';
 import { ApiError, post, get } from 'aws-amplify/api';
+import StripeButton from './components/StripeButton'; 
 
 Amplify.configure(amplifyconfig);
 
@@ -267,6 +268,8 @@ return (
       {isLoading && <div className='loading'>Loading...this make take a minute or two</div>}
       {error && <div className='error'>{error}</div>}
       
+      <StripeButton />
+
       {/*!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button> */}
       {/*hasPaid && */<button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>}
 
