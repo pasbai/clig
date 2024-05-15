@@ -32,23 +32,29 @@ const App = () => {
     setIsExpanded(!isExpanded);
   };
 
-// // Directly fetch user attributes from Cognito recheck to properly update state 
-// const handleFetchUserAttributes = async () => {
-//   if (!user) return;
+  // Utility function to fetch ID token
+  const fetchIdToken = async () => {
+    const authSession = await fetchAuthSession();
+    return authSession.tokens?.idToken?.toString();
+  };
 
-//   try {
-//     const userAttributes = await fetchUserAttributes();
-//     const hasPaidAttribute = userAttributes.find(attr => attr.Name === 'custom:paid')?.Value === 'true';
-//     setHasPaid(hasPaidAttribute);
-//   } catch (error) {
-//     console.error('Error fetching user attributes:', error);
-//     setError('Unable to fetch user attributes.');
-//   }
-// };
+// Fetch user attributes from Cognito
+  const handleFetchUserAttributes = async () => {
+    if (!user) return;
 
-// useEffect(() => {
-//   handleFetchUserAttributes();
-// }, [user]);
+    try {
+      const userAttributes = await fetchUserAttributes();
+      const hasPaidAttribute = userAttributes.find(attr => attr.Name === 'custom:paid')?.Value === 'true';
+      setHasPaid(hasPaidAttribute);
+    } catch (error) {
+      console.error('Error fetching user attributes:', error);
+      setError('Unable to fetch user attributes.');
+    }
+  };
+
+  useEffect(() => {
+    handleFetchUserAttributes();
+  }, [user]);
 
   // useEffect for polling
 useEffect(() => {
@@ -69,30 +75,6 @@ useEffect(() => {
     }
   };
 
-  // // Stripe checkout
-  // const handleCheckout = async () => {
-  //   setIsLoading(true);
-  //   setError('');
-
-  // try {
-  //   const restOperation = await post({
-  //     apiName: 'cligAPI',
-  //     path: '/api/create-stripe-payment-link',
-  //     });
-
-  //     const result = await restOperation.response; // Awaiting the response from the REST operation
-  //     const responseJson = await result.json(); // Assuming API responds with JSON
-  //     const stripe = window.Stripe(process.env.REACT_APP_STRIPE_KEY);
-  //     await stripe.redirectToCheckout({ sessionId: responseJson.sessionId }); // Use sessionId from response
-  
-  //   } catch (error) {
-  //     console.error('Failed to initiate payment:', error);
-  //     setError('Failed to initiate payment. Please try again.');
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
 // POST Method Generate Cover Letter
 async function generateCoverLetter(formData) {
   if (!user) {
@@ -104,8 +86,7 @@ async function generateCoverLetter(formData) {
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-  console.log(idToken);
+  const idToken = await fetchIdToken();
 
   if (!idToken) {
     setShowModal(true);
@@ -130,7 +111,6 @@ async function generateCoverLetter(formData) {
   
 // Body is in JSON format and includes a statusCode
 const response = await restOperation.response;
-console.log(response);
 
 // Check if the operation is successfully initiated
 if (response && response.statusCode === 202) {
@@ -154,22 +134,21 @@ const fetchCoverLetter = async () => {
   setError('');
   setCoverLetter('');
 
-  const idToken = (await fetchAuthSession()).tokens?.idToken?.toString();
-
   try {
+    const idToken = await fetchIdToken();
+
     const restOperation = await get({
       apiName: 'cligAPI',
       path: '/api/retrieve-cover-letter',
       options: {
-      headers: {
-        'Authorization': `Bearer ${idToken}`
+        headers: {
+          'Authorization': `Bearer ${idToken}`
+        }
       }
-    }
     });
     
     const { body } = await restOperation.response;
     const str = await body.text();
-    console.log("API response:", str);
 
 // Check if the response includes the coverLetter property
     if (str) {
@@ -179,7 +158,7 @@ const fetchCoverLetter = async () => {
     }
   } catch (error) {
     if (error instanceof ApiError && error.response) {
-      const { statusCode, headers, body } = error.response;
+      const { statusCode, headers } = error.response;
       console.error(`Received ${statusCode} error response with payload: ${headers}`);
       setError('Failed to retrieve the cover letter. Please try again with correct details.');
     } else {
@@ -190,10 +169,10 @@ const fetchCoverLetter = async () => {
     setIsLoading(false);
     setIsPolling(false);
   }
-}
+};
 
   // Copy cover letter to clipboard
-  function copyToClipboard(str) {
+  const copyToClipboard = (str) => {
     navigator.clipboard.writeText(str).then(() => {
       setCopySuccess("Cover letter copied to clipboard!");
       setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
@@ -202,7 +181,7 @@ const fetchCoverLetter = async () => {
       setCopySuccess("Failed to copy to clipboard.");
       setTimeout(() => setCopySuccess(''), 3000); // Clear message after 3 seconds
     });
-  }
+  };
 
   // Toggle function for displaying the Privacy Policy modal
   const togglePrivacyPolicy = () => {
@@ -210,7 +189,7 @@ const fetchCoverLetter = async () => {
   };
 
 // Convert line breaks in cover letter text for display
-const formattedCoverLetter = coverLetter.split('\n\n').map((paragraph, index) => (
+const formattedCoverLetter = str.split('\n\n').map((paragraph, index) => (
   <React.Fragment key={index}>{paragraph}<br /><br /></React.Fragment>
 ));
 
@@ -277,12 +256,12 @@ return (
         <p>Please Register or log in to generate a cover letter.</p>
       )}
       
-      {coverLetter && (
+      {coverLetter && !copySuccess && (
         <div className='cover-letter'>
           <button onClick={() => setCoverLetter('')} className="button">Close</button>
           <h2>Your Cover Letter: </h2>
           <div>{formattedCoverLetter}</div>
-          <button onClick={() => copyToClipboard(formattedCoverLetter)} className="button">Copy to Clipboard</button>
+          <button onClick={() => copyToClipboard(coverLetter)} className="button">Copy to Clipboard</button>
           {copySuccess && <p className="copy-success-message">{copySuccess}</p>}
         </div>
       )}

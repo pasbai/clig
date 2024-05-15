@@ -11,7 +11,7 @@ const InputForm = ({ onSubmit, isUserLoggedIn }) => {
   };
 
 return (
-  <form onSubmit={handleSubmit} className="input-form">
+  <form onSubmit={handleSubmit} className="form-field">
     <div className="input-group">
       <textarea
         id="cvText"
