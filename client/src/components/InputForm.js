@@ -11,7 +11,7 @@ const InputForm = ({ onSubmit, isUserLoggedIn }) => {
   };
 
 return (
-  <form onSubmit={handleSubmit} className="form-field">
+  <form onSubmit={handleSubmit} className="input-form">
     <div className="input-group">
       <textarea
         id="cvText"
@@ -32,6 +32,7 @@ return (
         required
       />
     </div>
+    <button type="submit" className="button" disabled={!isUserLoggedIn}>Generate Cover Letter</button>
   </form>
   );
 };

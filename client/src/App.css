@@ -84,6 +84,11 @@
   opacity: 0.8; /* Lightens the button on hover */
 }
 
+.button:disabled {
+  background-color: #ccc; /* Gray out the button when disabled */
+  cursor: not-allowed; /* Change cursor to not-allowed */
+}
+
 .description, .short-description, .full-description {
   margin: 10px auto; /* Adjust if necessary for smaller screens */
   padding: 0 15px;
@@ -107,6 +112,12 @@
   flex-direction: column; /* Stack elements vertically */
   align-items: center; /* Center align items horizontally */
   margin-bottom: 20px; /* Keep your existing margin */
+}
+
+.input-form {
+  width: 80%; /* Set the form to take 80% of the parent width */
+  max-width: 600px; /* Set a maximum width for larger screens */
+  margin: 0 auto; /* Center the form horizontally */
 }
 
 .modal-backdrop {
@@ -194,7 +205,7 @@
 
 /* InputForm */
 .wide-input {
-  width: 80%; /* Adjust width as needed */
+  width: 100%; /* Use 100% width inside the form container */
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 10px;
