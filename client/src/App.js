@@ -250,11 +250,6 @@ const App = () => {
         <StripeButton />
 
         {/*!hasPaid && <button onClick={handleCheckout} className="button">Pay for Cover Letter</button> */}
-        {user ? (
-          <button onClick={() => generateCoverLetter()} className="button">Generate Cover Letter</button>
-        ) : (
-          <p>Please Register or log in to generate a cover letter.</p>
-        )}
         
         {coverLetter && !copySuccess && (
           <div className='cover-letter'>

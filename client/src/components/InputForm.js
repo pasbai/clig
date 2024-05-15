@@ -32,8 +32,14 @@ return (
         required
       />
     </div>
-    <button type="submit" className="button" disabled={!isUserLoggedIn}>Generate Cover Letter</button>
-  </form>
+    <button 
+        type="submit" 
+        className={`button ${!isUserLoggedIn ? 'disabled-button' : ''}`} 
+        disabled={!isUserLoggedIn}
+      >
+        {isUserLoggedIn ? 'Generate Cover Letter' : 'Log in and pay'}
+      </button>
+    </form>
   );
 };
 
