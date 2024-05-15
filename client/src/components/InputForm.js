@@ -34,10 +34,10 @@ return (
     </div>
     <button 
         type="submit" 
-        className={`button ${!isUserLoggedIn ? 'disabled-button' : ''}`} 
+        className="button" 
         disabled={!isUserLoggedIn}
       >
-        {isUserLoggedIn ? 'Generate Cover Letter' : 'Log in and pay'}
+        {isUserLoggedIn ? 'Generate Cover Letter' : 'Please Log in and pay'}
       </button>
     </form>
   );

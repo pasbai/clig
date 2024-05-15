@@ -86,6 +86,7 @@
 
 .button:disabled {
   background-color: #ccc; /* Gray out the button when disabled */
+  color: #666; /* Dim the text color for disabled button */
   cursor: not-allowed; /* Change cursor to not-allowed */
 }
 
