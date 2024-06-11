@@ -22,7 +22,7 @@ const completion = await openai.chat.completions.create({
     messages: [
         { role: "system", content: `Given the following CV: ${cvText} and job description: ${jobDesc}, generate a cover letter. The cover letter should: - Be written in the same language as the job description ${jobDesc} or in the language specified in the ${jobDesc}. - Follow a business professional tone and be approximately 350 words. - Be structured according to the AIDA principle with 4 paragraphs: 1. Attention, 2. Interest, 3. Desire, 4. Action. - Present the content of each paragraph without naming each paragraph (e.g., do not state 1.Attention - Start with engaging and unique phrases, never use generic openings like: I am writing to express my enthusiasm... . A better start would be: I am deeply aligned with the vision of... - Include keywords, mission, vision, and other significant points from the ${jobDesc}, logically connecting them to the ${cvText} to create a compelling, personalized narrative. - Ensure the cover letter reflects the essence and requirements of the ${jobDesc}, showcasing the candidate suitability and enthusiasm for the role.` }
     ],
-    model: "gpt-4-turbo-preview",
+    model: "gpt-4o",
     max_tokens: 4096,
 });
 const coverLetterContent = completion.choices[0].message.content;
