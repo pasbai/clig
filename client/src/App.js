@@ -231,7 +231,7 @@ const App = () => {
           <p>Discover clig.ai, your AI-powered assistant for crafting standout cover letters. Here's how to use it:</p>
           <p>1. Copy your CV and the job description. </p>
           <p>2. Paste them into the respective fields on clig.ai.</p>
-          <p>3. Click the "Generate Cover Letter" button <strong>for a one-time fee of 5 CHF</strong>.</p>
+          <p>3. Click the "Generate Cover Letter" button <strong>THIS IS A TEST VERSION, PLEASE REPORT BUGS TO: contact@clig.ai</strong>.</p>
           <button onClick={toggleDescription} className="button">{isExpanded ? 'Read Less' : 'Read More'}</button>
           {isExpanded && (
             <div className="full-description">
