@@ -37,7 +37,7 @@ return (
         className="button" 
         disabled={!isUserLoggedIn}
       >
-        {isUserLoggedIn ? 'Generate Cover Letter' : 'Please Log in and pay'}
+        {isUserLoggedIn ? 'Generate Cover Letter' : 'Please Log in or Register'}
       </button>
     </form>
   );
