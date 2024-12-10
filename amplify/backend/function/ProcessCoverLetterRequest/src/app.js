@@ -13,18 +13,34 @@ const openai = new OpenAI({
 
 exports.handler = async (event) => {
     const { cvText, jobDesc, userId } = event; // Assuming direct invocation passes these directly
+
+    // Input validation
+    if (!cvText || !jobDesc || !userId) {
+        return {
+            statusCode: 400,
+            body: JSON.stringify({ error: "Missing required fields: cvText, jobDesc, or userId." })
+        };
+    }
+
     try {
 // Generate a unique coverLetterId
 const coverLetterId = `${Date.now()}-${uuidv4()}`;
 
-// Openai API call to generate a cover letter based on the given CV and job description. ask gpt to make prompt better, eliminate vanilla speech!!!
 const completion = await openai.chat.completions.create({
-    messages: [
-        { role: "system", content: `Given the following CV: ${cvText} and job description: ${jobDesc}, generate a cover letter. The cover letter should: - Be written in the same language as the job description ${jobDesc} or in the language specified in the ${jobDesc}. - Follow a business professional tone and be approximately 350 words. - Be structured according to the AIDA principle with 4 paragraphs: 1. Attention, 2. Interest, 3. Desire, 4. Action. - Present the content of each paragraph without naming each paragraph (e.g., do not state 1.Attention - Start with engaging and unique phrases, never use generic openings like: I am writing to express my enthusiasm... . A better start would be: I am deeply aligned with the vision of... - Include keywords, mission, vision, and other significant points from the ${jobDesc}, logically connecting them to the ${cvText} to create a compelling, personalized narrative. - Ensure the cover letter reflects the essence and requirements of the ${jobDesc}, showcasing the candidate suitability and enthusiasm for the role.` }
-    ],
-    model: "gpt-4o",
-    max_tokens: 4096,
-});
+    messages: [{ 
+        role: "system", 
+        content: `You are an expert in writing professional cover letters. Using the provided CV ${cvText} and job description ${jobDesc}, generate a compelling cover letter that:
+            - Matches the language of the job description or a specified language within it.
+            - Maintains a professional tone and is approximately 350 words long.
+            - Follows the AIDA principle (Attention, Interest, Desire, Action) without explicitly naming the sections.
+            - Avoids generic openings like "I am writing to express my enthusiasm..." and instead starts with engaging phrases like "I am deeply aligned with your company's vision..."
+            - Incorporates keywords, mission, vision, and other relevant details from the job description to make it personalized and impactful.
+            - Highlights the candidate's suitability for the role by logically connecting their CV details with the job requirements and pain points of the company. Make it human, solution-oriented and eliminate any traces of vanilla language. Focus should be on how to show the value you bring to the company.`
+        }],
+            model: "gpt-4o",
+            max_tokens: 9999, //max is 16384
+    });
+
 const coverLetterContent = completion.choices[0].message.content;
 
 // DynamoDB operation to store the generated cover letter
@@ -39,16 +55,22 @@ await docClient.send(new PutCommand({
     }
 }));
 
-console.log("Cover letter generated and saved.");
+console.log(`Cover letter generated for userId ${userId} with coverLetterId ${coverLetterId}`);
+
 return {
     statusCode: 200,
-    body: JSON.stringify({ message: "Cover letter generation completed successfully." })
+    body: JSON.stringify({ 
+        message: "Cover letter generation completed successfully.",
+        coverLetterId,
+        content: coverLetterContent
+    })
 };
+
 } catch (error) {
-console.error("Error:", error);
-return {
-    statusCode: 500,
-    body: JSON.stringify({ error: "An error occurred during the operation." })
-};
+    console.error("Error:", error);
+    return {
+        statusCode: 500,
+        body: JSON.stringify({ error: "Failed to process request. Please try again later." })
+    };
 }
 };
