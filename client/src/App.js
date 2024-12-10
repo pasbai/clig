@@ -38,7 +38,7 @@ const App = () => {
     return authSession.tokens?.idToken?.toString();
   };
 
-  // Fetch user attributes from Cognito
+  // Fetch user attributes from Cognito message comes when status=!paid? make two different messages, one for not logged in and one for not paid. 
   const handleFetchUserAttributes = async () => {
     if (!user) return;
 
