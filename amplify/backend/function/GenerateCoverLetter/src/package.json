@@ -5,7 +5,7 @@
   "main": "app.js",
   "license": "LICENSE.txt",
   "dependencies": {
-    "@aws-sdk/client-lambda": "^3.540.0"
+    "@aws-sdk/client-lambda": "^3.1049.0"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.136"
